@@ -313,6 +313,9 @@ const CARD_SEARCH_ALIASES = {
   "c081": "Burkitt BL",
   "c082": "MALT MZL мальт лимфома маргинальной зоны H pylori",
   "c083": "LCNEC ККНЭК крупноклеточная НЭК",
+  c085: 'ОПЛ APL ОПМЛ PML RARA t(15;17) острый промиелоцитарный лейкоз',
+  c086: 'первичный рак уретры рак мочеиспускательного канала PUC urethral carcinoma',
+  c087: 'внегонадная экстрагонадная герминогенная опухоль EGCT медиастинальная несеминома',
   "c084": "malignant peripheral nerve sheath tumor MPNST злокачественная шваннома",
   c001: 'НМРЛ NSCLC', c002: 'НМРЛ NSCLC', c003: 'МРЛ SCLC',
   c004: 'РМЖ breast cancer', c005: 'КРР CRC', c008: 'поджелудочная PDAC',
@@ -501,7 +504,19 @@ function cardTakeaway(card, stage) {
   return text ? `<p class="fine"><b>Кратко для запоминания.</b> ${esc(text)}</p>` : '';
 }
 
-function card(){const c=DATA.find(x=>x.id===state.card);if(!c)return shell('Карточка не найдена','<p>Выберите нозологию в каталоге.</p>','catalog');const f=favs().includes(c.id);return shell(esc(c.title),`<div class="eyebrow">Карточка №${String(c.number).padStart(3,'0')} · ${esc(c.group)}</div><div class="actions">${btn(f?'★ В избранном':'☆ В избранное',`toggleFav('${c.id}')`)}${btn('Сохранить PDF','window.print()','secondary')}${stagingCardLink(c.id)}${c.id === 'c029' ? '<a class="btn secondary" href="#scales/r2iss">Рассчитать R2-ISS</a>' : ''}${c.id === 'c009' ? '<a class="btn secondary" href="#calculators/albi">Рассчитать ALBI</a>' : ''}${['c026','c027','c028','c056','c081'].includes(c.id) ? '<a class="btn secondary" href="#scales/deauville">Deauville / Lugano</a>' : ''}</div><div class="panel"><h2>1. Гистотип и локализация</h2><p><b>МКБ‑10:</b> ${esc((c.icd10 ?? []).join(', '))}</p>${c.icd10Note ? `<p class="fine">${esc(c.icd10Note)}</p>` : ''}<p><b>Происхождение:</b> ${esc(c.origin)}</p><p><b>Локализация:</b> ${esc(c.location)}</p></div><div class="panel"><h2 id="molecular" tabindex="-1">2. Молекулярные паттерны</h2><p>${esc(c.molecular).split('; ').join(' · ')}</p>${c.id === 'c001' ? '<p class="fine"><a href="./carcinogenesis.html#clonal-resistance">Клональная эволюция и резистентность</a></p>' : ''}</div><div class="panel"><h2>3. Диагностика</h2><p>${esc(c.diagnostics)}</p>${cardImagingLinks(c.id)}</div><div class="panel"><h2>4. Онкомаркеры${c.markers.includes('продукция:')? ' и гормональная продукция':''}</h2><p>${esc(c.markers)}</p></div>${c.id === 'c038' ? `<div class="panel"><h2>Стадирование · AJCC 9</h2><p>Версия 9 действует с 1 января 2025 года. При использовании AJCC 8 указывайте версию рядом со стадией. IVA по AJCC 8 означала T4 или N3 при M0. В AJCC 9 при M0 эти категории входят в стадию III, а IVA и IVB относятся только к M1.</p><p>${treatmentSource('https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/staging.html', 'Группы стадий AJCC 9 · ACS')} · ${treatmentSource('https://www.facs.org/quality-programs/cancer-programs/education/ajcc-protocol-webinar-on-version-9-staging-system-for-nasopharynx-cancer/', 'Версия и дата вступления в силу · ACS/AJCC')}</p></div>` : ''}${c.id === 'c005' ? `<p class="fine"><a href="#card/c044">Отдельная карточка аденокарциномы прямой кишки</a></p>` : ''}${renderStagingOverview(c.stageOverview)}${NON_TNM_CARD_INFO[c.id] ? renderNonTnmTreatment(c) : `<div class="panel"><h2>5. ${esc(c.treatmentHeading ?? 'Лечение по стадиям')}${stagingData.other[c.id] === 'Lugano' ? ' · Lugano' : c.id === 'c041' ? ' · FIGO' : ''}</h2><div class="tabs">${(CARD_STAGES[c.id] ?? STAGES).map(s=>`<button class="tab ${state.stage===s?'selected':''}" data-stage="${s}" aria-pressed="${state.stage===s}" onclick="setStage('${s}')">${s}</button>`).join('')}</div>${c.stageTreatmentNote ? `<p class="fine">${esc(c.stageTreatmentNote)}</p>` : ''}
+const CARD_MARKERS = {c085: ['PML::RARA'], c087: ['АФП', 'β-ХГЧ', 'ЛДГ']};
+
+function cardMarkerLinks(id) {
+  const names = CARD_MARKERS[id];
+  if (!names) return '';
+  const links = names.map(name => {
+    const index = MARKERS.findIndex(marker => marker.name === name);
+    return '<a href="#markers/' + index + '">' + esc(name) + '</a>';
+  });
+  return '<p class="fine">' + links.join(' · ') + '</p>';
+}
+
+function card(){const c=DATA.find(x=>x.id===state.card);if(!c)return shell('Карточка не найдена','<p>Выберите нозологию в каталоге.</p>','catalog');const f=favs().includes(c.id);return shell(esc(c.title),`<div class="eyebrow">Карточка №${String(c.number).padStart(3,'0')} · ${esc(c.group)}</div><div class="actions">${btn(f?'★ В избранном':'☆ В избранное',`toggleFav('${c.id}')`)}${btn('Сохранить PDF','window.print()','secondary')}${stagingCardLink(c.id)}${c.id === 'c029' ? '<a class="btn secondary" href="#scales/r2iss">Рассчитать R2-ISS</a>' : ''}${c.id === 'c009' ? '<a class="btn secondary" href="#calculators/albi">Рассчитать ALBI</a>' : ''}${['c026','c027','c028','c056','c081'].includes(c.id) ? '<a class="btn secondary" href="#scales/deauville">Deauville / Lugano</a>' : ''}</div><div class="panel"><h2>1. Гистотип и локализация</h2><p><b>МКБ‑10:</b> ${esc((c.icd10 ?? []).join(', '))}</p>${c.icd10Note ? `<p class="fine">${esc(c.icd10Note)}</p>` : ''}<p><b>Происхождение:</b> ${esc(c.origin)}</p><p><b>Локализация:</b> ${esc(c.location)}</p></div><div class="panel"><h2 id="molecular" tabindex="-1">2. Молекулярные паттерны</h2><p>${esc(c.molecular).split('; ').join(' · ')}</p>${c.id === 'c001' ? '<p class="fine"><a href="./carcinogenesis.html#clonal-resistance">Клональная эволюция и резистентность</a></p>' : ''}</div><div class="panel"><h2>3. Диагностика</h2><p>${esc(c.diagnostics)}</p>${cardImagingLinks(c.id)}${['c085','c086','c087'].includes(c.id) ? '<p class="fine"><a href="./learning-library.html#topic-8">Справочник методов диагностики ЗНО</a></p>' : ''}</div><div class="panel"><h2>4. Онкомаркеры${c.markers.includes('продукция:')? ' и гормональная продукция':''}</h2><p>${esc(c.markers)}</p>${cardMarkerLinks(c.id)}</div>${c.id === 'c038' ? `<div class="panel"><h2>Стадирование · AJCC 9</h2><p>Версия 9 действует с 1 января 2025 года. При использовании AJCC 8 указывайте версию рядом со стадией. IVA по AJCC 8 означала T4 или N3 при M0. В AJCC 9 при M0 эти категории входят в стадию III, а IVA и IVB относятся только к M1.</p><p>${treatmentSource('https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/staging.html', 'Группы стадий AJCC 9 · ACS')} · ${treatmentSource('https://www.facs.org/quality-programs/cancer-programs/education/ajcc-protocol-webinar-on-version-9-staging-system-for-nasopharynx-cancer/', 'Версия и дата вступления в силу · ACS/AJCC')}</p></div>` : ''}${c.id === 'c005' ? `<p class="fine"><a href="#card/c044">Отдельная карточка аденокарциномы прямой кишки</a></p>` : ''}${renderStagingOverview(c.stageOverview)}${NON_TNM_CARD_INFO[c.id] ? renderNonTnmTreatment(c) : `<div class="panel"><h2>5. ${esc(c.treatmentHeading ?? 'Лечение по стадиям')}${stagingData.other[c.id] === 'Lugano' ? ' · Lugano' : c.id === 'c041' ? ' · FIGO' : ''}</h2><div class="tabs">${(CARD_STAGES[c.id] ?? STAGES).map(s=>`<button class="tab ${state.stage===s?'selected':''}" data-stage="${s}" aria-pressed="${state.stage===s}" onclick="setStage('${s}')">${s}</button>`).join('')}</div>${c.stageTreatmentNote ? `<p class="fine">${esc(c.stageTreatmentNote)}</p>` : ''}
 ${stagingData.other[c.id] === 'Lugano' ? `<p class="fine">Распространённость определяют по Lugano. При выборе терапии дополнительно учитывают гистотип, объём поражения и факторы риска. ${treatmentSource('https://www.ncbi.nlm.nih.gov/books/NBK66038/table/CDR0000062675__176/', 'Критерии Lugano')}</p>` : ''}<p id="stageContent" aria-live="polite"><b>${state.stage}:</b> ${esc(c[state.stage])}</p>${renderStageSituations(c.stageSituations?.[state.stage])}${cardTakeaway(c, state.stage)}${stageExtras(c)}<p class="fine">${c.treatmentHeading ? 'Категории лечения приведены укрупнённо.' : 'Стадии приведены укрупнённо.'} Реальная тактика определяется гистотипом, подстадией, биомаркерами, резектабельностью, функциональным статусом и линией терапии.</p></div>`}<div class="notice"><b>Статус:</b> редакционный черновик. Независимая медицинская проверка не проведена.</div>${c.references?.length ? `<div class="sources">Источники по нозологии: ${c.references.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</div>` : ''}<div class="sources">Источники для проверки: ${sources.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</div>`,'catalog')}
 
 // Редакционные примеры режимов. Не использовать как индивидуальные назначения.
@@ -2369,6 +2384,13 @@ function findCards(query, group = 'Все') {
 }
 
 const STAGE_DRUG_NOTES = {
+  c085: {'Рецидив': ['Единой спасительной схемы нет. Выбор зависит от первой линии, ремиссии и трансплантационной стратегии.', 'https://doi.org/10.1182/blood-2019-01-894980']},
+  c086: {
+    'Локализованная': ['Единая периоперационная системная схема для ограниченной опухоли не установлена. При неинвазивном уротелиальном поражении простатической уретры применяется отдельный алгоритм.', 'https://uroweb.org/guidelines/primary-urethral-carcinoma/chapter/disease-management'],
+    'Метастатическая': ['Универсального режима для всех гистотипов нет. Для уротелиального варианта см. системные схемы в карточке рака мочевого пузыря.', 'https://uroweb.org/guidelines/primary-urethral-carcinoma/chapter/disease-management'],
+    'Рецидив': ['При изолированном местном рецидиве единой лекарственной схемы нет. Оценить возможность спасительного локального лечения.', 'https://uroweb.org/guidelines/primary-urethral-carcinoma/chapter/disease-management'],
+  },
+  c087: {'Рецидив': ['Выбор спасительного протокола зависит от первой линии, прогностических факторов и пригодности к высокодозной терапии.', 'https://www.cancer.gov/types/extragonadal-germ-cell/hp/extragonadal-treatment-pdq']},
   "c077": {
     "I": [
       "Лечение в офтальмоонкологическом центре. При установленном диагнозе подобрать органосохраняющую ЛТ или локальное вмешательство по локализации и размеру.",
@@ -2720,6 +2742,20 @@ const STAGE_DRUG_NOTES = {
 };
 
 const STAGE_SURGERY = {
+  c085: Object.fromEntries(['Не-высокий риск', 'Высокий риск', 'Рецидив'].map(stage => [
+    stage, {procedure: 'Резекция не применяется. Алло- или ауто-ТГСК обсуждают в отдельных ситуациях рецидива по молекулярному ответу.', url: 'https://doi.org/10.1182/blood-2019-01-894980'},
+  ])),
+  c086: {
+    'Локализованная': {procedure: 'Дистальная уретрэктомия или иное органосохраняющее вмешательство у отобранных пациентов при достижимом отрицательном крае. Для проксимального очага объём определяют по анатомии и распространению.', limits: 'Учитывать возможность полной циркулярной оценки краёв и план реконструкции.', url: 'https://uroweb.org/guidelines/primary-urethral-carcinoma/chapter/disease-management'},
+    'Местнораспространённая': {procedure: 'Радикальное вмешательство обсуждают после стадирования и оценки ответа на предоперационную терапию. Хирургия и оценка регионарных узлов зависят от гистотипа и анатомии.', limits: 'При плоскоклеточном раке сопоставить с органосохраняющей ХЛТ.', url: 'https://uroweb.org/guidelines/primary-urethral-carcinoma/chapter/disease-management'},
+    'Метастатическая': {procedure: 'Операцию обсуждают по симптомам и цели лечения. Рутинная радикальная резекция первичной опухоли при M1 не установлена.', url: 'https://uroweb.org/guidelines/primary-urethral-carcinoma/chapter/disease-management'},
+    'Рецидив': {procedure: 'Спасительное вмешательство возможно при изолированном локальном рецидиве, если достижима полная резекция. Учесть предшествующую ЛТ и альтернативу повторного локального лечения.', url: 'https://uroweb.org/guidelines/primary-urethral-carcinoma/chapter/disease-management'},
+  },
+  c087: {
+    'Семинома': {procedure: 'Рутинная резекция остатка после ХТ не показана. При остаточной массе решение зависит от её размера, динамики и полноты оценки.', url: 'https://www.cancer.gov/types/extragonadal-germ-cell/hp/extragonadal-treatment-pdq'},
+    'Несеминома': {procedure: 'Рассмотреть полную резекцию остаточной массы после ХТ при нормальных или нормализующихся маркерах. Для медиастинальной массы определить вовлечение лёгкого, перикарда и магистральных сосудов.', limits: 'Планировать в профильном центре. Рост маркеров требует отдельной оценки спасительной тактики.', url: 'https://www.cancer.gov/types/extragonadal-germ-cell/hp/extragonadal-treatment-pdq'},
+    'Рецидив': {procedure: 'Резекция возможна у отобранных пациентов при локально ограниченном или резидуальном процессе. Решение принимают с учётом маркеров, предшествующей ХТ и достижимости полного удаления.', url: 'https://www.cancer.gov/types/extragonadal-germ-cell/hp/extragonadal-treatment-pdq'},
+  },
   "c077": {
     "I": {
       "procedure": "Обсудить установку офтальмоаппликатора при выборе брахитерапии. При локализованном поражении радужки возможна локальная резекция в отдельных случаях.",
@@ -4346,6 +4382,8 @@ const SURGICAL_ALGORITHMS = [
 ];
 
 const SURGICAL_CARD_NOTES = [
+  ['c086', 'Верифицировать первичный очаг, гистотип и протяжённость, оценить узлы и М1. До операции спланировать оценку краёв и реконструкцию или деривацию мочи.', 'Указать гистотип, grade, глубину инвазии, лимфоваскулярную инвазию, края и статус узлов. Применить соответствующую ветку TNM.', '2026-11-30'],
+  ['c087', 'До резекции остаточной опухоли зафиксировать динамику АФП и β-ХГЧ, распространённость и возможность полного удаления. При медиастинальной локализации заранее оценить необходимость сосудистой и лёгочной резекции.', 'Указать жизнеспособную герминогенную опухоль, тератому, некроз или фиброз, возможную соматическую малигнизацию и края.', '2026-11-30'],
   ["c077", "Сопоставить размеры опухоли и зрительный прогноз с возможностью органосохранения.", "При наличии материала указать тип опухоли, размеры, вовлечение цилиарного тела и экстрасклеральный рост; данные генетического риска оформлять отдельно.", "26.11.2026"],
   ["c078", "Определить орган происхождения до выбора операции и адъювантной схемы.", "Зафиксировать подтип, pT/pN, края, инвазию и количество исследованных узлов.", "26.11.2026"],
   ["c079", "До выбора объёма резекции уточнить признаки поражения брюшины и окончательную морфологию.", "Указать гистотип, grade, глубину инвазии, края, узлы и клеточность перитонеального муцина.", "26.11.2026"],
@@ -4405,6 +4443,7 @@ const SURGICAL_CARD_NOTES = [
 ];
 
 const SURGICAL_VIDEO_SUPPLEMENTS = {
+  c087: {title:'Резекция остаточной медиастинальной герминогенной опухоли после BEP', note:'Учебный видеослучай CTSNet. Показаны этапы роботической резекции остаточной массы после лечения первичной медиастинальной несеминомы.', url:'https://www.ctsnet.org/article-video/robotic-resection-residual-mediastinal-germ-cell-tumor-pulmonary-and-pericardial-involvement/'},
   c077: {"title": "Установка аппликатора при иридоцилиарной меланоме", "note": "Операционные видеоприложения к открытой статье. Показаны этапы установки переднего аппликатора.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11232867/"},
   c078: {"title": "Открытая панкреатодуоденальная резекция", "note": "Stanford Surgery · разбор открытой операции при аденокарциноме ампулы. Включены визуализация, операционные этапы и послеоперационная морфология.", "url": "https://www.youtube.com/watch?v=DHhTFR9iOls"},
   c079: {"title": "Лапароскопическая правосторонняя гемиколэктомия", "note": "Полная демонстрация техники по описанию автора. Не подтверждено, что показан случай рака аппендикса. Объём вмешательства определяется по морфологии и распространённости.", "url": "https://www.youtube.com/watch?v=M3AMiFKFcpE"},
