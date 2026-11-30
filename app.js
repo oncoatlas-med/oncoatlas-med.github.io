@@ -306,6 +306,13 @@ const SEARCH_TOOLS = [
 ];
 
 const CARD_SEARCH_ALIASES = {
+  "c088": "ONB esthesioneuroblastoma Kadish Hyams",
+  "c089": "CUP рак неизвестной первичной локализации карцинома невыявленный первичный очаг",
+  "c090": "RB1 retinoblastoma энуклеация ICRB",
+  "c091": "Wilms опухоль Вильмса SIOP COG",
+  "c092": "neuroblastoma MYCN MIBG INRGSS ВМК ГВК",
+  "c093": "RMS rhabdomyosarcoma FOXO1 ЭпССГ EpSSG",
+  "c094": "medulloblastoma WNT SHH опухоль мозжечка",
   "c077": "uveal melanoma меланома хориоидеи тебентафусп",
   "c078": "ампулярный рак БДС ампула Фатера ampullary",
   "c079": "рак аппендикса goblet cell appendiceal бокаловидноклеточная",
@@ -504,7 +511,7 @@ function cardTakeaway(card, stage) {
   return text ? `<p class="fine"><b>Кратко для запоминания.</b> ${esc(text)}</p>` : '';
 }
 
-const CARD_MARKERS = {c085: ['PML::RARA'], c087: ['АФП', 'β-ХГЧ', 'ЛДГ']};
+const CARD_MARKERS = {c085: ['PML::RARA'], c087: ['АФП', 'β-ХГЧ', 'ЛДГ'], c089: ['АФП', 'β-ХГЧ', 'ПСА'], c092: ['ВМК и ГВК']};
 
 function cardMarkerLinks(id) {
   const names = CARD_MARKERS[id];
@@ -516,7 +523,7 @@ function cardMarkerLinks(id) {
   return '<p class="fine">' + links.join(' · ') + '</p>';
 }
 
-function card(){const c=DATA.find(x=>x.id===state.card);if(!c)return shell('Карточка не найдена','<p>Выберите нозологию в каталоге.</p>','catalog');const f=favs().includes(c.id);return shell(esc(c.title),`<div class="eyebrow">Карточка №${String(c.number).padStart(3,'0')} · ${esc(c.group)}</div><div class="actions">${btn(f?'★ В избранном':'☆ В избранное',`toggleFav('${c.id}')`)}${btn('Сохранить PDF','window.print()','secondary')}${stagingCardLink(c.id)}${c.id === 'c029' ? '<a class="btn secondary" href="#scales/r2iss">Рассчитать R2-ISS</a>' : ''}${c.id === 'c009' ? '<a class="btn secondary" href="#calculators/albi">Рассчитать ALBI</a>' : ''}${['c026','c027','c028','c056','c081'].includes(c.id) ? '<a class="btn secondary" href="#scales/deauville">Deauville / Lugano</a>' : ''}</div><div class="panel"><h2>1. Гистотип и локализация</h2><p><b>МКБ‑10:</b> ${esc((c.icd10 ?? []).join(', '))}</p>${c.icd10Note ? `<p class="fine">${esc(c.icd10Note)}</p>` : ''}<p><b>Происхождение:</b> ${esc(c.origin)}</p><p><b>Локализация:</b> ${esc(c.location)}</p></div><div class="panel"><h2 id="molecular" tabindex="-1">2. Молекулярные паттерны</h2><p>${esc(c.molecular).split('; ').join(' · ')}</p>${c.id === 'c001' ? '<p class="fine"><a href="./carcinogenesis.html#clonal-resistance">Клональная эволюция и резистентность</a></p>' : ''}</div><div class="panel"><h2>3. Диагностика</h2><p>${esc(c.diagnostics)}</p>${cardImagingLinks(c.id)}${['c085','c086','c087'].includes(c.id) ? '<p class="fine"><a href="./learning-library.html#topic-8">Справочник методов диагностики ЗНО</a></p>' : ''}</div><div class="panel"><h2>4. Онкомаркеры${c.markers.includes('продукция:')? ' и гормональная продукция':''}</h2><p>${esc(c.markers)}</p>${cardMarkerLinks(c.id)}</div>${c.id === 'c038' ? `<div class="panel"><h2>Стадирование · AJCC 9</h2><p>Версия 9 действует с 1 января 2025 года. При использовании AJCC 8 указывайте версию рядом со стадией. IVA по AJCC 8 означала T4 или N3 при M0. В AJCC 9 при M0 эти категории входят в стадию III, а IVA и IVB относятся только к M1.</p><p>${treatmentSource('https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/staging.html', 'Группы стадий AJCC 9 · ACS')} · ${treatmentSource('https://www.facs.org/quality-programs/cancer-programs/education/ajcc-protocol-webinar-on-version-9-staging-system-for-nasopharynx-cancer/', 'Версия и дата вступления в силу · ACS/AJCC')}</p></div>` : ''}${c.id === 'c005' ? `<p class="fine"><a href="#card/c044">Отдельная карточка аденокарциномы прямой кишки</a></p>` : ''}${renderStagingOverview(c.stageOverview)}${NON_TNM_CARD_INFO[c.id] ? renderNonTnmTreatment(c) : `<div class="panel"><h2>5. ${esc(c.treatmentHeading ?? 'Лечение по стадиям')}${stagingData.other[c.id] === 'Lugano' ? ' · Lugano' : c.id === 'c041' ? ' · FIGO' : ''}</h2><div class="tabs">${(CARD_STAGES[c.id] ?? STAGES).map(s=>`<button class="tab ${state.stage===s?'selected':''}" data-stage="${s}" aria-pressed="${state.stage===s}" onclick="setStage('${s}')">${s}</button>`).join('')}</div>${c.stageTreatmentNote ? `<p class="fine">${esc(c.stageTreatmentNote)}</p>` : ''}
+function card(){const c=DATA.find(x=>x.id===state.card);if(!c)return shell('Карточка не найдена','<p>Выберите нозологию в каталоге.</p>','catalog');const f=favs().includes(c.id);return shell(esc(c.title),`<div class="eyebrow">Карточка №${String(c.number).padStart(3,'0')} · ${esc(c.group)}</div><div class="actions">${btn(f?'★ В избранном':'☆ В избранное',`toggleFav('${c.id}')`)}${btn('Сохранить PDF','window.print()','secondary')}${stagingCardLink(c.id)}${c.id === 'c029' ? '<a class="btn secondary" href="#scales/r2iss">Рассчитать R2-ISS</a>' : ''}${c.id === 'c009' ? '<a class="btn secondary" href="#calculators/albi">Рассчитать ALBI</a>' : ''}${['c026','c027','c028','c056','c081'].includes(c.id) ? '<a class="btn secondary" href="#scales/deauville">Deauville / Lugano</a>' : ''}</div><div class="panel"><h2>1. Гистотип и локализация</h2><p><b>МКБ‑10:</b> ${esc((c.icd10 ?? []).join(', '))}</p>${c.icd10Note ? `<p class="fine">${esc(c.icd10Note)}</p>` : ''}<p><b>Происхождение:</b> ${esc(c.origin)}</p><p><b>Локализация:</b> ${esc(c.location)}</p></div><div class="panel"><h2 id="molecular" tabindex="-1">2. Молекулярные паттерны</h2><p>${esc(c.molecular).split('; ').join(' · ')}</p>${c.id === 'c090' ? '<p class="fine"><a href="./carcinogenesis.html#knudson">Гипотеза двух ударов Кнудсона</a></p>' : ''}${c.id === 'c001' ? '<p class="fine"><a href="./carcinogenesis.html#clonal-resistance">Клональная эволюция и резистентность</a></p>' : ''}</div><div class="panel"><h2>3. Диагностика</h2><p>${esc(c.diagnostics)}</p>${cardImagingLinks(c.id)}${['c085','c086','c087','c088','c089','c090','c091','c092','c093','c094'].includes(c.id) ? '<p class="fine"><a href="./learning-library.html#topic-8">Справочник методов диагностики ЗНО</a></p>' : ''}</div><div class="panel"><h2>4. Онкомаркеры${c.markers.includes('продукция:')? ' и гормональная продукция':''}</h2><p>${esc(c.markers)}</p>${cardMarkerLinks(c.id)}</div>${c.id === 'c038' ? `<div class="panel"><h2>Стадирование · AJCC 9</h2><p>Версия 9 действует с 1 января 2025 года. При использовании AJCC 8 указывайте версию рядом со стадией. IVA по AJCC 8 означала T4 или N3 при M0. В AJCC 9 при M0 эти категории входят в стадию III, а IVA и IVB относятся только к M1.</p><p>${treatmentSource('https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/staging.html', 'Группы стадий AJCC 9 · ACS')} · ${treatmentSource('https://www.facs.org/quality-programs/cancer-programs/education/ajcc-protocol-webinar-on-version-9-staging-system-for-nasopharynx-cancer/', 'Версия и дата вступления в силу · ACS/AJCC')}</p></div>` : ''}${c.id === 'c005' ? `<p class="fine"><a href="#card/c044">Отдельная карточка аденокарциномы прямой кишки</a></p>` : ''}${renderStagingOverview(c.stageOverview)}${NON_TNM_CARD_INFO[c.id] ? renderNonTnmTreatment(c) : `<div class="panel"><h2>5. ${esc(c.treatmentHeading ?? 'Лечение по стадиям')}${stagingData.other[c.id] === 'Lugano' ? ' · Lugano' : c.id === 'c041' ? ' · FIGO' : ''}</h2><div class="tabs">${(CARD_STAGES[c.id] ?? STAGES).map(s=>`<button class="tab ${state.stage===s?'selected':''}" data-stage="${s}" aria-pressed="${state.stage===s}" onclick="setStage('${s}')">${s}</button>`).join('')}</div>${c.stageTreatmentNote ? `<p class="fine">${esc(c.stageTreatmentNote)}</p>` : ''}
 ${stagingData.other[c.id] === 'Lugano' ? `<p class="fine">Распространённость определяют по Lugano. При выборе терапии дополнительно учитывают гистотип, объём поражения и факторы риска. ${treatmentSource('https://www.ncbi.nlm.nih.gov/books/NBK66038/table/CDR0000062675__176/', 'Критерии Lugano')}</p>` : ''}<p id="stageContent" aria-live="polite"><b>${state.stage}:</b> ${esc(c[state.stage])}</p>${renderStageSituations(c.stageSituations?.[state.stage])}${cardTakeaway(c, state.stage)}${stageExtras(c)}<p class="fine">${c.treatmentHeading ? 'Категории лечения приведены укрупнённо.' : 'Стадии приведены укрупнённо.'} Реальная тактика определяется гистотипом, подстадией, биомаркерами, резектабельностью, функциональным статусом и линией терапии.</p></div>`}<div class="notice"><b>Статус:</b> редакционный черновик. Независимая медицинская проверка не проведена.</div>${c.references?.length ? `<div class="sources">Источники по нозологии: ${c.references.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</div>` : ''}<div class="sources">Источники для проверки: ${sources.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</div>`,'catalog')}
 
 // Редакционные примеры режимов. Не использовать как индивидуальные назначения.
@@ -2384,6 +2391,80 @@ function findCards(query, group = 'Все') {
 }
 
 const STAGE_DRUG_NOTES = {
+  "c088": {
+    "Операбельная": [
+      "Единой схемы для этой ситуации нет. Выбор зависит от лечебной цели, клинической подгруппы и возможности локального контроля.",
+      "https://doi.org/10.1016/j.esmoop.2024.104121"
+    ],
+    "Местнораспространённая": [
+      "Единой схемы для этой ситуации нет. Выбор зависит от лечебной цели, клинической подгруппы и возможности локального контроля.",
+      "https://doi.org/10.1016/j.esmoop.2024.104121"
+    ]
+  },
+  "c089": {
+    "Благоприятная подгруппа": [
+      "Единой схемы для этой ситуации нет. Выбор зависит от лечебной цели, клинической подгруппы и возможности локального контроля.",
+      "https://www.esmo.org/guidelines/esmo-clinical-practice-guideline-cancers-of-unknown-primary-site"
+    ]
+  },
+  "c090": {
+    "Внутриглазная": [
+      "Для этой ситуации протокол выбирают в профильном центре по критериям риска, предшествующему лечению и цели терапии. См. источник по указанной лечебной ситуации.",
+      "https://www.cancer.gov/types/retinoblastoma/hp/retinoblastoma-treatment-pdq"
+    ],
+    "Экстраокулярная": [
+      "Для этой ситуации протокол выбирают в профильном центре по критериям риска, предшествующему лечению и цели терапии. См. источник по указанной лечебной ситуации.",
+      "https://www.cancer.gov/types/retinoblastoma/hp/retinoblastoma-treatment-pdq"
+    ]
+  },
+  "c091": {
+    "Метастатическая": [
+      "Для этой ситуации протокол выбирают в профильном центре по критериям риска, предшествующему лечению и цели терапии. См. источник по указанной лечебной ситуации.",
+      "https://www.cancer.gov/types/kidney/hp/wilms-treatment-pdq"
+    ],
+    "Двусторонняя": [
+      "Для этой ситуации протокол выбирают в профильном центре по критериям риска, предшествующему лечению и цели терапии. См. источник по указанной лечебной ситуации.",
+      "https://www.cancer.gov/types/kidney/hp/wilms-treatment-pdq"
+    ]
+  },
+  "c092": {
+    "Низкий риск": [
+      "Для этой ситуации протокол выбирают в профильном центре по критериям риска, предшествующему лечению и цели терапии. См. источник по указанной лечебной ситуации.",
+      "https://www.cancer.gov/types/neuroblastoma/hp/neuroblastoma-treatment-pdq"
+    ],
+    "Промежуточный риск": [
+      "Для этой ситуации протокол выбирают в профильном центре по критериям риска, предшествующему лечению и цели терапии. См. источник по указанной лечебной ситуации.",
+      "https://www.cancer.gov/types/neuroblastoma/hp/neuroblastoma-treatment-pdq"
+    ],
+    "Рецидив": [
+      "Для этой ситуации протокол выбирают в профильном центре по критериям риска, предшествующему лечению и цели терапии. См. источник по указанной лечебной ситуации.",
+      "https://www.cancer.gov/types/neuroblastoma/hp/neuroblastoma-treatment-pdq"
+    ]
+  },
+  "c093": {
+    "Низкий риск": [
+      "Для этой ситуации протокол выбирают в профильном центре по критериям риска, предшествующему лечению и цели терапии. См. источник по указанной лечебной ситуации.",
+      "https://www.cancer.gov/types/soft-tissue-sarcoma/hp/rhabdomyosarcoma-treatment-pdq"
+    ],
+    "Метастатическая или рецидив": [
+      "Для этой ситуации протокол выбирают в профильном центре по критериям риска, предшествующему лечению и цели терапии. См. источник по указанной лечебной ситуации.",
+      "https://www.cancer.gov/types/soft-tissue-sarcoma/hp/rhabdomyosarcoma-treatment-pdq"
+    ]
+  },
+  "c094": {
+    "Высокий риск": [
+      "Для этой ситуации протокол выбирают в профильном центре по критериям риска, предшествующему лечению и цели терапии. См. источник по указанной лечебной ситуации.",
+      "https://www.cancer.gov/types/brain/hp/child-cns-embryonal-treatment-pdq"
+    ],
+    "Дети раннего возраста": [
+      "Для этой ситуации протокол выбирают в профильном центре по критериям риска, предшествующему лечению и цели терапии. См. источник по указанной лечебной ситуации.",
+      "https://www.cancer.gov/types/brain/hp/child-cns-embryonal-treatment-pdq"
+    ],
+    "Рецидив": [
+      "Для этой ситуации протокол выбирают в профильном центре по критериям риска, предшествующему лечению и цели терапии. См. источник по указанной лечебной ситуации.",
+      "https://www.cancer.gov/types/brain/hp/child-cns-embryonal-treatment-pdq"
+    ]
+  },
   c085: {'Рецидив': ['Единой спасительной схемы нет. Выбор зависит от первой линии, ремиссии и трансплантационной стратегии.', 'https://doi.org/10.1182/blood-2019-01-894980']},
   c086: {
     'Локализованная': ['Единая периоперационная системная схема для ограниченной опухоли не установлена. При неинвазивном уротелиальном поражении простатической уретры применяется отдельный алгоритм.', 'https://uroweb.org/guidelines/primary-urethral-carcinoma/chapter/disease-management'],
@@ -2742,6 +2823,108 @@ const STAGE_DRUG_NOTES = {
 };
 
 const STAGE_SURGERY = {
+  "c088": {
+    "Операбельная": {
+      "procedure": "Эндоскопическая эндоназальная или комбинированная резекция по анатомии. Спланировать отрицательные края и реконструкцию основания черепа.",
+      "url": "https://doi.org/10.1016/j.esmoop.2024.104121"
+    },
+    "Местнораспространённая": {
+      "procedure": "Повторно оценить резектабельность после индукции, если она выбрана. Учитывать орбиту, твёрдую мозговую оболочку и внутричерепные структуры.",
+      "url": "https://doi.org/10.1016/j.esmoop.2024.104121"
+    },
+    "Рецидив или метастазы": {
+      "procedure": "Спасительная резекция возможна при локальном контролируемом рецидиве. Оценить последствия предшествующего облучения.",
+      "url": "https://doi.org/10.1016/j.esmoop.2024.104121"
+    }
+  },
+  "c089": {
+    "Благоприятная подгруппа": {
+      "procedure": "Радикальное удаление одиночного метастаза рассматривают у отобранных больных после полного стадирования. Сравнить с радикальным облучением.",
+      "url": "https://www.esmo.org/guidelines/esmo-clinical-practice-guideline-cancers-of-unknown-primary-site"
+    },
+    "Неблагоприятная подгруппа": {
+      "procedure": "Циторедуктивную операцию рутинно не проводят. Вмешательство возможно для биопсии или контроля симптомов.",
+      "url": "https://www.esmo.org/guidelines/esmo-clinical-practice-guideline-cancers-of-unknown-primary-site"
+    }
+  },
+  "c090": {
+    "Внутриглазная": {
+      "procedure": "Первичная энуклеация при далеко зашедшем одностороннем заболевании по решению офтальмоонколога. Избегать перфорации глаза, получить достаточный отрезок зрительного нерва.",
+      "url": "https://www.cancer.gov/types/retinoblastoma/hp/retinoblastoma-treatment-pdq"
+    },
+    "После энуклеации": {
+      "procedure": "Пересмотр гистологии в референсном центре до выбора адъювантного лечения.",
+      "url": "https://www.cancer.gov/types/retinoblastoma/hp/retinoblastoma-treatment-pdq"
+    },
+    "Экстраокулярная": {
+      "procedure": "При орбитальном распространении локальный контроль согласуют с системной терапией. Немедленная расширенная операция не является универсальной тактикой.",
+      "url": "https://www.cancer.gov/types/retinoblastoma/hp/retinoblastoma-treatment-pdq"
+    }
+  },
+  "c091": {
+    "Односторонняя M0": {
+      "procedure": "По COG обычно первичная нефрэктомия, по SIOP — после предоперационной ХТ. Отобрать регионарные узлы и избегать разрыва опухоли.",
+      "url": "https://www.cancer.gov/types/kidney/hp/wilms-treatment-pdq"
+    },
+    "Метастатическая": {
+      "procedure": "Операцию на почке планируют с учётом ответа и резектабельности. Отдельно обсудить локальный контроль остаточных метастазов.",
+      "url": "https://www.cancer.gov/types/kidney/hp/wilms-treatment-pdq"
+    },
+    "Двусторонняя": {
+      "procedure": "После предоперационной ХТ спланировать нефронсберегающую резекцию с обеих сторон, если достижим онкологический контроль.",
+      "url": "https://www.cancer.gov/types/kidney/hp/wilms-treatment-pdq"
+    }
+  },
+  "c092": {
+    "Низкий риск": {
+      "procedure": "Резекция при подходящей анатомии и ожидаемой пользе. В отдельных низкорисковых ситуациях возможно наблюдение.",
+      "url": "https://www.cancer.gov/types/neuroblastoma/hp/neuroblastoma-treatment-pdq"
+    },
+    "Промежуточный риск": {
+      "procedure": "Оценить IDRF и ответ на ХТ перед операцией. Сохранение жизненно важных органов имеет приоритет при прогнозируемом тяжёлом ущербе.",
+      "url": "https://www.cancer.gov/types/neuroblastoma/hp/neuroblastoma-treatment-pdq"
+    },
+    "Высокий риск": {
+      "procedure": "Отсроченная резекция по протоколу после индукции. Оценить сосудистые и органные IDRF.",
+      "url": "https://www.cancer.gov/types/neuroblastoma/hp/neuroblastoma-treatment-pdq"
+    },
+    "Рецидив": {
+      "procedure": "Локальная резекция обсуждается по распространённости, ответу и предшествующему лечению.",
+      "url": "https://www.cancer.gov/types/neuroblastoma/hp/neuroblastoma-treatment-pdq"
+    }
+  },
+  "c093": {
+    "Низкий риск": {
+      "procedure": "Первичное удаление при достижимом контроле с сохранением функции. В остальных случаях биопсия и планирование отсроченного локального лечения.",
+      "url": "https://www.cancer.gov/types/soft-tissue-sarcoma/hp/rhabdomyosarcoma-treatment-pdq"
+    },
+    "Промежуточный или высокий риск": {
+      "procedure": "Момент и объём резекции согласовать с ХТ и ЛТ. При невозможности функционально приемлемой резекции рассмотреть лучевой контроль.",
+      "url": "https://www.cancer.gov/types/soft-tissue-sarcoma/hp/rhabdomyosarcoma-treatment-pdq"
+    },
+    "Метастатическая или рецидив": {
+      "procedure": "Операцию используют для локального контроля у выбранных пациентов. Учитывать системное распространение и предыдущую ЛТ.",
+      "url": "https://www.cancer.gov/types/soft-tissue-sarcoma/hp/rhabdomyosarcoma-treatment-pdq"
+    }
+  },
+  "c094": {
+    "Стандартный риск": {
+      "procedure": "Максимально безопасная резекция. Раннюю послеоперационную МРТ использовать для оценки остатка.",
+      "url": "https://www.cancer.gov/types/brain/hp/child-cns-embryonal-treatment-pdq"
+    },
+    "Высокий риск": {
+      "procedure": "Максимально безопасная резекция первичного очага. Объём вмешательства определяет риск неврологического дефицита.",
+      "url": "https://www.cancer.gov/types/brain/hp/child-cns-embryonal-treatment-pdq"
+    },
+    "Дети раннего возраста": {
+      "procedure": "Резекция с учётом возраста, анатомии и риска синдрома задней черепной ямки.",
+      "url": "https://www.cancer.gov/types/brain/hp/child-cns-embryonal-treatment-pdq"
+    },
+    "Рецидив": {
+      "procedure": "Повторную резекцию обсуждают в экспертном центре по локализации и клинической цели.",
+      "url": "https://www.cancer.gov/types/brain/hp/child-cns-embryonal-treatment-pdq"
+    }
+  },
   c085: Object.fromEntries(['Не-высокий риск', 'Высокий риск', 'Рецидив'].map(stage => [
     stage, {procedure: 'Резекция не применяется. Алло- или ауто-ТГСК обсуждают в отдельных ситуациях рецидива по молекулярному ответу.', url: 'https://doi.org/10.1182/blood-2019-01-894980'},
   ])),
@@ -4382,6 +4565,13 @@ const SURGICAL_ALGORITHMS = [
 ];
 
 const SURGICAL_CARD_NOTES = [
+  ["c088", "Эндоскопическая эндоназальная или комбинированная резекция по анатомии. Спланировать отрицательные края и реконструкцию основания черепа.", "Указать Hyams, края, инвазию кости и твёрдой мозговой оболочки по материалу.", "2026-11-30"],
+  ["c089", "Радикальное удаление одиночного метастаза рассматривают у отобранных больных после полного стадирования. Сравнить с радикальным облучением.", "Зафиксировать гистотип, ИГХ и материал, доступный для молекулярного исследования.", "2026-11-30"],
+  ["c090", "Первичная энуклеация при далеко зашедшем одностороннем заболевании по решению офтальмоонколога. Избегать перфорации глаза, получить достаточный отрезок зрительного нерва.", "Указать распространение в хориоидею, склеру, постламинарный зрительный нерв и его пересечённый край.", "2026-11-30"],
+  ["c091", "По COG обычно первичная нефрэктомия, по SIOP — после предоперационной ХТ. Отобрать регионарные узлы и избегать разрыва опухоли.", "Указать гистологическую группу, анаплазию, реакцию на предоперационное лечение, края, узлы и разрыв.", "2026-11-30"],
+  ["c092", "Резекция при подходящей анатомии и ожидаемой пользе. В отдельных низкорисковых ситуациях возможно наблюдение.", "Описать гистологию по INPC и направить материал на необходимые молекулярные исследования.", "2026-11-30"],
+  ["c093", "Первичное удаление при достижимом контроле с сохранением функции. В остальных случаях биопсия и планирование отсроченного локального лечения.", "Указать края, регионарные узлы, остаток и статус FOXO1 в интегрированном заключении.", "2026-11-30"],
+  ["c094", "Максимально безопасная резекция. Раннюю послеоперационную МРТ использовать для оценки остатка.", "Указать интегрированный диагноз WHO CNS5 и сопоставить с ранней послеоперационной МРТ.", "2026-11-30"],
   ['c086', 'Верифицировать первичный очаг, гистотип и протяжённость, оценить узлы и М1. До операции спланировать оценку краёв и реконструкцию или деривацию мочи.', 'Указать гистотип, grade, глубину инвазии, лимфоваскулярную инвазию, края и статус узлов. Применить соответствующую ветку TNM.', '2026-11-30'],
   ['c087', 'До резекции остаточной опухоли зафиксировать динамику АФП и β-ХГЧ, распространённость и возможность полного удаления. При медиастинальной локализации заранее оценить необходимость сосудистой и лёгочной резекции.', 'Указать жизнеспособную герминогенную опухоль, тератому, некроз или фиброз, возможную соматическую малигнизацию и края.', '2026-11-30'],
   ["c077", "Сопоставить размеры опухоли и зрительный прогноз с возможностью органосохранения.", "При наличии материала указать тип опухоли, размеры, вовлечение цилиарного тела и экстрасклеральный рост; данные генетического риска оформлять отдельно.", "26.11.2026"],
@@ -4443,6 +4633,11 @@ const SURGICAL_CARD_NOTES = [
 ];
 
 const SURGICAL_VIDEO_SUPPLEMENTS = {
+  "c088": {
+    "title": "Интраоперационное исследование края при эстезионейробластоме",
+    "note": "Video S1 в открытой статье. Короткий фрагмент забора материала для замороженного среза.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13431726/"
+  },
   c087: {title:'Резекция остаточной медиастинальной герминогенной опухоли после BEP', note:'Учебный видеослучай CTSNet. Показаны этапы роботической резекции остаточной массы после лечения первичной медиастинальной несеминомы.', url:'https://www.ctsnet.org/article-video/robotic-resection-residual-mediastinal-germ-cell-tumor-pulmonary-and-pericardial-involvement/'},
   c077: {"title": "Установка аппликатора при иридоцилиарной меланоме", "note": "Операционные видеоприложения к открытой статье. Показаны этапы установки переднего аппликатора.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11232867/"},
   c078: {"title": "Открытая панкреатодуоденальная резекция", "note": "Stanford Surgery · разбор открытой операции при аденокарциноме ампулы. Включены визуализация, операционные этапы и послеоперационная морфология.", "url": "https://www.youtube.com/watch?v=DHhTFR9iOls"},
