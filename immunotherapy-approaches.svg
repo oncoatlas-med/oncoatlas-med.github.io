@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2147" viewBox="0 0 1280 2147" font-family="Arial, Liberation Sans, sans-serif" role="img" aria-labelledby="chart-title chart-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="4526" viewBox="0 0 1280 4526" font-family="Arial, Liberation Sans, sans-serif" role="img" aria-labelledby="chart-title chart-desc">
 <title id="chart-title">Иммунотерапия: основные подходы</title>
-<desc id="chart-desc">PD-1 / PD-L1. Пембролизумаб, ниволумаб; атезолизумаб, дурвалумаб. Блокада ингибирующего взаимодействия PD-1–PD-L1. CTLA-4. Ипилимумаб, тремелимумаб. Блокада CTLA-4, влияющего преимущественно на раннюю активацию Т-клеток. LAG-3. Релатлимаб + ниволумаб. Комбинированная блокада LAG-3 и PD-1; один из вариантов терапии определённой меланомы. CAR-T. Анти-CD19 и анти-BCMA клеточные продукты. Генно-модифицированные Т-клетки с химерным антигенным рецептором; распознавание антигена не требует MHC. TCR-T. Афамитресген аутолейцел. Генно-модифицированный TCR распознаёт пептидный антиген в комплексе с HLA; требуется соответствующий HLA/антиген. Биспецифические антитела. Блинатумомаб, эпкоритамаб, глофитамаб, теклистамаб, тарлатамаб. Связывают CD3 на Т-клетке и опухолевый антиген, способствуя направленному цитолизу. TIL-терапия. Лифилейцел. Выделение и ex vivo экспансия опухоль-инфильтрирующих лимфоцитов с последующей инфузией. Онколитические вирусы. Талимоген лагерпарепвек (T-VEC). Локальная репликация вируса в опухолевой ткани и индукция иммунного ответа. Терапевтические вакцины. Сипулейцел-T. Аутологичная клеточная иммунотерапия, направленная на индукцию антиген-специфического ответа.</desc>
-<rect x="0" y="0" width="1280" height="2147" rx="0" fill="#eaf0f6"/>
+<desc id="chart-desc">PD-1 / PD-L1. Пембролизумаб, ниволумаб; атезолизумаб, дурвалумаб. Блокада ингибирующего взаимодействия PD-1–PD-L1. CTLA-4. Ипилимумаб, тремелимумаб. Блокада CTLA-4, влияющего преимущественно на раннюю активацию Т-клеток. LAG-3. Релатлимаб + ниволумаб. Комбинированная блокада LAG-3 и PD-1; один из вариантов терапии определённой меланомы. CAR-T. Анти-CD19 и анти-BCMA клеточные продукты. Генно-модифицированные Т-клетки с химерным антигенным рецептором; распознавание антигена не требует MHC. TCR-T. Афамитресген аутолейцел. Генно-модифицированный TCR распознаёт пептидный антиген в комплексе с HLA; требуется соответствующий HLA/антиген. Биспецифические антитела. Блинатумомаб, эпкоритамаб, глофитамаб, теклистамаб, тарлатамаб. Связывают CD3 на Т-клетке и опухолевый антиген, способствуя направленному цитолизу. TIL-терапия. Лифилейцел. Выделение и ex vivo экспансия опухоль-инфильтрирующих лимфоцитов с последующей инфузией. Онколитические вирусы. Талимоген лагерпарепвек (T-VEC). Локальная репликация вируса в опухолевой ткани и индукция иммунного ответа. Терапевтические вакцины. Сипулейцел-T. Аутологичная клеточная иммунотерапия, направленная на индукцию антиген-специфического ответа. Антитело → блокада PD-1 на Т-клетке или PD-L1 на опухолевых и иммунных клетках → ослабление тормозящего сигнала. Пембролизумаб: нерезектабельная или метастатическая меланома. При метастатическом неплоскоклеточном НМРЛ без аберраций EGFR и ALK — пример первой линии в сочетании с платиной и пеметрекседом. Антитело → CTLA-4 → ослабление конкуренции с CD28 за CD80/CD86 → усиление костимуляции Т-клетки. Ипилимумаб + ниволумаб: первая линия распространённого почечно-клеточного рака промежуточного или плохого прогноза по IMDC. Релатлимаб → LAG-3, ниволумаб → PD-1. Двойная блокада ослабляет тормозящие сигналы Т-клетки. Нерезектабельная или метастатическая меланома у пациентов от 12 лет (релатлимаб + ниволумаб). CAR на Т-клетке → поверхностный CD19 или BCMA → активация Т-клетки и цитолиз. Тисагенлеклейсел: рефрактерный B-ОЛЛ или ≥2-й рецидив у пациентов ≤25 лет. Идекабтаген виклейсел у взрослых: рецидивная или рефрактерная множественная миелома после ≥2 линий, включая иммуномодулятор, ингибитор протеасом и анти-CD38. Модифицированный TCR → пептид MAGE-A4 на совместимом HLA-A*02 → активация Т-клетки и цитолиз. Афамитресген аутолейцел: нерезектабельная или метастатическая синовиальная саркома после химиотерапии у пациентов ≥12 лет с экспрессией MAGE-A4 и одним из указанных в инструкции аллелей HLA-A*02. Антитело соединяет CD3 Т-клетки с антигеном опухоли → формирование контакта → направленный цитолиз. Блинатумомаб: консолидация при CD19⁺ Ph⁻ B-ОЛЛ. Тарлатамаб у взрослых: распространённый мелкоклеточный рак лёгкого при прогрессировании на фоне или после платиносодержащей химиотерапии. Опухолевый материал → выделение и экспансия TIL → инфузия → распознавание опухолевых антигенов собственными TCR. Лифилейцел: нерезектабельная или метастатическая меланома у взрослых после анти-PD-1, при BRAF V600⁺ также после ингибитора BRAF ± ингибитор MEK. Ускоренное одобрение FDA. Введение T-VEC в очаг → локальный онколиз → высвобождение антигенов и возможная активация Т-клеточного ответа. Местное лечение нерезектабельных кожных, подкожных или лимфоузловых очагов меланомы при рецидиве после операции. Польза для общей выживаемости и эффект на висцеральные метастазы не установлены. Аутологичные клетки с антигенпрезентирующей активностью → иммунный ответ против простатической кислой фосфатазы (PAP). Сипулейцел-T: бессимптомный или малосимптомный метастатический кастрационно-резистентный рак предстательной железы.</desc>
+<rect x="0" y="0" width="1280" height="4526" rx="0" fill="#eaf0f6"/>
 <rect x="18" y="18" width="1244" height="117" rx="14" fill="#0c3c69"/>
 <text x="49" y="68" font-size="44" font-weight="700" fill="#fff">Иммунотерапия: основные подходы</text>
 <text x="49" y="108" font-size="29" font-weight="400" fill="#e1eef8">Иммуноонкология</text>
-<rect x="18" y="152" width="614" height="338" rx="14" fill="#fff"/>
+<rect x="18" y="152" width="614" height="818" rx="14" fill="#fff"/>
 <rect x="18" y="152" width="614" height="64" rx="14" fill="#115986"/>
 <circle cx="51" cy="184" r="20" fill="#132f48" opacity=".34"/>
 <text x="44" y="192" font-size="23" font-weight="700" fill="#fff">1</text>
@@ -18,7 +18,21 @@
 <text x="44" y="391" font-size="25" font-weight="700" fill="#115986">Механизм</text>
 <text x="44" y="425" font-size="30" font-weight="400" fill="#162b3d">Блокада ингибирующего</text>
 <text x="44" y="461" font-size="30" font-weight="400" fill="#162b3d">взаимодействия PD-1–PD-L1.</text>
-<rect x="648" y="152" width="614" height="338" rx="14" fill="#fff"/>
+<rect x="27" y="490" width="596" height="196" rx="9" fill="#eaf0f4"/>
+<text x="44" y="523" font-size="25" font-weight="700" fill="#115986">Путь воздействия</text>
+<text x="44" y="557" font-size="30" font-weight="400" fill="#162b3d">Антитело → блокада PD-1 на Т-клетке</text>
+<text x="44" y="593" font-size="30" font-weight="400" fill="#162b3d">или PD-L1 на опухолевых и иммунных</text>
+<text x="44" y="629" font-size="30" font-weight="400" fill="#162b3d">клетках → ослабление тормозящего</text>
+<text x="44" y="665" font-size="30" font-weight="400" fill="#162b3d">сигнала.</text>
+<rect x="27" y="694" width="596" height="268" rx="9" fill="#eaf0f4"/>
+<text x="44" y="727" font-size="25" font-weight="700" fill="#115986">Примеры ЗНО и клинических ситуаций</text>
+<text x="44" y="761" font-size="30" font-weight="400" fill="#162b3d">Пембролизумаб: нерезектабельная</text>
+<text x="44" y="797" font-size="30" font-weight="400" fill="#162b3d">или метастатическая меланома. При</text>
+<text x="44" y="833" font-size="30" font-weight="400" fill="#162b3d">метастатическом неплоскоклеточном</text>
+<text x="44" y="869" font-size="30" font-weight="400" fill="#162b3d">НМРЛ без аберраций EGFR и ALK —</text>
+<text x="44" y="905" font-size="30" font-weight="400" fill="#162b3d">пример первой линии в сочетании с</text>
+<text x="44" y="941" font-size="30" font-weight="400" fill="#162b3d">платиной и пеметрекседом.</text>
+<rect x="648" y="152" width="614" height="746" rx="14" fill="#fff"/>
 <rect x="648" y="152" width="614" height="64" rx="14" fill="#147260"/>
 <circle cx="681" cy="184" r="20" fill="#132f48" opacity=".34"/>
 <text x="674" y="192" font-size="23" font-weight="700" fill="#fff">2</text>
@@ -31,106 +45,211 @@
 <text x="674" y="389" font-size="30" font-weight="400" fill="#162b3d">Блокада CTLA-4, влияющего</text>
 <text x="674" y="425" font-size="30" font-weight="400" fill="#162b3d">преимущественно на раннюю</text>
 <text x="674" y="461" font-size="30" font-weight="400" fill="#162b3d">активацию Т-клеток.</text>
-<rect x="18" y="506" width="614" height="338" rx="14" fill="#fff"/>
-<rect x="18" y="506" width="614" height="64" rx="14" fill="#634689"/>
-<circle cx="51" cy="538" r="20" fill="#132f48" opacity=".34"/>
-<text x="44" y="546" font-size="23" font-weight="700" fill="#fff">3</text>
-<text x="82" y="548" font-size="32" font-weight="700" fill="#fff">LAG-3</text>
-<rect x="27" y="580" width="596" height="88" rx="9" fill="#f1eef4"/>
-<text x="44" y="613" font-size="25" font-weight="700" fill="#634689">Препараты и подходы</text>
-<text x="44" y="647" font-size="30" font-weight="400" fill="#162b3d">Релатлимаб + ниволумаб</text>
-<rect x="27" y="676" width="596" height="160" rx="9" fill="#f1eef4"/>
-<text x="44" y="709" font-size="25" font-weight="700" fill="#634689">Механизм</text>
-<text x="44" y="743" font-size="30" font-weight="400" fill="#162b3d">Комбинированная блокада LAG-3 и</text>
-<text x="44" y="779" font-size="30" font-weight="400" fill="#162b3d">PD-1; один из вариантов терапии</text>
-<text x="44" y="815" font-size="30" font-weight="400" fill="#162b3d">определённой меланомы.</text>
-<rect x="648" y="506" width="614" height="470" rx="14" fill="#fff"/>
-<rect x="648" y="506" width="614" height="64" rx="14" fill="#225e97"/>
-<circle cx="681" cy="538" r="20" fill="#132f48" opacity=".34"/>
-<text x="674" y="546" font-size="23" font-weight="700" fill="#fff">4</text>
-<text x="712" y="548" font-size="32" font-weight="700" fill="#fff">CAR-T</text>
-<rect x="657" y="580" width="596" height="124" rx="9" fill="#ebf1f6"/>
-<text x="674" y="613" font-size="25" font-weight="700" fill="#225e97">Препараты и подходы</text>
-<text x="674" y="647" font-size="30" font-weight="400" fill="#162b3d">Анти-CD19 и анти-BCMA клеточные</text>
-<text x="674" y="683" font-size="30" font-weight="400" fill="#162b3d">продукты</text>
-<rect x="657" y="712" width="596" height="196" rx="9" fill="#ebf1f6"/>
-<text x="674" y="745" font-size="25" font-weight="700" fill="#225e97">Механизм</text>
-<text x="674" y="779" font-size="30" font-weight="400" fill="#162b3d">Генно-модифицированные Т-клетки с</text>
-<text x="674" y="815" font-size="30" font-weight="400" fill="#162b3d">химерным антигенным рецептором;</text>
-<text x="674" y="851" font-size="30" font-weight="400" fill="#162b3d">распознавание антигена не требует</text>
-<text x="674" y="887" font-size="30" font-weight="400" fill="#162b3d">MHC.</text>
-<rect x="657" y="916" width="596" height="52" rx="9" fill="#ebf1f6"/>
-<text x="674" y="948" font-size="25" font-weight="700" fill="#225e97">Мишени в примерах · CD19 и BCMA</text>
-<rect x="18" y="992" width="614" height="465" rx="14" fill="#fff"/>
-<rect x="18" y="992" width="614" height="64" rx="14" fill="#176f75"/>
-<circle cx="51" cy="1024" r="20" fill="#132f48" opacity=".34"/>
-<text x="44" y="1032" font-size="23" font-weight="700" fill="#fff">5</text>
-<text x="82" y="1034" font-size="32" font-weight="700" fill="#fff">TCR-T</text>
-<rect x="27" y="1066" width="596" height="88" rx="9" fill="#eaf2f3"/>
-<text x="44" y="1099" font-size="25" font-weight="700" fill="#176f75">Препараты и подходы</text>
-<text x="44" y="1133" font-size="30" font-weight="400" fill="#162b3d">Афамитресген аутолейцел</text>
-<rect x="27" y="1162" width="596" height="196" rx="9" fill="#eaf2f3"/>
-<text x="44" y="1195" font-size="25" font-weight="700" fill="#176f75">Механизм</text>
-<text x="44" y="1229" font-size="30" font-weight="400" fill="#162b3d">Генно-модифицированный TCR</text>
-<text x="44" y="1265" font-size="30" font-weight="400" fill="#162b3d">распознаёт пептидный антиген в</text>
-<text x="44" y="1301" font-size="30" font-weight="400" fill="#162b3d">комплексе с HLA; требуется</text>
-<text x="44" y="1337" font-size="30" font-weight="400" fill="#162b3d">соответствующий HLA/антиген.</text>
-<rect x="27" y="1366" width="596" height="83" rx="9" fill="#eaf2f3"/>
-<text x="44" y="1398" font-size="25" font-weight="700" fill="#176f75">Пример мишени · пептид MAGE-A4 в</text>
-<text x="44" y="1429" font-size="25" font-weight="700" fill="#176f75">комплексе с HLA</text>
-<rect x="648" y="992" width="614" height="465" rx="14" fill="#fff"/>
-<rect x="648" y="992" width="614" height="64" rx="14" fill="#90295c"/>
-<circle cx="681" cy="1024" r="20" fill="#132f48" opacity=".34"/>
-<text x="674" y="1032" font-size="23" font-weight="700" fill="#fff">6</text>
-<text x="712" y="1034" font-size="32" font-weight="700" fill="#fff">Биспецифические антитела</text>
-<rect x="657" y="1066" width="596" height="124" rx="9" fill="#f5ecf0"/>
-<text x="674" y="1099" font-size="25" font-weight="700" fill="#90295c">Препараты и подходы</text>
-<text x="674" y="1133" font-size="30" font-weight="400" fill="#162b3d">Блинатумомаб, эпкоритамаб,</text>
-<text x="674" y="1169" font-size="30" font-weight="400" fill="#162b3d">глофитамаб, теклистамаб, тарлатамаб</text>
-<rect x="657" y="1198" width="596" height="160" rx="9" fill="#f5ecf0"/>
-<text x="674" y="1231" font-size="25" font-weight="700" fill="#90295c">Механизм</text>
-<text x="674" y="1265" font-size="30" font-weight="400" fill="#162b3d">Связывают CD3 на Т-клетке и</text>
-<text x="674" y="1301" font-size="30" font-weight="400" fill="#162b3d">опухолевый антиген, способствуя</text>
-<text x="674" y="1337" font-size="30" font-weight="400" fill="#162b3d">направленному цитолизу.</text>
-<rect x="657" y="1366" width="596" height="83" rx="9" fill="#f5ecf0"/>
-<text x="674" y="1398" font-size="25" font-weight="700" fill="#90295c">Примеры пар мишеней · CD19 × CD3 и DLL3</text>
-<text x="674" y="1429" font-size="25" font-weight="700" fill="#90295c">× CD3</text>
-<rect x="18" y="1473" width="614" height="338" rx="14" fill="#fff"/>
-<rect x="18" y="1473" width="614" height="64" rx="14" fill="#326458"/>
-<circle cx="51" cy="1505" r="20" fill="#132f48" opacity=".34"/>
-<text x="44" y="1513" font-size="23" font-weight="700" fill="#fff">7</text>
-<text x="82" y="1515" font-size="32" font-weight="700" fill="#fff">TIL-терапия</text>
-<rect x="27" y="1547" width="596" height="88" rx="9" fill="#edf1f0"/>
-<text x="44" y="1580" font-size="25" font-weight="700" fill="#326458">Препараты и подходы</text>
-<text x="44" y="1614" font-size="30" font-weight="400" fill="#162b3d">Лифилейцел</text>
-<rect x="27" y="1643" width="596" height="160" rx="9" fill="#edf1f0"/>
-<text x="44" y="1676" font-size="25" font-weight="700" fill="#326458">Механизм</text>
-<text x="44" y="1710" font-size="30" font-weight="400" fill="#162b3d">Выделение и ex vivo экспансия</text>
-<text x="44" y="1746" font-size="30" font-weight="400" fill="#162b3d">опухоль-инфильтрирующих</text>
-<text x="44" y="1782" font-size="30" font-weight="400" fill="#162b3d">лимфоцитов с последующей инфузией.</text>
-<rect x="648" y="1473" width="614" height="338" rx="14" fill="#fff"/>
-<rect x="648" y="1473" width="614" height="64" rx="14" fill="#984809"/>
-<circle cx="681" cy="1505" r="20" fill="#132f48" opacity=".34"/>
-<text x="674" y="1513" font-size="23" font-weight="700" fill="#fff">8</text>
-<text x="712" y="1515" font-size="32" font-weight="700" fill="#fff">Онколитические вирусы</text>
-<rect x="657" y="1547" width="596" height="88" rx="9" fill="#f6efe9"/>
-<text x="674" y="1580" font-size="25" font-weight="700" fill="#984809">Препараты и подходы</text>
-<text x="674" y="1614" font-size="30" font-weight="400" fill="#162b3d">Талимоген лагерпарепвек (T-VEC)</text>
-<rect x="657" y="1643" width="596" height="160" rx="9" fill="#f6efe9"/>
-<text x="674" y="1676" font-size="25" font-weight="700" fill="#984809">Механизм</text>
-<text x="674" y="1710" font-size="30" font-weight="400" fill="#162b3d">Локальная репликация вируса в</text>
-<text x="674" y="1746" font-size="30" font-weight="400" fill="#162b3d">опухолевой ткани и индукция</text>
-<text x="674" y="1782" font-size="30" font-weight="400" fill="#162b3d">иммунного ответа.</text>
-<rect x="18" y="1827" width="1244" height="302" rx="14" fill="#fff"/>
-<rect x="18" y="1827" width="1244" height="64" rx="14" fill="#654a89"/>
-<circle cx="51" cy="1859" r="20" fill="#132f48" opacity=".34"/>
-<text x="44" y="1867" font-size="23" font-weight="700" fill="#fff">9</text>
-<text x="82" y="1869" font-size="32" font-weight="700" fill="#fff">Терапевтические вакцины</text>
-<rect x="27" y="1901" width="1226" height="88" rx="9" fill="#f1eff4"/>
-<text x="44" y="1934" font-size="25" font-weight="700" fill="#654a89">Препараты и подходы</text>
-<text x="44" y="1968" font-size="30" font-weight="400" fill="#162b3d">Сипулейцел-T</text>
-<rect x="27" y="1997" width="1226" height="124" rx="9" fill="#f1eff4"/>
-<text x="44" y="2030" font-size="25" font-weight="700" fill="#654a89">Механизм</text>
-<text x="44" y="2064" font-size="30" font-weight="400" fill="#162b3d">Аутологичная клеточная иммунотерапия, направленная на индукцию</text>
-<text x="44" y="2100" font-size="30" font-weight="400" fill="#162b3d">антиген-специфического ответа.</text>
+<rect x="657" y="490" width="596" height="160" rx="9" fill="#eaf2f1"/>
+<text x="674" y="523" font-size="25" font-weight="700" fill="#147260">Путь воздействия</text>
+<text x="674" y="557" font-size="30" font-weight="400" fill="#162b3d">Антитело → CTLA-4 → ослабление</text>
+<text x="674" y="593" font-size="30" font-weight="400" fill="#162b3d">конкуренции с CD28 за CD80/CD86 →</text>
+<text x="674" y="629" font-size="30" font-weight="400" fill="#162b3d">усиление костимуляции Т-клетки.</text>
+<rect x="657" y="658" width="596" height="232" rx="9" fill="#eaf2f1"/>
+<text x="674" y="691" font-size="25" font-weight="700" fill="#147260">Примеры ЗНО и клинических ситуаций</text>
+<text x="674" y="725" font-size="30" font-weight="400" fill="#162b3d">Ипилимумаб + ниволумаб: первая</text>
+<text x="674" y="761" font-size="30" font-weight="400" fill="#162b3d">линия распространённого</text>
+<text x="674" y="797" font-size="30" font-weight="400" fill="#162b3d">почечно-клеточного рака</text>
+<text x="674" y="833" font-size="30" font-weight="400" fill="#162b3d">промежуточного или плохого прогноза</text>
+<text x="674" y="869" font-size="30" font-weight="400" fill="#162b3d">по IMDC.</text>
+<rect x="18" y="986" width="614" height="710" rx="14" fill="#fff"/>
+<rect x="18" y="986" width="614" height="64" rx="14" fill="#634689"/>
+<circle cx="51" cy="1018" r="20" fill="#132f48" opacity=".34"/>
+<text x="44" y="1026" font-size="23" font-weight="700" fill="#fff">3</text>
+<text x="82" y="1028" font-size="32" font-weight="700" fill="#fff">LAG-3</text>
+<rect x="27" y="1060" width="596" height="88" rx="9" fill="#f1eef4"/>
+<text x="44" y="1093" font-size="25" font-weight="700" fill="#634689">Препараты и подходы</text>
+<text x="44" y="1127" font-size="30" font-weight="400" fill="#162b3d">Релатлимаб + ниволумаб</text>
+<rect x="27" y="1156" width="596" height="160" rx="9" fill="#f1eef4"/>
+<text x="44" y="1189" font-size="25" font-weight="700" fill="#634689">Механизм</text>
+<text x="44" y="1223" font-size="30" font-weight="400" fill="#162b3d">Комбинированная блокада LAG-3 и</text>
+<text x="44" y="1259" font-size="30" font-weight="400" fill="#162b3d">PD-1; один из вариантов терапии</text>
+<text x="44" y="1295" font-size="30" font-weight="400" fill="#162b3d">определённой меланомы.</text>
+<rect x="27" y="1324" width="596" height="160" rx="9" fill="#f1eef4"/>
+<text x="44" y="1357" font-size="25" font-weight="700" fill="#634689">Путь воздействия</text>
+<text x="44" y="1391" font-size="30" font-weight="400" fill="#162b3d">Релатлимаб → LAG-3, ниволумаб →</text>
+<text x="44" y="1427" font-size="30" font-weight="400" fill="#162b3d">PD-1. Двойная блокада ослабляет</text>
+<text x="44" y="1463" font-size="30" font-weight="400" fill="#162b3d">тормозящие сигналы Т-клетки.</text>
+<rect x="27" y="1492" width="596" height="196" rx="9" fill="#f1eef4"/>
+<text x="44" y="1525" font-size="25" font-weight="700" fill="#634689">Примеры ЗНО и клинических ситуаций</text>
+<text x="44" y="1559" font-size="30" font-weight="400" fill="#162b3d">Нерезектабельная или</text>
+<text x="44" y="1595" font-size="30" font-weight="400" fill="#162b3d">метастатическая меланома у</text>
+<text x="44" y="1631" font-size="30" font-weight="400" fill="#162b3d">пациентов от 12 лет (релатлимаб +</text>
+<text x="44" y="1667" font-size="30" font-weight="400" fill="#162b3d">ниволумаб).</text>
+<rect x="648" y="986" width="614" height="986" rx="14" fill="#fff"/>
+<rect x="648" y="986" width="614" height="64" rx="14" fill="#225e97"/>
+<circle cx="681" cy="1018" r="20" fill="#132f48" opacity=".34"/>
+<text x="674" y="1026" font-size="23" font-weight="700" fill="#fff">4</text>
+<text x="712" y="1028" font-size="32" font-weight="700" fill="#fff">CAR-T</text>
+<rect x="657" y="1060" width="596" height="124" rx="9" fill="#ebf1f6"/>
+<text x="674" y="1093" font-size="25" font-weight="700" fill="#225e97">Препараты и подходы</text>
+<text x="674" y="1127" font-size="30" font-weight="400" fill="#162b3d">Анти-CD19 и анти-BCMA клеточные</text>
+<text x="674" y="1163" font-size="30" font-weight="400" fill="#162b3d">продукты</text>
+<rect x="657" y="1192" width="596" height="196" rx="9" fill="#ebf1f6"/>
+<text x="674" y="1225" font-size="25" font-weight="700" fill="#225e97">Механизм</text>
+<text x="674" y="1259" font-size="30" font-weight="400" fill="#162b3d">Генно-модифицированные Т-клетки с</text>
+<text x="674" y="1295" font-size="30" font-weight="400" fill="#162b3d">химерным антигенным рецептором;</text>
+<text x="674" y="1331" font-size="30" font-weight="400" fill="#162b3d">распознавание антигена не требует</text>
+<text x="674" y="1367" font-size="30" font-weight="400" fill="#162b3d">MHC.</text>
+<rect x="657" y="1396" width="596" height="52" rx="9" fill="#ebf1f6"/>
+<text x="674" y="1428" font-size="25" font-weight="700" fill="#225e97">Мишени в примерах · CD19 и BCMA</text>
+<rect x="657" y="1456" width="596" height="160" rx="9" fill="#ebf1f6"/>
+<text x="674" y="1489" font-size="25" font-weight="700" fill="#225e97">Путь воздействия</text>
+<text x="674" y="1523" font-size="30" font-weight="400" fill="#162b3d">CAR на Т-клетке → поверхностный</text>
+<text x="674" y="1559" font-size="30" font-weight="400" fill="#162b3d">CD19 или BCMA → активация Т-клетки</text>
+<text x="674" y="1595" font-size="30" font-weight="400" fill="#162b3d">и цитолиз.</text>
+<rect x="657" y="1624" width="596" height="340" rx="9" fill="#ebf1f6"/>
+<text x="674" y="1657" font-size="25" font-weight="700" fill="#225e97">Примеры ЗНО и клинических ситуаций</text>
+<text x="674" y="1691" font-size="30" font-weight="400" fill="#162b3d">Тисагенлеклейсел: рефрактерный</text>
+<text x="674" y="1727" font-size="30" font-weight="400" fill="#162b3d">B-ОЛЛ или ≥2-й рецидив у пациентов</text>
+<text x="674" y="1763" font-size="30" font-weight="400" fill="#162b3d">≤25 лет. Идекабтаген виклейсел у</text>
+<text x="674" y="1799" font-size="30" font-weight="400" fill="#162b3d">взрослых: рецидивная или</text>
+<text x="674" y="1835" font-size="30" font-weight="400" fill="#162b3d">рефрактерная множественная</text>
+<text x="674" y="1871" font-size="30" font-weight="400" fill="#162b3d">миелома после ≥2 линий, включая</text>
+<text x="674" y="1907" font-size="30" font-weight="400" fill="#162b3d">иммуномодулятор, ингибитор</text>
+<text x="674" y="1943" font-size="30" font-weight="400" fill="#162b3d">протеасом и анти-CD38.</text>
+<rect x="18" y="1988" width="614" height="945" rx="14" fill="#fff"/>
+<rect x="18" y="1988" width="614" height="64" rx="14" fill="#176f75"/>
+<circle cx="51" cy="2020" r="20" fill="#132f48" opacity=".34"/>
+<text x="44" y="2028" font-size="23" font-weight="700" fill="#fff">5</text>
+<text x="82" y="2030" font-size="32" font-weight="700" fill="#fff">TCR-T</text>
+<rect x="27" y="2062" width="596" height="88" rx="9" fill="#eaf2f3"/>
+<text x="44" y="2095" font-size="25" font-weight="700" fill="#176f75">Препараты и подходы</text>
+<text x="44" y="2129" font-size="30" font-weight="400" fill="#162b3d">Афамитресген аутолейцел</text>
+<rect x="27" y="2158" width="596" height="196" rx="9" fill="#eaf2f3"/>
+<text x="44" y="2191" font-size="25" font-weight="700" fill="#176f75">Механизм</text>
+<text x="44" y="2225" font-size="30" font-weight="400" fill="#162b3d">Генно-модифицированный TCR</text>
+<text x="44" y="2261" font-size="30" font-weight="400" fill="#162b3d">распознаёт пептидный антиген в</text>
+<text x="44" y="2297" font-size="30" font-weight="400" fill="#162b3d">комплексе с HLA; требуется</text>
+<text x="44" y="2333" font-size="30" font-weight="400" fill="#162b3d">соответствующий HLA/антиген.</text>
+<rect x="27" y="2362" width="596" height="83" rx="9" fill="#eaf2f3"/>
+<text x="44" y="2394" font-size="25" font-weight="700" fill="#176f75">Пример мишени · пептид MAGE-A4 в</text>
+<text x="44" y="2425" font-size="25" font-weight="700" fill="#176f75">комплексе с HLA</text>
+<rect x="27" y="2453" width="596" height="160" rx="9" fill="#eaf2f3"/>
+<text x="44" y="2486" font-size="25" font-weight="700" fill="#176f75">Путь воздействия</text>
+<text x="44" y="2520" font-size="30" font-weight="400" fill="#162b3d">Модифицированный TCR → пептид</text>
+<text x="44" y="2556" font-size="30" font-weight="400" fill="#162b3d">MAGE-A4 на совместимом HLA-A*02 →</text>
+<text x="44" y="2592" font-size="30" font-weight="400" fill="#162b3d">активация Т-клетки и цитолиз.</text>
+<rect x="27" y="2621" width="596" height="304" rx="9" fill="#eaf2f3"/>
+<text x="44" y="2654" font-size="25" font-weight="700" fill="#176f75">Примеры ЗНО и клинических ситуаций</text>
+<text x="44" y="2688" font-size="30" font-weight="400" fill="#162b3d">Афамитресген аутолейцел:</text>
+<text x="44" y="2724" font-size="30" font-weight="400" fill="#162b3d">нерезектабельная или</text>
+<text x="44" y="2760" font-size="30" font-weight="400" fill="#162b3d">метастатическая синовиальная</text>
+<text x="44" y="2796" font-size="30" font-weight="400" fill="#162b3d">саркома после химиотерапии у</text>
+<text x="44" y="2832" font-size="30" font-weight="400" fill="#162b3d">пациентов ≥12 лет с экспрессией</text>
+<text x="44" y="2868" font-size="30" font-weight="400" fill="#162b3d">MAGE-A4 и одним из указанных в</text>
+<text x="44" y="2904" font-size="30" font-weight="400" fill="#162b3d">инструкции аллелей HLA-A*02.</text>
+<rect x="648" y="1988" width="614" height="909" rx="14" fill="#fff"/>
+<rect x="648" y="1988" width="614" height="64" rx="14" fill="#90295c"/>
+<circle cx="681" cy="2020" r="20" fill="#132f48" opacity=".34"/>
+<text x="674" y="2028" font-size="23" font-weight="700" fill="#fff">6</text>
+<text x="712" y="2030" font-size="32" font-weight="700" fill="#fff">Биспецифические антитела</text>
+<rect x="657" y="2062" width="596" height="124" rx="9" fill="#f5ecf0"/>
+<text x="674" y="2095" font-size="25" font-weight="700" fill="#90295c">Препараты и подходы</text>
+<text x="674" y="2129" font-size="30" font-weight="400" fill="#162b3d">Блинатумомаб, эпкоритамаб,</text>
+<text x="674" y="2165" font-size="30" font-weight="400" fill="#162b3d">глофитамаб, теклистамаб, тарлатамаб</text>
+<rect x="657" y="2194" width="596" height="160" rx="9" fill="#f5ecf0"/>
+<text x="674" y="2227" font-size="25" font-weight="700" fill="#90295c">Механизм</text>
+<text x="674" y="2261" font-size="30" font-weight="400" fill="#162b3d">Связывают CD3 на Т-клетке и</text>
+<text x="674" y="2297" font-size="30" font-weight="400" fill="#162b3d">опухолевый антиген, способствуя</text>
+<text x="674" y="2333" font-size="30" font-weight="400" fill="#162b3d">направленному цитолизу.</text>
+<rect x="657" y="2362" width="596" height="83" rx="9" fill="#f5ecf0"/>
+<text x="674" y="2394" font-size="25" font-weight="700" fill="#90295c">Примеры пар мишеней · CD19 × CD3 и DLL3</text>
+<text x="674" y="2425" font-size="25" font-weight="700" fill="#90295c">× CD3</text>
+<rect x="657" y="2453" width="596" height="160" rx="9" fill="#f5ecf0"/>
+<text x="674" y="2486" font-size="25" font-weight="700" fill="#90295c">Путь воздействия</text>
+<text x="674" y="2520" font-size="30" font-weight="400" fill="#162b3d">Антитело соединяет CD3 Т-клетки с</text>
+<text x="674" y="2556" font-size="30" font-weight="400" fill="#162b3d">антигеном опухоли → формирование</text>
+<text x="674" y="2592" font-size="30" font-weight="400" fill="#162b3d">контакта → направленный цитолиз.</text>
+<rect x="657" y="2621" width="596" height="268" rx="9" fill="#f5ecf0"/>
+<text x="674" y="2654" font-size="25" font-weight="700" fill="#90295c">Примеры ЗНО и клинических ситуаций</text>
+<text x="674" y="2688" font-size="30" font-weight="400" fill="#162b3d">Блинатумомаб: консолидация при</text>
+<text x="674" y="2724" font-size="30" font-weight="400" fill="#162b3d">CD19⁺ Ph⁻ B-ОЛЛ. Тарлатамаб у</text>
+<text x="674" y="2760" font-size="30" font-weight="400" fill="#162b3d">взрослых: распространённый</text>
+<text x="674" y="2796" font-size="30" font-weight="400" fill="#162b3d">мелкоклеточный рак лёгкого при</text>
+<text x="674" y="2832" font-size="30" font-weight="400" fill="#162b3d">прогрессировании на фоне или после</text>
+<text x="674" y="2868" font-size="30" font-weight="400" fill="#162b3d">платиносодержащей химиотерапии.</text>
+<rect x="18" y="2949" width="614" height="818" rx="14" fill="#fff"/>
+<rect x="18" y="2949" width="614" height="64" rx="14" fill="#326458"/>
+<circle cx="51" cy="2981" r="20" fill="#132f48" opacity=".34"/>
+<text x="44" y="2989" font-size="23" font-weight="700" fill="#fff">7</text>
+<text x="82" y="2991" font-size="32" font-weight="700" fill="#fff">TIL-терапия</text>
+<rect x="27" y="3023" width="596" height="88" rx="9" fill="#edf1f0"/>
+<text x="44" y="3056" font-size="25" font-weight="700" fill="#326458">Препараты и подходы</text>
+<text x="44" y="3090" font-size="30" font-weight="400" fill="#162b3d">Лифилейцел</text>
+<rect x="27" y="3119" width="596" height="160" rx="9" fill="#edf1f0"/>
+<text x="44" y="3152" font-size="25" font-weight="700" fill="#326458">Механизм</text>
+<text x="44" y="3186" font-size="30" font-weight="400" fill="#162b3d">Выделение и ex vivo экспансия</text>
+<text x="44" y="3222" font-size="30" font-weight="400" fill="#162b3d">опухоль-инфильтрирующих</text>
+<text x="44" y="3258" font-size="30" font-weight="400" fill="#162b3d">лимфоцитов с последующей инфузией.</text>
+<rect x="27" y="3287" width="596" height="196" rx="9" fill="#edf1f0"/>
+<text x="44" y="3320" font-size="25" font-weight="700" fill="#326458">Путь воздействия</text>
+<text x="44" y="3354" font-size="30" font-weight="400" fill="#162b3d">Опухолевый материал → выделение и</text>
+<text x="44" y="3390" font-size="30" font-weight="400" fill="#162b3d">экспансия TIL → инфузия →</text>
+<text x="44" y="3426" font-size="30" font-weight="400" fill="#162b3d">распознавание опухолевых антигенов</text>
+<text x="44" y="3462" font-size="30" font-weight="400" fill="#162b3d">собственными TCR.</text>
+<rect x="27" y="3491" width="596" height="268" rx="9" fill="#edf1f0"/>
+<text x="44" y="3524" font-size="25" font-weight="700" fill="#326458">Примеры ЗНО и клинических ситуаций</text>
+<text x="44" y="3558" font-size="30" font-weight="400" fill="#162b3d">Лифилейцел: нерезектабельная или</text>
+<text x="44" y="3594" font-size="30" font-weight="400" fill="#162b3d">метастатическая меланома у взрослых</text>
+<text x="44" y="3630" font-size="30" font-weight="400" fill="#162b3d">после анти-PD-1, при BRAF V600⁺</text>
+<text x="44" y="3666" font-size="30" font-weight="400" fill="#162b3d">также после ингибитора BRAF ±</text>
+<text x="44" y="3702" font-size="30" font-weight="400" fill="#162b3d">ингибитор MEK. Ускоренное одобрение</text>
+<text x="44" y="3738" font-size="30" font-weight="400" fill="#162b3d">FDA.</text>
+<rect x="648" y="2949" width="614" height="854" rx="14" fill="#fff"/>
+<rect x="648" y="2949" width="614" height="64" rx="14" fill="#984809"/>
+<circle cx="681" cy="2981" r="20" fill="#132f48" opacity=".34"/>
+<text x="674" y="2989" font-size="23" font-weight="700" fill="#fff">8</text>
+<text x="712" y="2991" font-size="32" font-weight="700" fill="#fff">Онколитические вирусы</text>
+<rect x="657" y="3023" width="596" height="88" rx="9" fill="#f6efe9"/>
+<text x="674" y="3056" font-size="25" font-weight="700" fill="#984809">Препараты и подходы</text>
+<text x="674" y="3090" font-size="30" font-weight="400" fill="#162b3d">Талимоген лагерпарепвек (T-VEC)</text>
+<rect x="657" y="3119" width="596" height="160" rx="9" fill="#f6efe9"/>
+<text x="674" y="3152" font-size="25" font-weight="700" fill="#984809">Механизм</text>
+<text x="674" y="3186" font-size="30" font-weight="400" fill="#162b3d">Локальная репликация вируса в</text>
+<text x="674" y="3222" font-size="30" font-weight="400" fill="#162b3d">опухолевой ткани и индукция</text>
+<text x="674" y="3258" font-size="30" font-weight="400" fill="#162b3d">иммунного ответа.</text>
+<rect x="657" y="3287" width="596" height="196" rx="9" fill="#f6efe9"/>
+<text x="674" y="3320" font-size="25" font-weight="700" fill="#984809">Путь воздействия</text>
+<text x="674" y="3354" font-size="30" font-weight="400" fill="#162b3d">Введение T-VEC в очаг → локальный</text>
+<text x="674" y="3390" font-size="30" font-weight="400" fill="#162b3d">онколиз → высвобождение антигенов и</text>
+<text x="674" y="3426" font-size="30" font-weight="400" fill="#162b3d">возможная активация Т-клеточного</text>
+<text x="674" y="3462" font-size="30" font-weight="400" fill="#162b3d">ответа.</text>
+<rect x="657" y="3491" width="596" height="304" rx="9" fill="#f6efe9"/>
+<text x="674" y="3524" font-size="25" font-weight="700" fill="#984809">Примеры ЗНО и клинических ситуаций</text>
+<text x="674" y="3558" font-size="30" font-weight="400" fill="#162b3d">Местное лечение нерезектабельных</text>
+<text x="674" y="3594" font-size="30" font-weight="400" fill="#162b3d">кожных, подкожных или лимфоузловых</text>
+<text x="674" y="3630" font-size="30" font-weight="400" fill="#162b3d">очагов меланомы при рецидиве после</text>
+<text x="674" y="3666" font-size="30" font-weight="400" fill="#162b3d">операции. Польза для общей</text>
+<text x="674" y="3702" font-size="30" font-weight="400" fill="#162b3d">выживаемости и эффект на</text>
+<text x="674" y="3738" font-size="30" font-weight="400" fill="#162b3d">висцеральные метастазы не</text>
+<text x="674" y="3774" font-size="30" font-weight="400" fill="#162b3d">установлены.</text>
+<rect x="18" y="3819" width="1244" height="566" rx="14" fill="#fff"/>
+<rect x="18" y="3819" width="1244" height="64" rx="14" fill="#654a89"/>
+<circle cx="51" cy="3851" r="20" fill="#132f48" opacity=".34"/>
+<text x="44" y="3859" font-size="23" font-weight="700" fill="#fff">9</text>
+<text x="82" y="3861" font-size="32" font-weight="700" fill="#fff">Терапевтические вакцины</text>
+<rect x="27" y="3893" width="1226" height="88" rx="9" fill="#f1eff4"/>
+<text x="44" y="3926" font-size="25" font-weight="700" fill="#654a89">Препараты и подходы</text>
+<text x="44" y="3960" font-size="30" font-weight="400" fill="#162b3d">Сипулейцел-T</text>
+<rect x="27" y="3989" width="1226" height="124" rx="9" fill="#f1eff4"/>
+<text x="44" y="4022" font-size="25" font-weight="700" fill="#654a89">Механизм</text>
+<text x="44" y="4056" font-size="30" font-weight="400" fill="#162b3d">Аутологичная клеточная иммунотерапия, направленная на индукцию</text>
+<text x="44" y="4092" font-size="30" font-weight="400" fill="#162b3d">антиген-специфического ответа.</text>
+<rect x="27" y="4121" width="1226" height="124" rx="9" fill="#f1eff4"/>
+<text x="44" y="4154" font-size="25" font-weight="700" fill="#654a89">Путь воздействия</text>
+<text x="44" y="4188" font-size="30" font-weight="400" fill="#162b3d">Аутологичные клетки с антигенпрезентирующей активностью → иммунный ответ</text>
+<text x="44" y="4224" font-size="30" font-weight="400" fill="#162b3d">против простатической кислой фосфатазы (PAP).</text>
+<rect x="27" y="4253" width="1226" height="124" rx="9" fill="#f1eff4"/>
+<text x="44" y="4286" font-size="25" font-weight="700" fill="#654a89">Примеры ЗНО и клинических ситуаций</text>
+<text x="44" y="4320" font-size="30" font-weight="400" fill="#162b3d">Сипулейцел-T: бессимптомный или малосимптомный метастатический</text>
+<text x="44" y="4356" font-size="30" font-weight="400" fill="#162b3d">кастрационно-резистентный рак предстательной железы.</text>
+<rect x="18" y="4401" width="1244" height="107" rx="14" fill="#0c3c69"/>
+<text x="49" y="4443" font-size="27" font-weight="700" fill="#fff">Примеры показаний FDA (США). Показания зависят от препарата и страны.</text>
+<text x="49" y="4481" font-size="26" font-weight="400" fill="#fff">Перед назначением сверяйте местную инструкцию, стадию, линию и биомаркеры.</text>
 </svg>
