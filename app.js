@@ -486,8 +486,14 @@ const CONTEXTUAL_SURGERY = {
 
 function renderStagingOverview(overview) {
   if (!overview) return '';
+  const criteria = items => items.map(([label, detail]) => `<p><b>${esc(label)}.</b> ${esc(detail)}</p>`).join('');
   return `<section class="panel" id="card-staging" tabindex="-1"><h2>${esc(overview.title)}</h2>
-    ${overview.items.map(([label, detail]) => `<p><b>${esc(label)}.</b> ${esc(detail)}</p>`).join('')}
+    ${overview.note ? `<p>${esc(overview.note)}</p>` : ''}
+    ${criteria(overview.items)}
+    ${(overview.sections ?? []).map((section, index) => `<details class="marker-entry"${index === 0 ? ' open' : ''}>
+      <summary>${esc(section.title)}</summary><div class="marker-detail">${criteria(section.items)}
+      ${section.source ? `<p class="fine">${treatmentSource(section.source[1], section.source[0])}</p>` : ''}
+      </div></details>`).join('')}
     <p class="fine">${treatmentSource(overview.source[1], overview.source[0])}</p></section>`;
 }
 
@@ -3581,23 +3587,25 @@ const stagingNames = new Map(stagingCards.map(card => [card.id, normalizeSearch(
 ].join(' '))]));
 
 function stagingCardLink(id) {
+  const card = DATA.find(item => item.id === id);
+  if (card?.stageOverview?.sections) return `<a class="btn secondary" href="#card/${esc(id)}/staging">Критерии стадирования</a>`;
   const entries = stagingByCard.get(id);
   if (entries?.length) return `<a class="btn secondary" href="#tnm/${esc(entries.length === 1 ? entries[0].id : id)}">Открыть стадирование</a>`;
-  const card = DATA.find(item => item.id === id);
   return card?.stageOverview ? `<a class="btn secondary" href="#card/${esc(id)}/staging">Открыть стадирование</a>` : '';
 }
 
 function stagingResults(query = '', group = 'Все') {
   const terms = normalizeSearch(query.replace(/(^|\s)с(?=\d)/gi, '$1c')).split(' ').filter(Boolean);
-  const cards = stagingCards.filter(card =>
+  const cards = DATA.filter(card => (stagingNames.has(card.id) || card.stageOverview) &&
     (group === 'Все' || card.group === group) &&
-    terms.every(term => stagingNames.get(card.id).includes(term)));
+    terms.every(term => normalizeSearch([stagingNames.get(card.id), card.id, card.title, ...card.icd10, CARD_SEARCH_ALIASES[card.id], card.stageOverview?.title, stagingData.other[card.id]].join(' ')).includes(term)));
   if (!cards.length) return '<p class="panel muted" role="status">Ничего не найдено.</p>';
   return cards.map(card => {
     const entries = stagingByCard.get(card.id);
     const target = entries.length === 1 ? entries[0].id : card.id;
-    const editions = entries.length === 1 ? entries[0].edition : 'Две ветки по HPV-статусу';
-    return `<a class="item staging-result" href="#tnm/${esc(target)}">
+    const editions = entries.length === 1 ? entries[0].edition : entries.length ? 'Две ветки по HPV-статусу' : stagingData.other[card.id];
+    const href = entries.length ? '#tnm/' + target : '#card/' + card.id + '/staging';
+    return `<a class="item staging-result" href="${esc(href)}">
       <span><strong>${esc(card.title)}</strong><small>${esc(card.icd10.join(', '))} · ${esc(editions)}</small></span>
       <span aria-hidden="true">→</span>
     </a>`;
@@ -3639,7 +3647,7 @@ function tnmPage() {
     const card = DATA.find(item => item.id === id);
     return `${back}<h1>${esc(card.title)}</h1>${stagingLinks(choices)}`;
   }
-  const stagingGroups = [...new Set(stagingCards.map(card => card.group))];
+  const stagingGroups = [...new Set(DATA.filter(card => stagingNames.has(card.id) || card.stageOverview).map(card => card.group))];
   return shell('TNM и FIGO', `<p class="muted">Краткий справочник стадирования. Для присвоения стадии используйте полные критерии указанной редакции. Клиническое, патологическое и постнеоадъювантное стадирование могут различаться.</p>
     <div class="catalog-tools"><input class="search" id="stagingQuery" type="search" aria-label="Поиск по стадированию" placeholder="Опухоль или код МКБ‑10…" oninput="filterStaging()">
     <select id="stagingGroup" aria-label="Группа опухолей" onchange="filterStaging()"><option>Все</option>${stagingGroups.map(group => `<option>${esc(group)}</option>`).join('')}</select></div>
