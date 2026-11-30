@@ -82,7 +82,7 @@ if (diagnostic) {
     if (index === molecularBiomarkersIndex) return '';
     const number = index < molecularBiomarkersIndex ? index + 1 : index;
     const combined = index === molecularTargetsIndex;
-    const topicTitle = combined ? 'Молекулярные подтипы, биомаркеры, мишени и препараты' : title;
+    const topicTitle = combined ? 'Молекулярные паттерны и препараты' : title;
     return '<button class="topic '+(selected===index?'active':'')+'" data-i="'+index+'"><strong>'+number+'. '+esc(topicTitle)+'</strong>'+(combined?'':'<small>'+rows.length+' разделов</small>')+'</button>';
   });
   E("topics").innerHTML = topics.join('')+'<a class="topic topic-link '+(selected===DATA.length?'active':'')+'" href="#topic-8"><strong>7. Диагностика ЗНО</strong></a>';
