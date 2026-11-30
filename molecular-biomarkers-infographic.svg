@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="2110" viewBox="0 0 1920 2110" role="img" aria-labelledby="title desc"><title id="title">Молекулярные подтипы и биомаркеры</title><desc id="desc">Восемь групп изменений и примеры молекулярных классов. Текстовое описание доступно на странице.</desc><rect width="1920" height="2110" fill="#fff"/><g font-family="DejaVu Sans, sans-serif">
+<rect x="30" y="25" width="1860" height="165" rx="16" fill="#133e65"/>
+<text x="58" y="91" font-size="53" font-weight="700" fill="white">Молекулярные подтипы и биомаркеры</text>
+<text x="60" y="143" font-size="26" font-weight="400" fill="white">Генетические и эпигенетические изменения, диагностические признаки и примеры клинических связей</text>
+<rect x="30" y="210" width="610" height="580" rx="16" fill="#e9f5fd" stroke="#2077ad" stroke-width="2"/>
+<rect x="30" y="210" width="610" height="81" rx="16" fill="#2077ad"/>
+<text x="50" y="243" font-size="29" font-weight="700" fill="white">1 Активирующие драйверы</text>
+<text x="50" y="325" font-size="21" font-weight="700" fill="#2077ad">Примеры</text>
+<text x="50" y="353" font-size="22" font-weight="400" fill="#172d45">EGFR, KRAS, NRAS, BRAF, PIK3CA.</text>
+<text x="50" y="397" font-size="21" font-weight="700" fill="#2077ad">Механизм</text>
+<text x="50" y="425" font-size="22" font-weight="400" fill="#172d45">Отдельные варианты усиливают передачу</text>
+<text x="50" y="453" font-size="22" font-weight="400" fill="#172d45">сигналов роста и выживания.</text>
+<text x="50" y="497" font-size="21" font-weight="700" fill="#2077ad">Клинический пример</text>
+<text x="50" y="525" font-size="22" font-weight="400" fill="#172d45">При НМРЛ с делецией экзона 19 EGFR или</text>
+<text x="50" y="553" font-size="22" font-weight="400" fill="#172d45">L858R осимертиниб применяют в ситуациях,</text>
+<text x="50" y="581" font-size="22" font-weight="400" fill="#172d45">предусмотренных показанием.</text>
+<text x="50" y="625" font-size="21" font-weight="700" fill="#2077ad">Граница применимости</text>
+<text x="50" y="653" font-size="22" font-weight="400" fill="#172d45">При колоректальном раке активирующие</text>
+<text x="50" y="681" font-size="22" font-weight="400" fill="#172d45">варианты RAS обычно исключают применение</text>
+<text x="50" y="709" font-size="22" font-weight="400" fill="#172d45">анти-EGFR антител.</text>
+<rect x="655" y="210" width="610" height="580" rx="16" fill="#e6f7f2" stroke="#168c78" stroke-width="2"/>
+<rect x="655" y="210" width="610" height="81" rx="16" fill="#168c78"/>
+<text x="675" y="243" font-size="29" font-weight="700" fill="white">2 Инактивация супрессоров</text>
+<text x="675" y="325" font-size="21" font-weight="700" fill="#168c78">Примеры</text>
+<text x="675" y="353" font-size="22" font-weight="400" fill="#172d45">TP53, RB1, APC, PTEN, CDKN2A.</text>
+<text x="675" y="397" font-size="21" font-weight="700" fill="#168c78">Механизм</text>
+<text x="675" y="425" font-size="22" font-weight="400" fill="#172d45">Утрата функции ослабляет контроль</text>
+<text x="675" y="453" font-size="22" font-weight="400" fill="#172d45">клеточного цикла, роста и гибели клеток.</text>
+<text x="675" y="497" font-size="21" font-weight="700" fill="#168c78">Примеры опухолей</text>
+<text x="675" y="525" font-size="22" font-weight="400" fill="#172d45">APC при колоректальном раке. RB1 при</text>
+<text x="675" y="553" font-size="22" font-weight="400" fill="#172d45">ретинобластоме.</text>
+<text x="675" y="597" font-size="21" font-weight="700" fill="#168c78">Граница применимости</text>
+<text x="675" y="625" font-size="22" font-weight="400" fill="#172d45">Утрата супрессора сама по себе не служит</text>
+<text x="675" y="653" font-size="22" font-weight="400" fill="#172d45">общим показанием к ингибиторам CDK4/6 или</text>
+<text x="675" y="681" font-size="22" font-weight="400" fill="#172d45">PARP.</text>
+<rect x="1280" y="210" width="610" height="580" rx="16" fill="#f4eefb" stroke="#7459a0" stroke-width="2"/>
+<rect x="1280" y="210" width="610" height="81" rx="16" fill="#7459a0"/>
+<text x="1300" y="243" font-size="29" font-weight="700" fill="white">3 Дефекты репарации ДНК</text>
+<text x="1300" y="325" font-size="21" font-weight="700" fill="#7459a0">Примеры</text>
+<text x="1300" y="353" font-size="22" font-weight="400" fill="#172d45">BRCA1/2, PALB2, ATM, CHEK2.</text>
+<text x="1300" y="397" font-size="21" font-weight="700" fill="#7459a0">Механизм</text>
+<text x="1300" y="425" font-size="22" font-weight="400" fill="#172d45">HRD — дефицит гомологичной рекомбинации.</text>
+<text x="1300" y="453" font-size="22" font-weight="400" fill="#172d45">Наличие варианта в гене репарации само по</text>
+<text x="1300" y="481" font-size="22" font-weight="400" fill="#172d45">себе не устанавливает HRD.</text>
+<text x="1300" y="525" font-size="21" font-weight="700" fill="#7459a0">Клинический пример</text>
+<text x="1300" y="553" font-size="22" font-weight="400" fill="#172d45">Ингибиторы PARP применяют при отдельных</text>
+<text x="1300" y="581" font-size="22" font-weight="400" fill="#172d45">показаниях, например при</text>
+<text x="1300" y="609" font-size="22" font-weight="400" fill="#172d45">BRCA-ассоциированном раке яичников.</text>
+<text x="1300" y="653" font-size="21" font-weight="700" fill="#7459a0">Граница применимости</text>
+<text x="1300" y="681" font-size="22" font-weight="400" fill="#172d45">Учитывают ген, вариант, опухоль, стадию,</text>
+<text x="1300" y="709" font-size="22" font-weight="400" fill="#172d45">линию и конкретный тест.</text>
+<rect x="30" y="810" width="610" height="580" rx="16" fill="#fff1e4" stroke="#b96023" stroke-width="2"/>
+<rect x="30" y="810" width="610" height="81" rx="16" fill="#b96023"/>
+<text x="50" y="843" font-size="29" font-weight="700" fill="white">4 MSI-H / dMMR</text>
+<text x="50" y="925" font-size="21" font-weight="700" fill="#b96023">Маркеры</text>
+<text x="50" y="953" font-size="22" font-weight="400" fill="#172d45">MSI-H — высокая микросателлитная</text>
+<text x="50" y="981" font-size="22" font-weight="400" fill="#172d45">нестабильность. dMMR — дефицит репарации</text>
+<text x="50" y="1009" font-size="22" font-weight="400" fill="#172d45">неспаренных оснований.</text>
+<text x="50" y="1053" font-size="21" font-weight="700" fill="#b96023">Методы</text>
+<text x="50" y="1081" font-size="22" font-weight="400" fill="#172d45">MSI оценивают по ДНК. При ИГХ исследуют</text>
+<text x="50" y="1109" font-size="22" font-weight="400" fill="#172d45">ядерную экспрессию MLH1, PMS2, MSH2 и MSH6.</text>
+<text x="50" y="1153" font-size="21" font-weight="700" fill="#b96023">Примеры опухолей</text>
+<text x="50" y="1181" font-size="22" font-weight="400" fill="#172d45">Колоректальный рак, рак эндометрия и</text>
+<text x="50" y="1209" font-size="22" font-weight="400" fill="#172d45">желудка.</text>
+<text x="50" y="1253" font-size="21" font-weight="700" fill="#b96023">Клиническое значение</text>
+<text x="50" y="1281" font-size="22" font-weight="400" fill="#172d45">В подходящих клинических ситуациях</text>
+<text x="50" y="1309" font-size="22" font-weight="400" fill="#172d45">MSI-H/dMMR помогает отобрать пациентов для</text>
+<text x="50" y="1337" font-size="22" font-weight="400" fill="#172d45">иммунотерапии.</text>
+<rect x="655" y="810" width="610" height="580" rx="16" fill="#e8f5ff" stroke="#1767a8" stroke-width="2"/>
+<rect x="655" y="810" width="610" height="81" rx="16" fill="#1767a8"/>
+<text x="675" y="843" font-size="29" font-weight="700" fill="white">5 Перестройки и генные слияния</text>
+<text x="675" y="925" font-size="21" font-weight="700" fill="#1767a8">Примеры</text>
+<text x="675" y="953" font-size="22" font-weight="400" fill="#172d45">BCR::ABL1, EML4::ALK, слияния ROS1, RET и</text>
+<text x="675" y="981" font-size="22" font-weight="400" fill="#172d45">NTRK.</text>
+<text x="675" y="1025" font-size="21" font-weight="700" fill="#1767a8">Механизм</text>
+<text x="675" y="1053" font-size="22" font-weight="400" fill="#172d45">Некоторые слияния кодируют активные</text>
+<text x="675" y="1081" font-size="22" font-weight="400" fill="#172d45">химерные киназы.</text>
+<text x="675" y="1125" font-size="21" font-weight="700" fill="#1767a8">Клинические примеры</text>
+<text x="675" y="1153" font-size="22" font-weight="400" fill="#172d45">BCR::ABL1 при ХМЛ. Слияния ALK или ROS1 при</text>
+<text x="675" y="1181" font-size="22" font-weight="400" fill="#172d45">НМРЛ.</text>
+<text x="675" y="1225" font-size="21" font-weight="700" fill="#1767a8">Граница применимости</text>
+<text x="675" y="1253" font-size="22" font-weight="400" fill="#172d45">Слияния RET и активирующие варианты RET —</text>
+<text x="675" y="1281" font-size="22" font-weight="400" fill="#172d45">разные события. При медуллярном раке</text>
+<text x="675" y="1309" font-size="22" font-weight="400" fill="#172d45">щитовидной железы клинически значимы</text>
+<text x="675" y="1337" font-size="22" font-weight="400" fill="#172d45">активирующие варианты RET.</text>
+<rect x="1280" y="810" width="610" height="580" rx="16" fill="#fcedf5" stroke="#a73a76" stroke-width="2"/>
+<rect x="1280" y="810" width="610" height="81" rx="16" fill="#a73a76"/>
+<text x="1300" y="843" font-size="29" font-weight="700" fill="white">6 Амплификация и</text>
+<text x="1300" y="875" font-size="29" font-weight="700" fill="white">гиперэкспрессия</text>
+<text x="1300" y="925" font-size="21" font-weight="700" fill="#a73a76">Примеры</text>
+<text x="1300" y="953" font-size="22" font-weight="400" fill="#172d45">ERBB2 (HER2), EGFR, MET, FGFR.</text>
+<text x="1300" y="997" font-size="21" font-weight="700" fill="#a73a76">Механизм</text>
+<text x="1300" y="1025" font-size="22" font-weight="400" fill="#172d45">Амплификация увеличивает число копий гена.</text>
+<text x="1300" y="1053" font-size="22" font-weight="400" fill="#172d45">Гиперэкспрессия означает повышенное</text>
+<text x="1300" y="1081" font-size="22" font-weight="400" fill="#172d45">содержание РНК или белка.</text>
+<text x="1300" y="1125" font-size="21" font-weight="700" fill="#a73a76">Клинический пример</text>
+<text x="1300" y="1153" font-size="22" font-weight="400" fill="#172d45">Статус HER2 оценивают по критериям</text>
+<text x="1300" y="1181" font-size="22" font-weight="400" fill="#172d45">конкретной опухоли.</text>
+<text x="1300" y="1225" font-size="21" font-weight="700" fill="#a73a76">Граница применимости</text>
+<text x="1300" y="1253" font-size="22" font-weight="400" fill="#172d45">Мутация EGFR, MET exon 14 skipping и слияние</text>
+<text x="1300" y="1281" font-size="22" font-weight="400" fill="#172d45">FGFR2 — отдельные типы изменений. Для</text>
+<text x="1300" y="1309" font-size="22" font-weight="400" fill="#172d45">выбора терапии важен точный результат теста.</text>
+<rect x="30" y="1410" width="920" height="560" rx="16" fill="#e5f7f4" stroke="#14867f" stroke-width="2"/>
+<rect x="30" y="1410" width="920" height="81" rx="16" fill="#14867f"/>
+<text x="50" y="1443" font-size="29" font-weight="700" fill="white">7 Эпигенетические изменения</text>
+<text x="50" y="1525" font-size="21" font-weight="700" fill="#14867f">Механизмы</text>
+<text x="50" y="1553" font-size="22" font-weight="400" fill="#172d45">Изменения метилирования ДНК и модификаций гистонов могут менять</text>
+<text x="50" y="1581" font-size="22" font-weight="400" fill="#172d45">транскрипцию.</text>
+<text x="50" y="1625" font-size="21" font-weight="700" fill="#14867f">Примеры</text>
+<text x="50" y="1653" font-size="22" font-weight="400" fill="#172d45">Варианты IDH1/2, EZH2 или DNMT3A могут влиять на эпигенетическую</text>
+<text x="50" y="1681" font-size="22" font-weight="400" fill="#172d45">регуляцию.</text>
+<text x="50" y="1725" font-size="21" font-weight="700" fill="#14867f">Клиническое значение</text>
+<text x="50" y="1753" font-size="22" font-weight="400" fill="#172d45">Для отдельных IDH-мутантных опухолей доступны ингибиторы IDH.</text>
+<text x="50" y="1781" font-size="22" font-weight="400" fill="#172d45">Значение находки и показания зависят от нозологии.</text>
+<rect x="970" y="1410" width="920" height="560" rx="16" fill="#f1edfb" stroke="#6b58a1" stroke-width="2"/>
+<rect x="970" y="1410" width="920" height="81" rx="16" fill="#6b58a1"/>
+<text x="990" y="1443" font-size="29" font-weight="700" fill="white">8 Молекулярные классы опухолей</text>
+<text x="990" y="1525" font-size="21" font-weight="700" fill="#6b58a1">Молочная железа</text>
+<text x="990" y="1553" font-size="22" font-weight="400" fill="#172d45">PAM50 — экспрессионные подтипы. HR/HER2 — клинические биомаркеры,</text>
+<text x="990" y="1581" font-size="22" font-weight="400" fill="#172d45">оцениваемые отдельно.</text>
+<text x="990" y="1625" font-size="21" font-weight="700" fill="#6b58a1">Эндометрий</text>
+<text x="990" y="1653" font-size="22" font-weight="400" fill="#172d45">POLEmut, MMRd, p53abn, NSMP.</text>
+<text x="990" y="1697" font-size="21" font-weight="700" fill="#6b58a1">Диффузные глиомы взрослых</text>
+<text x="990" y="1725" font-size="22" font-weight="400" fill="#172d45">Пример интегрированного диагноза: олигодендроглиома, IDH-мутантная,</text>
+<text x="990" y="1753" font-size="22" font-weight="400" fill="#172d45">с коделецией 1p/19q.</text>
+<text x="990" y="1797" font-size="21" font-weight="700" fill="#6b58a1">Назначение</text>
+<text x="990" y="1825" font-size="22" font-weight="400" fill="#172d45">Классы уточняют диагноз, прогноз или выбор терапии в зависимости от</text>
+<text x="990" y="1853" font-size="22" font-weight="400" fill="#172d45">опухоли.</text>
+<rect x="30" y="1988" width="1860" height="95" rx="16" fill="#133e65"/>
+<text x="58" y="2027" font-size="24" font-weight="700" fill="white">Группы могут пересекаться. Значение биомаркера зависит от опухоли, метода и клинической ситуации.</text>
+<text x="58" y="2060" font-size="21" font-weight="400" fill="white">Источники и текстовая версия доступны под инфографикой.</text>
+</g></svg>
