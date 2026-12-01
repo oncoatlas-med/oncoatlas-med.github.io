@@ -84,7 +84,7 @@ const SEARCH_LIBRARY = [
   ['Молекулярные подтипы и биомаркеры', './learning-library.html#topic-3', 'биология опухоли'],
   ['Молекулярные мишени и препараты', './learning-library.html#topic-4', 'таргетная терапия'],
   ['Иммунотерапия: основные подходы', './learning-library.html#topic-5', 'иммуноонкология'],
-  ['Ключевые признаки опухолей', './learning-library.html#topic-6', 'hallmarks of cancer'],
+  ['Ключевые признаки злокачественности', './learning-library.html#topic-6', 'hallmarks of cancer · ключевые признаки опухолей'],
   ['Сигнальные пути канцерогенеза', './learning-library.html#topic-7', 'MAPK WNT PI3K внутриклеточные каскады'],
   ['Диагностика ЗНО', './learning-library.html#topic-8', 'инструментальные лабораторные методы биопсия гистология КТ МРТ УЗИ ИГХ ПЭТ ctDNA'],
 ];
