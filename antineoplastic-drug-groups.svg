@@ -1,0 +1,404 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="6555" viewBox="0 0 1280 6555" font-family="Arial, Liberation Sans, sans-serif" role="img" aria-labelledby="title">
+<title id="title">Группы противоопухолевых препаратов</title>
+<rect x="0" y="0" width="1280" height="6555" rx="0" fill="#eaf0f6"/>
+<rect x="18" y="18" width="1244" height="112" rx="12" fill="#0c3c69"/>
+<text x="45" y="66" font-size="42" font-weight="700" fill="white">Группы противоопухолевых препаратов</text>
+<text x="45" y="103" font-size="28" font-weight="400" fill="#dceaf3">Цитотоксическая и эндокринная терапия</text>
+<rect x="18" y="147" width="614" height="674" rx="12" fill="white"/>
+<rect x="18" y="147" width="614" height="66" rx="12" fill="#115986"/>
+<text x="34" y="187" font-size="24" font-weight="700" fill="white">1</text>
+<text x="76" y="185" font-size="30" font-weight="700" fill="white">Азотистые иприты</text>
+<rect x="26" y="221" width="598" height="360" rx="9" fill="#e7eef3"/>
+<text x="41" y="252" font-size="24" font-weight="700" fill="#115986">Механизм действия</text>
+<text x="41" y="286" font-size="28" font-weight="400" fill="#142a3e">Активные соединения образуют</text>
+<text x="41" y="320" font-size="28" font-weight="400" fill="#142a3e">электрофильные интермедиаты, которые</text>
+<text x="41" y="354" font-size="28" font-weight="400" fill="#142a3e">алкилируют ДНК. Бифункциональное</text>
+<text x="41" y="388" font-size="28" font-weight="400" fill="#142a3e">алкилирование создаёт межцепочечные</text>
+<text x="41" y="422" font-size="28" font-weight="400" fill="#142a3e">сшивки и блокирует репликацию.</text>
+<text x="41" y="456" font-size="28" font-weight="400" fill="#142a3e">Циклофосфамид и ифосфамид требуют</text>
+<text x="41" y="490" font-size="28" font-weight="400" fill="#142a3e">метаболической активации. У</text>
+<text x="41" y="524" font-size="28" font-weight="400" fill="#142a3e">эстрамустина важен</text>
+<text x="41" y="558" font-size="28" font-weight="400" fill="#142a3e">антимикротрубочковый эффект.</text>
+<rect x="26" y="589" width="598" height="224" rx="9" fill="#e7eef3"/>
+<text x="41" y="620" font-size="24" font-weight="700" fill="#115986">Представители</text>
+<text x="41" y="654" font-size="28" font-weight="400" fill="#142a3e">Циклофосфамид, ифосфамид, мелфалан,</text>
+<text x="41" y="688" font-size="28" font-weight="400" fill="#142a3e">хлорамбуцил, бендамустин,</text>
+<text x="41" y="722" font-size="28" font-weight="400" fill="#142a3e">мехлорэтамин, трофосфамид,</text>
+<text x="41" y="756" font-size="28" font-weight="400" fill="#142a3e">преднимустин, эстрамустин (особый</text>
+<text x="41" y="790" font-size="28" font-weight="400" fill="#142a3e">механизм).</text>
+<rect x="648" y="147" width="614" height="470" rx="12" fill="white"/>
+<rect x="648" y="147" width="614" height="66" rx="12" fill="#147260"/>
+<text x="664" y="187" font-size="24" font-weight="700" fill="white">2</text>
+<text x="706" y="185" font-size="30" font-weight="700" fill="white">Алкилсульфонаты и азиридины</text>
+<rect x="656" y="221" width="598" height="258" rx="9" fill="#e8f1ef"/>
+<text x="671" y="252" font-size="24" font-weight="700" fill="#147260">Механизм действия</text>
+<text x="671" y="286" font-size="28" font-weight="400" fill="#142a3e">Бусульфан и активные эпоксиды</text>
+<text x="671" y="320" font-size="28" font-weight="400" fill="#142a3e">треосульфана алкилируют</text>
+<text x="671" y="354" font-size="28" font-weight="400" fill="#142a3e">нуклеофильные участки ДНК. Тиотепа и</text>
+<text x="671" y="388" font-size="28" font-weight="400" fill="#142a3e">её активный метаболит TEPA образуют</text>
+<text x="671" y="422" font-size="28" font-weight="400" fill="#142a3e">аддукты и сшивки ДНК. Повреждения</text>
+<text x="671" y="456" font-size="28" font-weight="400" fill="#142a3e">препятствуют копированию генома.</text>
+<rect x="656" y="487" width="598" height="122" rx="9" fill="#e8f1ef"/>
+<text x="671" y="518" font-size="24" font-weight="700" fill="#147260">Представители</text>
+<text x="671" y="552" font-size="28" font-weight="400" fill="#142a3e">Бусульфан, треосульфан, тиотепа,</text>
+<text x="671" y="586" font-size="28" font-weight="400" fill="#142a3e">триэтиленмеламин (исторический).</text>
+<rect x="18" y="835" width="614" height="504" rx="12" fill="white"/>
+<rect x="18" y="835" width="614" height="66" rx="12" fill="#634689"/>
+<text x="34" y="875" font-size="24" font-weight="700" fill="white">3</text>
+<text x="76" y="873" font-size="30" font-weight="700" fill="white">Нитрозомочевины</text>
+<rect x="26" y="909" width="598" height="258" rx="9" fill="#efecf3"/>
+<text x="41" y="940" font-size="24" font-weight="700" fill="#634689">Механизм действия</text>
+<text x="41" y="974" font-size="28" font-weight="400" fill="#142a3e">Соединения распадаются с образованием</text>
+<text x="41" y="1008" font-size="28" font-weight="400" fill="#142a3e">реакционноспособных продуктов.</text>
+<text x="41" y="1042" font-size="28" font-weight="400" fill="#142a3e">Хлорэтилирующие производные могут</text>
+<text x="41" y="1076" font-size="28" font-weight="400" fill="#142a3e">образовывать межцепочечные сшивки. У</text>
+<text x="41" y="1110" font-size="28" font-weight="400" fill="#142a3e">стрептозоцина преобладает</text>
+<text x="41" y="1144" font-size="28" font-weight="400" fill="#142a3e">метилирование ДНК.</text>
+<rect x="26" y="1175" width="598" height="156" rx="9" fill="#efecf3"/>
+<text x="41" y="1206" font-size="24" font-weight="700" fill="#634689">Представители</text>
+<text x="41" y="1240" font-size="28" font-weight="400" fill="#142a3e">Кармустин, ломустин, фотемустин,</text>
+<text x="41" y="1274" font-size="28" font-weight="400" fill="#142a3e">нимустин, ранимустин, стрептозоцин,</text>
+<text x="41" y="1308" font-size="28" font-weight="400" fill="#142a3e">семустин (исторический).</text>
+<rect x="648" y="835" width="614" height="594" rx="12" fill="white"/>
+<rect x="648" y="835" width="614" height="88" rx="12" fill="#225e97"/>
+<text x="664" y="875" font-size="24" font-weight="700" fill="white">4</text>
+<text x="706" y="873" font-size="30" font-weight="700" fill="white">Триазены и родственные</text>
+<text x="706" y="905" font-size="30" font-weight="700" fill="white">метилирующие средства</text>
+<rect x="656" y="931" width="598" height="394" rx="9" fill="#e9eff5"/>
+<text x="671" y="962" font-size="24" font-weight="700" fill="#225e97">Механизм действия</text>
+<text x="671" y="996" font-size="28" font-weight="400" fill="#142a3e">Дакарбазин после метаболической</text>
+<text x="671" y="1030" font-size="28" font-weight="400" fill="#142a3e">активации и темозоломид после</text>
+<text x="671" y="1064" font-size="28" font-weight="400" fill="#142a3e">химического превращения дают MTIC.</text>
+<text x="671" y="1098" font-size="28" font-weight="400" fill="#142a3e">Реакционноспособный продукт</text>
+<text x="671" y="1132" font-size="28" font-weight="400" fill="#142a3e">метилирует ДНК, включая O⁶-гуанин. При</text>
+<text x="671" y="1166" font-size="28" font-weight="400" fill="#142a3e">сохранной MMR ошибочное спаривание</text>
+<text x="671" y="1200" font-size="28" font-weight="400" fill="#142a3e">инициирует повторные циклы репарации.</text>
+<text x="671" y="1234" font-size="28" font-weight="400" fill="#142a3e">Прокарбазин метаболизируется с</text>
+<text x="671" y="1268" font-size="28" font-weight="400" fill="#142a3e">образованием реакционноспособных</text>
+<text x="671" y="1302" font-size="28" font-weight="400" fill="#142a3e">продуктов.</text>
+<rect x="656" y="1333" width="598" height="88" rx="9" fill="#e9eff5"/>
+<text x="671" y="1364" font-size="24" font-weight="700" fill="#225e97">Представители</text>
+<text x="671" y="1398" font-size="28" font-weight="400" fill="#142a3e">Дакарбазин, темозоломид, прокарбазин.</text>
+<rect x="18" y="1443" width="614" height="470" rx="12" fill="white"/>
+<rect x="18" y="1443" width="614" height="66" rx="12" fill="#176f75"/>
+<text x="34" y="1483" font-size="24" font-weight="700" fill="white">5</text>
+<text x="76" y="1481" font-size="30" font-weight="700" fill="white">Препараты платины</text>
+<rect x="26" y="1517" width="598" height="258" rx="9" fill="#e8f1f1"/>
+<text x="41" y="1548" font-size="24" font-weight="700" fill="#176f75">Механизм действия</text>
+<text x="41" y="1582" font-size="28" font-weight="400" fill="#142a3e">Активированные платиновые комплексы</text>
+<text x="41" y="1616" font-size="28" font-weight="400" fill="#142a3e">связываются преимущественно с N7</text>
+<text x="41" y="1650" font-size="28" font-weight="400" fill="#142a3e">пуриновых оснований. Внутрицепочечные</text>
+<text x="41" y="1684" font-size="28" font-weight="400" fill="#142a3e">и реже межцепочечные сшивки</text>
+<text x="41" y="1718" font-size="28" font-weight="400" fill="#142a3e">деформируют ДНК, тормозя репликацию</text>
+<text x="41" y="1752" font-size="28" font-weight="400" fill="#142a3e">и транскрипцию.</text>
+<rect x="26" y="1783" width="598" height="122" rx="9" fill="#e8f1f1"/>
+<text x="41" y="1814" font-size="24" font-weight="700" fill="#176f75">Представители</text>
+<text x="41" y="1848" font-size="28" font-weight="400" fill="#142a3e">Цисплатин, карбоплатин, оксалиплатин,</text>
+<text x="41" y="1882" font-size="28" font-weight="400" fill="#142a3e">недаплатин, лобаплатин, гептаплатин.</text>
+<rect x="648" y="1443" width="614" height="470" rx="12" fill="white"/>
+<rect x="648" y="1443" width="614" height="66" rx="12" fill="#90295c"/>
+<text x="664" y="1483" font-size="24" font-weight="700" fill="white">6</text>
+<text x="706" y="1481" font-size="30" font-weight="700" fill="white">Антифолаты</text>
+<rect x="656" y="1517" width="598" height="258" rx="9" fill="#f4eaef"/>
+<text x="671" y="1548" font-size="24" font-weight="700" fill="#90295c">Механизм действия</text>
+<text x="671" y="1582" font-size="28" font-weight="400" fill="#142a3e">Метотрексат и пралатрексат ингибируют</text>
+<text x="671" y="1616" font-size="28" font-weight="400" fill="#142a3e">дигидрофолатредуктазу. Ралтитрексед</text>
+<text x="671" y="1650" font-size="28" font-weight="400" fill="#142a3e">блокирует тимидилатсинтазу, пеметрексед</text>
+<text x="671" y="1684" font-size="28" font-weight="400" fill="#142a3e">действует на несколько фолат-зависимых</text>
+<text x="671" y="1718" font-size="28" font-weight="400" fill="#142a3e">ферментов. Результат — дефицит</text>
+<text x="671" y="1752" font-size="28" font-weight="400" fill="#142a3e">нуклеотидов и нарушение синтеза ДНК.</text>
+<rect x="656" y="1783" width="598" height="122" rx="9" fill="#f4eaef"/>
+<text x="671" y="1814" font-size="24" font-weight="700" fill="#90295c">Представители</text>
+<text x="671" y="1848" font-size="28" font-weight="400" fill="#142a3e">Метотрексат, пеметрексед, ралтитрексед,</text>
+<text x="671" y="1882" font-size="28" font-weight="400" fill="#142a3e">пралатрексат.</text>
+<rect x="18" y="1927" width="614" height="572" rx="12" fill="white"/>
+<rect x="18" y="1927" width="614" height="66" rx="12" fill="#326458"/>
+<text x="34" y="1967" font-size="24" font-weight="700" fill="white">7</text>
+<text x="76" y="1965" font-size="30" font-weight="700" fill="white">Фторпиримидины</text>
+<rect x="26" y="2001" width="598" height="292" rx="9" fill="#eaf0ee"/>
+<text x="41" y="2032" font-size="24" font-weight="700" fill="#326458">Механизм действия</text>
+<text x="41" y="2066" font-size="28" font-weight="400" fill="#142a3e">Метаболит 5‑ФУ FdUMP ингибирует</text>
+<text x="41" y="2100" font-size="28" font-weight="400" fill="#142a3e">тимидилатсинтазу, а другие метаболиты</text>
+<text x="41" y="2134" font-size="28" font-weight="400" fill="#142a3e">включаются в РНК и ДНК. Капецитабин и</text>
+<text x="41" y="2168" font-size="28" font-weight="400" fill="#142a3e">тегафур — предшественники 5‑ФУ.</text>
+<text x="41" y="2202" font-size="28" font-weight="400" fill="#142a3e">Трифлуридин преимущественно</text>
+<text x="41" y="2236" font-size="28" font-weight="400" fill="#142a3e">встраивается в ДНК, типирацил</text>
+<text x="41" y="2270" font-size="28" font-weight="400" fill="#142a3e">замедляет его распад.</text>
+<rect x="26" y="2301" width="598" height="190" rx="9" fill="#eaf0ee"/>
+<text x="41" y="2332" font-size="24" font-weight="700" fill="#326458">Представители</text>
+<text x="41" y="2366" font-size="28" font-weight="400" fill="#142a3e">Фторурацил (5‑ФУ), капецитабин, тегафур,</text>
+<text x="41" y="2400" font-size="28" font-weight="400" fill="#142a3e">флоксуридин, доксифлуридин, кармофур,</text>
+<text x="41" y="2434" font-size="28" font-weight="400" fill="#142a3e">тегафур + урацил, тегафур + гимерацил +</text>
+<text x="41" y="2468" font-size="28" font-weight="400" fill="#142a3e">отерацил, трифлуридин + типирацил.</text>
+<rect x="648" y="1927" width="614" height="560" rx="12" fill="white"/>
+<rect x="648" y="1927" width="614" height="88" rx="12" fill="#984809"/>
+<text x="664" y="1967" font-size="24" font-weight="700" fill="white">8</text>
+<text x="706" y="1965" font-size="30" font-weight="700" fill="white">Нуклеозидные аналоги</text>
+<text x="706" y="1997" font-size="30" font-weight="700" fill="white">пиримидинов</text>
+<rect x="656" y="2023" width="598" height="292" rx="9" fill="#f5ede6"/>
+<text x="671" y="2054" font-size="24" font-weight="700" fill="#984809">Механизм действия</text>
+<text x="671" y="2088" font-size="28" font-weight="400" fill="#142a3e">Активные метаболиты цитарабина и</text>
+<text x="671" y="2122" font-size="28" font-weight="400" fill="#142a3e">гемцитабина нарушают удлинение ДНК.</text>
+<text x="671" y="2156" font-size="28" font-weight="400" fill="#142a3e">Гемцитабин также подавляет</text>
+<text x="671" y="2190" font-size="28" font-weight="400" fill="#142a3e">рибонуклеотидредуктазу. Азацитидин и</text>
+<text x="671" y="2224" font-size="28" font-weight="400" fill="#142a3e">децитабин захватывают DNMT после</text>
+<text x="671" y="2258" font-size="28" font-weight="400" fill="#142a3e">включения в ДНК, азацитидин также</text>
+<text x="671" y="2292" font-size="28" font-weight="400" fill="#142a3e">включается в РНК.</text>
+<rect x="656" y="2323" width="598" height="156" rx="9" fill="#f5ede6"/>
+<text x="671" y="2354" font-size="24" font-weight="700" fill="#984809">Представители</text>
+<text x="671" y="2388" font-size="28" font-weight="400" fill="#142a3e">Цитарабин, гемцитабин, азацитидин,</text>
+<text x="671" y="2422" font-size="28" font-weight="400" fill="#142a3e">децитабин, децитабин + цедазуридин,</text>
+<text x="671" y="2456" font-size="28" font-weight="400" fill="#142a3e">эноцитабин.</text>
+<rect x="18" y="2513" width="614" height="538" rx="12" fill="white"/>
+<rect x="18" y="2513" width="614" height="66" rx="12" fill="#115986"/>
+<text x="34" y="2553" font-size="24" font-weight="700" fill="white">9</text>
+<text x="76" y="2551" font-size="30" font-weight="700" fill="white">Антагонисты и аналоги пуринов</text>
+<rect x="26" y="2587" width="598" height="292" rx="9" fill="#e7eef3"/>
+<text x="41" y="2618" font-size="24" font-weight="700" fill="#115986">Механизм действия</text>
+<text x="41" y="2652" font-size="28" font-weight="400" fill="#142a3e">Тиопурины нарушают синтез пуринов и</text>
+<text x="41" y="2686" font-size="28" font-weight="400" fill="#142a3e">образуют тиогуаниновые нуклеотиды.</text>
+<text x="41" y="2720" font-size="28" font-weight="400" fill="#142a3e">Активные метаболиты ряда нуклеозидных</text>
+<text x="41" y="2754" font-size="28" font-weight="400" fill="#142a3e">аналогов подавляют синтез ДНК.</text>
+<text x="41" y="2788" font-size="28" font-weight="400" fill="#142a3e">Неларабин превращается в ara‑G, а</text>
+<text x="41" y="2822" font-size="28" font-weight="400" fill="#142a3e">пентостатин ингибирует</text>
+<text x="41" y="2856" font-size="28" font-weight="400" fill="#142a3e">аденозиндезаминазу.</text>
+<rect x="26" y="2887" width="598" height="156" rx="9" fill="#e7eef3"/>
+<text x="41" y="2918" font-size="24" font-weight="700" fill="#115986">Представители</text>
+<text x="41" y="2952" font-size="28" font-weight="400" fill="#142a3e">Меркаптопурин, тиогуанин, флударабин,</text>
+<text x="41" y="2986" font-size="28" font-weight="400" fill="#142a3e">кладрибин, клофарабин, неларабин,</text>
+<text x="41" y="3020" font-size="28" font-weight="400" fill="#142a3e">пентостатин.</text>
+<rect x="648" y="2513" width="614" height="606" rx="12" fill="white"/>
+<rect x="648" y="2513" width="614" height="66" rx="12" fill="#147260"/>
+<text x="664" y="2553" font-size="24" font-weight="700" fill="white">10</text>
+<text x="706" y="2551" font-size="30" font-weight="700" fill="white">Антрациклины и антрацендионы</text>
+<rect x="656" y="2587" width="598" height="326" rx="9" fill="#e8f1ef"/>
+<text x="671" y="2618" font-size="24" font-weight="700" fill="#147260">Механизм действия</text>
+<text x="671" y="2652" font-size="28" font-weight="400" fill="#142a3e">Многие препараты интеркалируют в ДНК</text>
+<text x="671" y="2686" font-size="28" font-weight="400" fill="#142a3e">и стабилизируют комплекс</text>
+<text x="671" y="2720" font-size="28" font-weight="400" fill="#142a3e">топоизомеразы II с разрезанной ДНК.</text>
+<text x="671" y="2754" font-size="28" font-weight="400" fill="#142a3e">Вклад свободных радикалов и работы</text>
+<text x="671" y="2788" font-size="28" font-weight="400" fill="#142a3e">топоизомеразы различается между</text>
+<text x="671" y="2822" font-size="28" font-weight="400" fill="#142a3e">молекулами. Митоксантрон и пиксантрон</text>
+<text x="671" y="2856" font-size="28" font-weight="400" fill="#142a3e">— родственные средства отдельной</text>
+<text x="671" y="2890" font-size="28" font-weight="400" fill="#142a3e">химической группы.</text>
+<rect x="656" y="2921" width="598" height="190" rx="9" fill="#e8f1ef"/>
+<text x="671" y="2952" font-size="24" font-weight="700" fill="#147260">Представители</text>
+<text x="671" y="2986" font-size="28" font-weight="400" fill="#142a3e">Доксорубицин, даунорубицин,</text>
+<text x="671" y="3020" font-size="28" font-weight="400" fill="#142a3e">эпирубицин, идарубицин, акларубицин,</text>
+<text x="671" y="3054" font-size="28" font-weight="400" fill="#142a3e">пирарубицин, зорубицин, валрубицин,</text>
+<text x="671" y="3088" font-size="28" font-weight="400" fill="#142a3e">митоксантрон, пиксантрон.</text>
+<rect x="18" y="3133" width="614" height="538" rx="12" fill="white"/>
+<rect x="18" y="3133" width="614" height="66" rx="12" fill="#634689"/>
+<text x="34" y="3173" font-size="24" font-weight="700" fill="white">11</text>
+<text x="76" y="3171" font-size="30" font-weight="700" fill="white">Ингибиторы топоизомеразы I</text>
+<rect x="26" y="3207" width="598" height="292" rx="9" fill="#efecf3"/>
+<text x="41" y="3238" font-size="24" font-weight="700" fill="#634689">Механизм действия</text>
+<text x="41" y="3272" font-size="28" font-weight="400" fill="#142a3e">Камптотециновые производные</text>
+<text x="41" y="3306" font-size="28" font-weight="400" fill="#142a3e">стабилизируют промежуточный комплекс</text>
+<text x="41" y="3340" font-size="28" font-weight="400" fill="#142a3e">топоизомеразы I с одноцепочечным</text>
+<text x="41" y="3374" font-size="28" font-weight="400" fill="#142a3e">разрывом. Столкновение с</text>
+<text x="41" y="3408" font-size="28" font-weight="400" fill="#142a3e">репликационной вилкой превращает</text>
+<text x="41" y="3442" font-size="28" font-weight="400" fill="#142a3e">повреждение в потенциально летальный</text>
+<text x="41" y="3476" font-size="28" font-weight="400" fill="#142a3e">двуцепочечный разрыв.</text>
+<rect x="26" y="3507" width="598" height="156" rx="9" fill="#efecf3"/>
+<text x="41" y="3538" font-size="24" font-weight="700" fill="#634689">Представители</text>
+<text x="41" y="3572" font-size="28" font-weight="400" fill="#142a3e">Иринотекан, топотекан, белотекан,</text>
+<text x="41" y="3606" font-size="28" font-weight="400" fill="#142a3e">липосомальный иринотекан (форма</text>
+<text x="41" y="3640" font-size="28" font-weight="400" fill="#142a3e">иринотекана).</text>
+<rect x="648" y="3133" width="614" height="526" rx="12" fill="white"/>
+<rect x="648" y="3133" width="614" height="88" rx="12" fill="#225e97"/>
+<text x="664" y="3173" font-size="24" font-weight="700" fill="white">12</text>
+<text x="706" y="3171" font-size="30" font-weight="700" fill="white">Эпиподофиллотоксины и</text>
+<text x="706" y="3203" font-size="30" font-weight="700" fill="white">амсакрин</text>
+<rect x="656" y="3229" width="598" height="258" rx="9" fill="#e9eff5"/>
+<text x="671" y="3260" font-size="24" font-weight="700" fill="#225e97">Механизм действия</text>
+<text x="671" y="3294" font-size="28" font-weight="400" fill="#142a3e">Препараты препятствуют повторному</text>
+<text x="671" y="3328" font-size="28" font-weight="400" fill="#142a3e">соединению ДНК в комплексе с</text>
+<text x="671" y="3362" font-size="28" font-weight="400" fill="#142a3e">топоизомеразой II. Стабилизация</text>
+<text x="671" y="3396" font-size="28" font-weight="400" fill="#142a3e">комплекса повышает число</text>
+<text x="671" y="3430" font-size="28" font-weight="400" fill="#142a3e">двуцепочечных разрывов. Амсакрин</text>
+<text x="671" y="3464" font-size="28" font-weight="400" fill="#142a3e">дополнительно интеркалирует в ДНК.</text>
+<rect x="656" y="3495" width="598" height="156" rx="9" fill="#e9eff5"/>
+<text x="671" y="3526" font-size="24" font-weight="700" fill="#225e97">Представители</text>
+<text x="671" y="3560" font-size="28" font-weight="400" fill="#142a3e">Этопозид, тенипозид, этопозида фосфат</text>
+<text x="671" y="3594" font-size="28" font-weight="400" fill="#142a3e">(пролекарство этопозида), амсакрин</text>
+<text x="671" y="3628" font-size="28" font-weight="400" fill="#142a3e">(акридиновое производное).</text>
+<rect x="18" y="3685" width="614" height="504" rx="12" fill="white"/>
+<rect x="18" y="3685" width="614" height="66" rx="12" fill="#176f75"/>
+<text x="34" y="3725" font-size="24" font-weight="700" fill="white">13</text>
+<text x="76" y="3723" font-size="30" font-weight="700" fill="white">Таксаны</text>
+<rect x="26" y="3759" width="598" height="258" rx="9" fill="#e8f1f1"/>
+<text x="41" y="3790" font-size="24" font-weight="700" fill="#176f75">Механизм действия</text>
+<text x="41" y="3824" font-size="28" font-weight="400" fill="#142a3e">Таксаны связываются с β‑тубулином в</text>
+<text x="41" y="3858" font-size="28" font-weight="400" fill="#142a3e">микротрубочках и подавляют их</text>
+<text x="41" y="3892" font-size="28" font-weight="400" fill="#142a3e">динамическую перестройку. Нарушение</text>
+<text x="41" y="3926" font-size="28" font-weight="400" fill="#142a3e">работы митотического веретена</text>
+<text x="41" y="3960" font-size="28" font-weight="400" fill="#142a3e">препятствует нормальному расхождению</text>
+<text x="41" y="3994" font-size="28" font-weight="400" fill="#142a3e">хромосом.</text>
+<rect x="26" y="4025" width="598" height="156" rx="9" fill="#e8f1f1"/>
+<text x="41" y="4056" font-size="24" font-weight="700" fill="#176f75">Представители</text>
+<text x="41" y="4090" font-size="28" font-weight="400" fill="#142a3e">Паклитаксел, доцетаксел, кабазитаксел,</text>
+<text x="41" y="4124" font-size="28" font-weight="400" fill="#142a3e">наб‑паклитаксел (альбумин-связанная</text>
+<text x="41" y="4158" font-size="28" font-weight="400" fill="#142a3e">форма).</text>
+<rect x="648" y="3685" width="614" height="560" rx="12" fill="white"/>
+<rect x="648" y="3685" width="614" height="88" rx="12" fill="#90295c"/>
+<text x="664" y="3725" font-size="24" font-weight="700" fill="white">14</text>
+<text x="706" y="3723" font-size="30" font-weight="700" fill="white">Алкалоиды барвинка и другие</text>
+<text x="706" y="3755" font-size="30" font-weight="700" fill="white">дестабилизаторы микротрубочек</text>
+<rect x="656" y="3781" width="598" height="292" rx="9" fill="#f4eaef"/>
+<text x="671" y="3812" font-size="24" font-weight="700" fill="#90295c">Механизм действия</text>
+<text x="671" y="3846" font-size="28" font-weight="400" fill="#142a3e">Винка-алкалоиды связываются с</text>
+<text x="671" y="3880" font-size="28" font-weight="400" fill="#142a3e">тубулином и нарушают динамику</text>
+<text x="671" y="3914" font-size="28" font-weight="400" fill="#142a3e">микротрубочек. Эрибулин</text>
+<text x="671" y="3948" font-size="28" font-weight="400" fill="#142a3e">преимущественно подавляет рост</text>
+<text x="671" y="3982" font-size="28" font-weight="400" fill="#142a3e">микротрубочек. Оба пути нарушают</text>
+<text x="671" y="4016" font-size="28" font-weight="400" fill="#142a3e">формирование и функцию митотического</text>
+<text x="671" y="4050" font-size="28" font-weight="400" fill="#142a3e">веретена.</text>
+<rect x="656" y="4081" width="598" height="156" rx="9" fill="#f4eaef"/>
+<text x="671" y="4112" font-size="24" font-weight="700" fill="#90295c">Представители</text>
+<text x="671" y="4146" font-size="28" font-weight="400" fill="#142a3e">Винкристин, винбластин, виндезин,</text>
+<text x="671" y="4180" font-size="28" font-weight="400" fill="#142a3e">винорелбин, винфлунин, эрибулин</text>
+<text x="671" y="4214" font-size="28" font-weight="400" fill="#142a3e">(отдельная химическая группа).</text>
+<rect x="18" y="4259" width="614" height="560" rx="12" fill="white"/>
+<rect x="18" y="4259" width="614" height="88" rx="12" fill="#326458"/>
+<text x="34" y="4299" font-size="24" font-weight="700" fill="white">15</text>
+<text x="76" y="4297" font-size="30" font-weight="700" fill="white">Другие противоопухолевые</text>
+<text x="76" y="4329" font-size="30" font-weight="700" fill="white">антибиотики</text>
+<rect x="26" y="4355" width="598" height="326" rx="9" fill="#eaf0ee"/>
+<text x="41" y="4386" font-size="24" font-weight="700" fill="#326458">Механизм действия</text>
+<text x="41" y="4420" font-size="28" font-weight="400" fill="#142a3e">Дактиномицин интеркалирует в ДНК и</text>
+<text x="41" y="4454" font-size="28" font-weight="400" fill="#142a3e">тормозит транскрипцию. Блеомицин</text>
+<text x="41" y="4488" font-size="28" font-weight="400" fill="#142a3e">вызывает разрывы через</text>
+<text x="41" y="4522" font-size="28" font-weight="400" fill="#142a3e">реакционноспособные производные</text>
+<text x="41" y="4556" font-size="28" font-weight="400" fill="#142a3e">кислорода. Митомицин после</text>
+<text x="41" y="4590" font-size="28" font-weight="400" fill="#142a3e">восстановительной активации образует</text>
+<text x="41" y="4624" font-size="28" font-weight="400" fill="#142a3e">сшивки ДНК. Пликамицин связывается с</text>
+<text x="41" y="4658" font-size="28" font-weight="400" fill="#142a3e">GC‑богатыми участками ДНК.</text>
+<rect x="26" y="4689" width="598" height="122" rx="9" fill="#eaf0ee"/>
+<text x="41" y="4720" font-size="24" font-weight="700" fill="#326458">Представители</text>
+<text x="41" y="4754" font-size="28" font-weight="400" fill="#142a3e">Дактиномицин, блеомицин, пепломицин,</text>
+<text x="41" y="4788" font-size="28" font-weight="400" fill="#142a3e">митомицин, пликамицин (исторический).</text>
+<rect x="648" y="4259" width="614" height="572" rx="12" fill="white"/>
+<rect x="648" y="4259" width="614" height="66" rx="12" fill="#984809"/>
+<text x="664" y="4299" font-size="24" font-weight="700" fill="white">16</text>
+<text x="706" y="4297" font-size="30" font-weight="700" fill="white">Блокада эстрогенового пути</text>
+<rect x="656" y="4333" width="598" height="292" rx="9" fill="#f5ede6"/>
+<text x="671" y="4364" font-size="24" font-weight="700" fill="#984809">Механизм действия</text>
+<text x="671" y="4398" font-size="28" font-weight="400" fill="#142a3e">SERM изменяют активность</text>
+<text x="671" y="4432" font-size="28" font-weight="400" fill="#142a3e">эстрогенового рецептора</text>
+<text x="671" y="4466" font-size="28" font-weight="400" fill="#142a3e">тканеспецифично. SERD подавляют</text>
+<text x="671" y="4500" font-size="28" font-weight="400" fill="#142a3e">сигнал ER и способствуют его</text>
+<text x="671" y="4534" font-size="28" font-weight="400" fill="#142a3e">деградации. Ингибиторы ароматазы</text>
+<text x="671" y="4568" font-size="28" font-weight="400" fill="#142a3e">уменьшают превращение андрогенов в</text>
+<text x="671" y="4602" font-size="28" font-weight="400" fill="#142a3e">эстрогены.</text>
+<rect x="656" y="4633" width="598" height="190" rx="9" fill="#f5ede6"/>
+<text x="671" y="4664" font-size="24" font-weight="700" fill="#984809">Представители</text>
+<text x="671" y="4698" font-size="28" font-weight="400" fill="#142a3e">Тамоксифен, торемифен, фулвестрант,</text>
+<text x="671" y="4732" font-size="28" font-weight="400" fill="#142a3e">элацестрант, имлунестрант, летрозол,</text>
+<text x="671" y="4766" font-size="28" font-weight="400" fill="#142a3e">анастрозол, экземестан, аминоглутетимид</text>
+<text x="671" y="4800" font-size="28" font-weight="400" fill="#142a3e">(исторический).</text>
+<rect x="18" y="4845" width="614" height="538" rx="12" fill="white"/>
+<rect x="18" y="4845" width="614" height="66" rx="12" fill="#115986"/>
+<text x="34" y="4885" font-size="24" font-weight="700" fill="white">17</text>
+<text x="76" y="4883" font-size="30" font-weight="700" fill="white">Подавление гонадной функции</text>
+<rect x="26" y="4919" width="598" height="292" rx="9" fill="#e7eef3"/>
+<text x="41" y="4950" font-size="24" font-weight="700" fill="#115986">Механизм действия</text>
+<text x="41" y="4984" font-size="28" font-weight="400" fill="#142a3e">Длительное воздействие агонистов ГнРГ</text>
+<text x="41" y="5018" font-size="28" font-weight="400" fill="#142a3e">после начальной стимуляции</text>
+<text x="41" y="5052" font-size="28" font-weight="400" fill="#142a3e">десенситизирует гипофиз. Антагонисты</text>
+<text x="41" y="5086" font-size="28" font-weight="400" fill="#142a3e">блокируют рецептор ГнРГ напрямую. В</text>
+<text x="41" y="5120" font-size="28" font-weight="400" fill="#142a3e">обоих случаях снижается секреция ЛГ и</text>
+<text x="41" y="5154" font-size="28" font-weight="400" fill="#142a3e">уменьшается выработка гонадных</text>
+<text x="41" y="5188" font-size="28" font-weight="400" fill="#142a3e">стероидов.</text>
+<rect x="26" y="5219" width="598" height="156" rx="9" fill="#e7eef3"/>
+<text x="41" y="5250" font-size="24" font-weight="700" fill="#115986">Представители</text>
+<text x="41" y="5284" font-size="28" font-weight="400" fill="#142a3e">Гозерелин, лейпрорелин, трипторелин,</text>
+<text x="41" y="5318" font-size="28" font-weight="400" fill="#142a3e">бусерелин, гистрелин, дегареликс,</text>
+<text x="41" y="5352" font-size="28" font-weight="400" fill="#142a3e">релуголикс.</text>
+<rect x="648" y="4845" width="614" height="504" rx="12" fill="white"/>
+<rect x="648" y="4845" width="614" height="66" rx="12" fill="#147260"/>
+<text x="664" y="4885" font-size="24" font-weight="700" fill="white">18</text>
+<text x="706" y="4883" font-size="30" font-weight="700" fill="white">Блокада андрогенового пути</text>
+<rect x="656" y="4919" width="598" height="258" rx="9" fill="#e8f1ef"/>
+<text x="671" y="4950" font-size="24" font-weight="700" fill="#147260">Механизм действия</text>
+<text x="671" y="4984" font-size="28" font-weight="400" fill="#142a3e">Антагонисты андрогенового рецептора</text>
+<text x="671" y="5018" font-size="28" font-weight="400" fill="#142a3e">ослабляют андроген-зависимую</text>
+<text x="671" y="5052" font-size="28" font-weight="400" fill="#142a3e">транскрипцию. Абиратерон подавляет</text>
+<text x="671" y="5086" font-size="28" font-weight="400" fill="#142a3e">CYP17A1, снижая синтез андрогенов в</text>
+<text x="671" y="5120" font-size="28" font-weight="400" fill="#142a3e">яичках, надпочечниках и опухолевой</text>
+<text x="671" y="5154" font-size="28" font-weight="400" fill="#142a3e">ткани.</text>
+<rect x="656" y="5185" width="598" height="156" rx="9" fill="#e8f1ef"/>
+<text x="671" y="5216" font-size="24" font-weight="700" fill="#147260">Представители</text>
+<text x="671" y="5250" font-size="28" font-weight="400" fill="#142a3e">Флутамид, бикалутамид, нилутамид,</text>
+<text x="671" y="5284" font-size="28" font-weight="400" fill="#142a3e">энзалутамид, апалутамид, даролутамид,</text>
+<text x="671" y="5318" font-size="28" font-weight="400" fill="#142a3e">абиратерона ацетат.</text>
+<rect x="18" y="5397" width="614" height="594" rx="12" fill="white"/>
+<rect x="18" y="5397" width="614" height="88" rx="12" fill="#634689"/>
+<text x="34" y="5437" font-size="24" font-weight="700" fill="white">19</text>
+<text x="76" y="5435" font-size="30" font-weight="700" fill="white">Прогестины и историческая</text>
+<text x="76" y="5467" font-size="30" font-weight="700" fill="white">гормонотерапия</text>
+<rect x="26" y="5493" width="598" height="292" rx="9" fill="#efecf3"/>
+<text x="41" y="5524" font-size="24" font-weight="700" fill="#634689">Механизм действия</text>
+<text x="41" y="5558" font-size="28" font-weight="400" fill="#142a3e">Прогестины действуют через</text>
+<text x="41" y="5592" font-size="28" font-weight="400" fill="#142a3e">прогестероновый рецептор и могут</text>
+<text x="41" y="5626" font-size="28" font-weight="400" fill="#142a3e">подавлять пролиферацию чувствительной</text>
+<text x="41" y="5660" font-size="28" font-weight="400" fill="#142a3e">опухоли. Историческое применение</text>
+<text x="41" y="5694" font-size="28" font-weight="400" fill="#142a3e">эстрогенов при раке предстательной</text>
+<text x="41" y="5728" font-size="28" font-weight="400" fill="#142a3e">железы основано на подавлении</text>
+<text x="41" y="5762" font-size="28" font-weight="400" fill="#142a3e">гонадотропной стимуляции.</text>
+<rect x="26" y="5793" width="598" height="190" rx="9" fill="#efecf3"/>
+<text x="41" y="5824" font-size="24" font-weight="700" fill="#634689">Представители</text>
+<text x="41" y="5858" font-size="28" font-weight="400" fill="#142a3e">Мегестрола ацетат,</text>
+<text x="41" y="5892" font-size="28" font-weight="400" fill="#142a3e">медроксипрогестерона ацетат,</text>
+<text x="41" y="5926" font-size="28" font-weight="400" fill="#142a3e">гестонорона капроат, диэтилстильбэстрол</text>
+<text x="41" y="5960" font-size="28" font-weight="400" fill="#142a3e">и фосфэстрол (исторические).</text>
+<rect x="648" y="5397" width="614" height="504" rx="12" fill="white"/>
+<rect x="648" y="5397" width="614" height="66" rx="12" fill="#225e97"/>
+<text x="664" y="5437" font-size="24" font-weight="700" fill="white">20</text>
+<text x="706" y="5435" font-size="30" font-weight="700" fill="white">Аспарагиназы</text>
+<rect x="656" y="5471" width="598" height="224" rx="9" fill="#e9eff5"/>
+<text x="671" y="5502" font-size="24" font-weight="700" fill="#225e97">Механизм действия</text>
+<text x="671" y="5536" font-size="28" font-weight="400" fill="#142a3e">Фермент гидролизует внеклеточный</text>
+<text x="671" y="5570" font-size="28" font-weight="400" fill="#142a3e">аспарагин. Лимфобласты с ограниченным</text>
+<text x="671" y="5604" font-size="28" font-weight="400" fill="#142a3e">синтезом аспарагина теряют источник</text>
+<text x="671" y="5638" font-size="28" font-weight="400" fill="#142a3e">аминокислоты, необходимой для</text>
+<text x="671" y="5672" font-size="28" font-weight="400" fill="#142a3e">белкового синтеза.</text>
+<rect x="656" y="5703" width="598" height="190" rx="9" fill="#e9eff5"/>
+<text x="671" y="5734" font-size="24" font-weight="700" fill="#225e97">Представители</text>
+<text x="671" y="5768" font-size="28" font-weight="400" fill="#142a3e">Аспарагиназа из E. coli, пэгаспаргаза,</text>
+<text x="671" y="5802" font-size="28" font-weight="400" fill="#142a3e">каласпаргаза пэгол, кризантаспаза</text>
+<text x="671" y="5836" font-size="28" font-weight="400" fill="#142a3e">(аспарагиназа Erwinia), рекомбинантная</text>
+<text x="671" y="5870" font-size="28" font-weight="400" fill="#142a3e">аспарагиназа Erwinia.</text>
+<rect x="18" y="6005" width="614" height="390" rx="12" fill="white"/>
+<rect x="18" y="6005" width="614" height="88" rx="12" fill="#176f75"/>
+<text x="34" y="6045" font-size="24" font-weight="700" fill="white">21</text>
+<text x="76" y="6043" font-size="30" font-weight="700" fill="white">Ингибирование</text>
+<text x="76" y="6075" font-size="30" font-weight="700" fill="white">рибонуклеотидредуктазы</text>
+<rect x="26" y="6101" width="598" height="190" rx="9" fill="#e8f1f1"/>
+<text x="41" y="6132" font-size="24" font-weight="700" fill="#176f75">Механизм действия</text>
+<text x="41" y="6166" font-size="28" font-weight="400" fill="#142a3e">Подавление рибонуклеотидредуктазы</text>
+<text x="41" y="6200" font-size="28" font-weight="400" fill="#142a3e">приводит к дефициту</text>
+<text x="41" y="6234" font-size="28" font-weight="400" fill="#142a3e">дезоксирибонуклеотидов и задержке</text>
+<text x="41" y="6268" font-size="28" font-weight="400" fill="#142a3e">репликации ДНК.</text>
+<rect x="26" y="6299" width="598" height="88" rx="9" fill="#e8f1f1"/>
+<text x="41" y="6330" font-size="24" font-weight="700" fill="#176f75">Представители</text>
+<text x="41" y="6364" font-size="28" font-weight="400" fill="#142a3e">Гидроксикарбамид (гидроксимочевина).</text>
+<rect x="648" y="6005" width="614" height="424" rx="12" fill="white"/>
+<rect x="648" y="6005" width="614" height="88" rx="12" fill="#90295c"/>
+<text x="664" y="6045" font-size="24" font-weight="700" fill="white">22</text>
+<text x="706" y="6043" font-size="30" font-weight="700" fill="white">Связывание с малой бороздкой</text>
+<text x="706" y="6075" font-size="30" font-weight="700" fill="white">ДНК</text>
+<rect x="656" y="6101" width="598" height="224" rx="9" fill="#f4eaef"/>
+<text x="671" y="6132" font-size="24" font-weight="700" fill="#90295c">Механизм действия</text>
+<text x="671" y="6166" font-size="28" font-weight="400" fill="#142a3e">Препараты образуют аддукты в малой</text>
+<text x="671" y="6200" font-size="28" font-weight="400" fill="#142a3e">бороздке ДНК, нарушают транскрипцию и</text>
+<text x="671" y="6234" font-size="28" font-weight="400" fill="#142a3e">вызывают повреждения ДНК.</text>
+<text x="671" y="6268" font-size="28" font-weight="400" fill="#142a3e">Молекулярные эффекты и клинические</text>
+<text x="671" y="6302" font-size="28" font-weight="400" fill="#142a3e">показания различаются.</text>
+<rect x="656" y="6333" width="598" height="88" rx="9" fill="#f4eaef"/>
+<text x="671" y="6364" font-size="24" font-weight="700" fill="#90295c">Представители</text>
+<text x="671" y="6398" font-size="28" font-weight="400" fill="#142a3e">Трабектедин, лурбинектедин.</text>
+<rect x="18" y="6443" width="1244" height="94" rx="12" fill="#0c3c69"/>
+<text x="45" y="6478" font-size="26" font-weight="700" fill="white">Справочный перечень · ATC/DDD и NCI</text>
+<text x="45" y="6512" font-size="23" font-weight="400" fill="white">Регистрация и доступность препаратов различаются по странам.</text>
+</svg>
