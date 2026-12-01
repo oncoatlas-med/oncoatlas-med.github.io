@@ -4,7 +4,7 @@
 <rect x="8" y="5" width="1520" height="103" rx="10" fill="#095288"/>
 <g text-anchor="middle">
 <text x="768" y="34" font-size="31" font-weight="700" fill="white">Ключевые признаки злокачественности</text>
-<text x="768" y="61" font-size="22" font-weight="700" fill="white">Hallmarks of Cancer и терапевтические подходы</text>
+<text x="768" y="61" font-size="22" font-weight="700" fill="white">Hallmarks of Cancer · механизмы</text>
 <text x="768" y="87" font-size="15" font-weight="400" fill="white">Восемь функциональных признаков и две способствующие характеристики по модели Hanahan (2022)</text>
 </g>
 <defs><g id="icon-1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="15"/><path d="M-8 4l5-7 5 4 7-9M5-8h4v4"/></g><g id="icon-2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="15"/><path d="M-10-10 10 10"/></g><g id="icon-3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17q7 6 14 7v10q0 10-14 17Q-14 10-14 0v-10q7-1 14-7zM-6 0l4 4 8-8"/></g><g id="icon-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 17Q-18 15-12 0q3 5 4 2Q-9-7 1-17q-1 9 7 15 3 3 3-3Q20 12 0 17zM0 17q-10-5 0-12 9 10 0 12z"/></g><g id="icon-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-10-15C-12-2 10 2 10 15M10-15C12-2-10 2-10 15M-9-12h18m-18 24h18"/></g><g id="icon-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 17V-2l-8-9m8 9 8-11m-8 19 11-4 9-12M5 2l10 3M2-13v-4"/></g><g id="icon-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-9" cy="-7" r="6"/><circle cx="10" cy="8" r="5"/><path d="M0-8h15m-5-5 5 5-5 5M1 8h-15m5-5-5 5 5 5"/></g><g id="icon-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-17" y="-9" width="34" height="18" rx="9" transform="rotate(-30)"/><path d="M-11 4q-2-8 3-6t5 0-1-4 5-2 5-1 5-3"/></g><g id="icon-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-11-15C-11-5 11 5 11 15M11-15C11-5-11 5-11 15M-10-12h20m-16 6h12M-6 6H6m-16 6h20"/></g><g id="icon-10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="13"/><path d="M0-18v5m0 26v5m-18-18h5m26 0h5"/><circle r="2"/><circle cx="-6" cy="-5" r="1"/><circle cx="6" cy="5" r="1"/></g></defs>
@@ -110,17 +110,11 @@
 <g transform="translate(21 168.5) scale(1.0)">
 <circle cx="34" cy="34" r="33" fill="#008861"/><use xlink:href="#icon-1" transform="translate(34 34) scale(1.28)"/>
 </g>
-<rect x="110" y="151" width="348" height="101" rx="7" fill="#e0f1ec"/>
-<text x="117" y="166" font-size="12" font-weight="700" fill="#008861">Ключевые механизмы</text>
-<text x="117" y="179" font-size="12" font-weight="400" fill="#18344b">Активация онкогенных путей EGFR–RAS–MAPK и</text>
-<text x="117" y="192" font-size="12" font-weight="400" fill="#18344b">PI3K–AKT–mTOR поддерживает деление клеток.</text>
-<text x="117" y="207" font-size="12" font-weight="700" fill="#008861">Примеры</text>
-<text x="117" y="220" font-size="12" font-weight="400" fill="#18344b">EGFR-мутированный НМРЛ, BRAF-мутированная</text>
-<text x="117" y="233" font-size="12" font-weight="400" fill="#18344b">меланома.</text>
-<rect x="463" y="151" width="285" height="101" rx="7" fill="#e0f1ec"/>
-<text x="470" y="166" font-size="12" font-weight="700" fill="#008861">Терапевтический контекст</text>
-<text x="470" y="179" font-size="12" font-weight="400" fill="#18344b">Осимертиниб при НМРЛ с определёнными</text>
-<text x="470" y="192" font-size="12" font-weight="400" fill="#18344b">активирующими вариантами EGFR.</text>
+<rect x="110" y="151" width="638" height="101" rx="7" fill="#e0f1ec"/>
+<text x="122" y="183" font-size="13" fill="#18344b">Активирующие изменения EGFR, KRAS или BRAF могут поддерживать каскад</text>
+<text x="122" y="198" font-size="13" fill="#18344b">RAS–RAF–MEK–ERK при сниженной зависимости от внешних факторов роста. ERK</text>
+<text x="122" y="213" font-size="13" fill="#18344b">стимулирует экспрессию генов клеточного цикла, а PI3K–AKT–mTOR поддерживает</text>
+<text x="122" y="228" font-size="13" fill="#18344b">рост и биосинтез.</text>
 <rect x="780" y="117" width="748" height="141" rx="10" fill="#0075bc"/>
 <rect x="783" y="147" width="742" height="108" rx="7" fill="#fff"/>
 <circle cx="803" cy="133" r="14" fill="#143850" opacity=".55"/>
@@ -129,17 +123,11 @@
 <g transform="translate(793 168.5) scale(1.0)">
 <circle cx="34" cy="34" r="33" fill="#0075bc"/><use xlink:href="#icon-2" transform="translate(34 34) scale(1.28)"/>
 </g>
-<rect x="882" y="151" width="348" height="101" rx="7" fill="#e0eef7"/>
-<text x="889" y="166" font-size="12" font-weight="700" fill="#0075bc">Ключевые механизмы</text>
-<text x="889" y="179" font-size="12" font-weight="400" fill="#18344b">Потеря функции супрессоров роста, например RB1 или</text>
-<text x="889" y="192" font-size="12" font-weight="400" fill="#18344b">TP53, нарушает контроль клеточного цикла.</text>
-<text x="889" y="207" font-size="12" font-weight="700" fill="#0075bc">Примеры</text>
-<text x="889" y="220" font-size="12" font-weight="400" fill="#18344b">Пример мишени: ось CDK4/6–RB–E2F.</text>
-<rect x="1235" y="151" width="285" height="101" rx="7" fill="#e0eef7"/>
-<text x="1242" y="166" font-size="12" font-weight="700" fill="#0075bc">Терапевтический контекст</text>
-<text x="1242" y="179" font-size="12" font-weight="400" fill="#18344b">Рибоциклиб с эндокринотерапией при</text>
-<text x="1242" y="192" font-size="12" font-weight="400" fill="#18344b">HR⁺/HER2⁻ раке молочной железы по</text>
-<text x="1242" y="205" font-size="12" font-weight="400" fill="#18344b">показаниям.</text>
+<rect x="882" y="151" width="638" height="101" rx="7" fill="#e0eef7"/>
+<text x="894" y="183" font-size="13" fill="#18344b">Активный RB удерживает E2F и ограничивает переход G1 → S. Утрата RB1 или</text>
+<text x="894" y="198" font-size="13" fill="#18344b">усиление сигнала циклин D–CDK4/6 снимает этот барьер. При дефектах TP53</text>
+<text x="894" y="213" font-size="13" fill="#18344b">ослабевает остановка цикла в ответ на повреждение ДНК, в том числе через</text>
+<text x="894" y="228" font-size="13" fill="#18344b">снижение индукции p21.</text>
 <rect x="947" y="264" width="581" height="139" rx="10" fill="#682aa1"/>
 <rect x="950" y="294" width="575" height="106" rx="7" fill="#fff"/>
 <circle cx="970" cy="280" r="14" fill="#143850" opacity=".55"/>
@@ -148,18 +136,12 @@
 <g transform="translate(960 314.5) scale(1.0)">
 <circle cx="34" cy="34" r="33" fill="#682aa1"/><use xlink:href="#icon-3" transform="translate(34 34) scale(1.28)"/>
 </g>
-<rect x="1049" y="298" width="256" height="99" rx="7" fill="#ede5f4"/>
-<text x="1056" y="313" font-size="12" font-weight="700" fill="#682aa1">Ключевые механизмы</text>
-<text x="1056" y="326" font-size="12" font-weight="400" fill="#18344b">Сигнал PD‑1/PD‑L1 и снижение</text>
-<text x="1056" y="339" font-size="12" font-weight="400" fill="#18344b">презентации антигенов могут ослаблять</text>
-<text x="1056" y="352" font-size="12" font-weight="400" fill="#18344b">противоопухолевый ответ.</text>
-<text x="1056" y="367" font-size="12" font-weight="700" fill="#682aa1">Примеры</text>
-<text x="1056" y="380" font-size="12" font-weight="400" fill="#18344b">меланома, НМРЛ.</text>
-<rect x="1310" y="298" width="210" height="99" rx="7" fill="#ede5f4"/>
-<text x="1317" y="313" font-size="12" font-weight="700" fill="#682aa1">Терапевтический контекст</text>
-<text x="1317" y="326" font-size="12" font-weight="400" fill="#18344b">Пембролизумаб при</text>
-<text x="1317" y="339" font-size="12" font-weight="400" fill="#18344b">нерезектабельной или</text>
-<text x="1317" y="352" font-size="12" font-weight="400" fill="#18344b">метастатической меланоме.</text>
+<rect x="1049" y="298" width="471" height="99" rx="7" fill="#ede5f4"/>
+<text x="1061" y="321" font-size="13" fill="#18344b">PD‑L1 на опухолевых или иммунных клетках связывает PD‑1</text>
+<text x="1061" y="336" font-size="13" fill="#18344b">на Т‑лимфоцитах и ослабляет их активацию. Снижение HLA‑I</text>
+<text x="1061" y="351" font-size="13" fill="#18344b">или нарушения процессинга антигенов затрудняют</text>
+<text x="1061" y="366" font-size="13" fill="#18344b">распознавание опухоли. Регуляторные Т‑клетки могут</text>
+<text x="1061" y="381" font-size="13" fill="#18344b">подавлять местный иммунный ответ.</text>
 <rect x="975" y="409" width="553" height="139" rx="10" fill="#c45700"/>
 <rect x="978" y="439" width="547" height="106" rx="7" fill="#fff"/>
 <circle cx="998" cy="425" r="14" fill="#143850" opacity=".55"/>
@@ -168,18 +150,12 @@
 <g transform="translate(988 459.5) scale(1.0)">
 <circle cx="34" cy="34" r="33" fill="#c45700"/><use xlink:href="#icon-4" transform="translate(34 34) scale(1.28)"/>
 </g>
-<rect x="1077" y="443" width="241" height="99" rx="7" fill="#f8ebe0"/>
-<text x="1084" y="458" font-size="12" font-weight="700" fill="#c45700">Ключевые механизмы</text>
-<text x="1084" y="471" font-size="12" font-weight="400" fill="#18344b">Повышенная активность BCL‑2 и других</text>
-<text x="1084" y="484" font-size="12" font-weight="400" fill="#18344b">антиапоптотических белков может</text>
-<text x="1084" y="497" font-size="12" font-weight="400" fill="#18344b">поддерживать выживание клетки.</text>
-<text x="1084" y="512" font-size="12" font-weight="700" fill="#c45700">Примеры</text>
-<text x="1084" y="525" font-size="12" font-weight="400" fill="#18344b">хронический лимфолейкоз (ХЛЛ).</text>
-<rect x="1323" y="443" width="197" height="99" rx="7" fill="#f8ebe0"/>
-<text x="1330" y="458" font-size="12" font-weight="700" fill="#c45700">Терапевтический контекст</text>
-<text x="1330" y="471" font-size="12" font-weight="400" fill="#18344b">Венетоклакс, ингибитор BCL‑2,</text>
-<text x="1330" y="484" font-size="12" font-weight="400" fill="#18344b">применяется при ХЛЛ по</text>
-<text x="1330" y="497" font-size="12" font-weight="400" fill="#18344b">показаниям.</text>
+<rect x="1077" y="443" width="443" height="99" rx="7" fill="#f8ebe0"/>
+<text x="1089" y="466" font-size="13" fill="#18344b">BCL‑2, BCL‑XL и MCL‑1 могут подавлять активацию</text>
+<text x="1089" y="481" font-size="13" fill="#18344b">BAX/BAK. Это ограничивает проницаемость наружной</text>
+<text x="1089" y="496" font-size="13" fill="#18344b">мембраны митохондрий, выход цитохрома c и активацию</text>
+<text x="1089" y="511" font-size="13" fill="#18344b">каспаз. Опухолевые клетки могут также сопротивляться</text>
+<text x="1089" y="526" font-size="13" fill="#18344b">другим формам клеточной гибели.</text>
 <rect x="952" y="554" width="576" height="130" rx="10" fill="#00818b"/>
 <rect x="955" y="584" width="570" height="97" rx="7" fill="#fff"/>
 <circle cx="975" cy="570" r="14" fill="#143850" opacity=".55"/>
@@ -188,19 +164,12 @@
 <g transform="translate(965 600.0) scale(1.0)">
 <circle cx="34" cy="34" r="33" fill="#00818b"/><use xlink:href="#icon-5" transform="translate(34 34) scale(1.28)"/>
 </g>
-<rect x="1054" y="588" width="254" height="90" rx="7" fill="#e0f0f1"/>
-<text x="1061" y="603" font-size="12" font-weight="700" fill="#00818b">Ключевые механизмы</text>
-<text x="1061" y="616" font-size="12" font-weight="400" fill="#18344b">Поддержание теломер за счёт</text>
-<text x="1061" y="629" font-size="12" font-weight="400" fill="#18344b">теломеразы или альтернативного</text>
-<text x="1061" y="642" font-size="12" font-weight="400" fill="#18344b">удлинения теломер (ALT).</text>
-<text x="1061" y="657" font-size="12" font-weight="700" fill="#00818b">Примеры</text>
-<text x="1061" y="670" font-size="12" font-weight="400" fill="#18344b">активация TERT, фенотип ALT.</text>
-<rect x="1313" y="588" width="207" height="90" rx="7" fill="#e0f0f1"/>
-<text x="1320" y="603" font-size="12" font-weight="700" fill="#00818b">Терапевтический контекст</text>
-<text x="1320" y="616" font-size="12" font-weight="400" fill="#18344b">Иметелстат имеет узкое</text>
-<text x="1320" y="629" font-size="12" font-weight="400" fill="#18344b">показание FDA при отдельных</text>
-<text x="1320" y="642" font-size="12" font-weight="400" fill="#18344b">МДС с трансфузионной</text>
-<text x="1320" y="655" font-size="12" font-weight="400" fill="#18344b">зависимостью.</text>
+<rect x="1054" y="588" width="466" height="90" rx="7" fill="#e0f0f1"/>
+<text x="1066" y="607" font-size="13" fill="#18344b">Критическое укорочение теломер может вызвать остановку</text>
+<text x="1066" y="622" font-size="13" fill="#18344b">деления или геномный кризис. Реактивация теломеразы</text>
+<text x="1066" y="637" font-size="13" fill="#18344b">(TERT) или альтернативное удлинение теломер (ALT)</text>
+<text x="1066" y="652" font-size="13" fill="#18344b">поддерживает концы хромосом и позволяет продолжать</text>
+<text x="1066" y="667" font-size="13" fill="#18344b">деление.</text>
 <rect x="777" y="690" width="751" height="110" rx="10" fill="#cc2945"/>
 <rect x="780" y="720" width="745" height="77" rx="7" fill="#fff"/>
 <circle cx="800" cy="706" r="14" fill="#143850" opacity=".55"/>
@@ -209,15 +178,10 @@
 <g transform="translate(790 730.0) scale(0.8823529411764706)">
 <circle cx="34" cy="34" r="33" fill="#cc2945"/><use xlink:href="#icon-6" transform="translate(34 34) scale(1.28)"/>
 </g>
-<rect x="879" y="724" width="350" height="70" rx="7" fill="#f9e5e9"/>
-<text x="886" y="739" font-size="12" font-weight="700" fill="#cc2945">Ключевые механизмы</text>
-<text x="886" y="750" font-size="12" font-weight="400" fill="#18344b">Гипоксия и VEGF стимулируют ангиогенез. Возможна</text>
-<text x="886" y="761" font-size="12" font-weight="400" fill="#18344b">кооптация существующих сосудов.</text>
-<text x="886" y="774" font-size="12" font-weight="700" fill="#cc2945">Примеры</text>
-<text x="886" y="785" font-size="12" font-weight="400" fill="#18344b">Метастатический колоректальный рак.</text>
-<rect x="1234" y="724" width="286" height="70" rx="7" fill="#f9e5e9"/>
-<text x="1241" y="739" font-size="12" font-weight="700" fill="#cc2945">Терапевтический контекст</text>
-<text x="1241" y="750" font-size="12" font-weight="400" fill="#18344b">Бевацизумаб с химиотерапией по показаниям.</text>
+<rect x="879" y="724" width="641" height="70" rx="7" fill="#f9e5e9"/>
+<text x="891" y="750" font-size="12" fill="#18344b">Гипоксия стабилизирует HIF и усиливает экспрессию VEGF. VEGF активирует эндотелий и</text>
+<text x="891" y="763" font-size="12" fill="#18344b">способствует прорастанию сосудов. При кооптации опухоль использует уже существующие</text>
+<text x="891" y="776" font-size="12" fill="#18344b">сосуды ткани.</text>
 <rect x="8" y="690" width="751" height="110" rx="10" fill="#095ea1"/>
 <rect x="11" y="720" width="745" height="77" rx="7" fill="#fff"/>
 <circle cx="31" cy="706" r="14" fill="#143850" opacity=".55"/>
@@ -226,17 +190,10 @@
 <g transform="translate(21 730.0) scale(0.8823529411764706)">
 <circle cx="34" cy="34" r="33" fill="#095ea1"/><use xlink:href="#icon-7" transform="translate(34 34) scale(1.28)"/>
 </g>
-<rect x="110" y="724" width="350" height="70" rx="7" fill="#e1ecf4"/>
-<text x="117" y="739" font-size="12" font-weight="700" fill="#095ea1">Ключевые механизмы</text>
-<text x="117" y="750" font-size="12" font-weight="400" fill="#18344b">Изменения адгезии и ремоделирование матрикса</text>
-<text x="117" y="761" font-size="12" font-weight="400" fill="#18344b">способствуют инвазии и расселению клеток.</text>
-<text x="117" y="774" font-size="12" font-weight="700" fill="#095ea1">Примеры</text>
-<text x="117" y="785" font-size="12" font-weight="400" fill="#18344b">метастазы рака молочной железы.</text>
-<rect x="465" y="724" width="286" height="70" rx="7" fill="#e1ecf4"/>
-<text x="472" y="739" font-size="12" font-weight="700" fill="#095ea1">Терапевтический контекст</text>
-<text x="472" y="750" font-size="12" font-weight="400" fill="#18344b">Системное и локальное лечение выбирают по</text>
-<text x="472" y="761" font-size="12" font-weight="400" fill="#18344b">типу опухоли, биомаркерам и</text>
-<text x="472" y="772" font-size="12" font-weight="400" fill="#18344b">распространённости.</text>
+<rect x="110" y="724" width="641" height="70" rx="7" fill="#e1ecf4"/>
+<text x="122" y="750" font-size="12" fill="#18344b">Изменения адгезии, подвижности и матрикса облегчают выход клеток из первичного</text>
+<text x="122" y="763" font-size="12" fill="#18344b">очага. Для образования метастаза клетки должны попасть в кровоток или лимфу,</text>
+<text x="122" y="776" font-size="12" fill="#18344b">пережить перенос, выйти в ткань и колонизировать её.</text>
 <rect x="8" y="554" width="603" height="130" rx="10" fill="#a61c69"/>
 <rect x="11" y="584" width="597" height="97" rx="7" fill="#fff"/>
 <circle cx="31" cy="570" r="14" fill="#143850" opacity=".55"/>
@@ -245,18 +202,12 @@
 <g transform="translate(21 600.0) scale(1.0)">
 <circle cx="34" cy="34" r="33" fill="#a61c69"/><use xlink:href="#icon-8" transform="translate(34 34) scale(1.28)"/>
 </g>
-<rect x="110" y="588" width="268" height="90" rx="7" fill="#f4e4ed"/>
-<text x="117" y="603" font-size="12" font-weight="700" fill="#a61c69">Ключевые механизмы</text>
-<text x="117" y="616" font-size="12" font-weight="400" fill="#18344b">Перестройка гликолиза, обмена</text>
-<text x="117" y="629" font-size="12" font-weight="400" fill="#18344b">аминокислот и липидов приспосабливает</text>
-<text x="117" y="642" font-size="12" font-weight="400" fill="#18344b">клетку к условиям роста.</text>
-<text x="117" y="657" font-size="12" font-weight="700" fill="#a61c69">Примеры</text>
-<text x="117" y="670" font-size="12" font-weight="400" fill="#18344b">Пример механизма: аэробный гликолиз.</text>
-<rect x="383" y="588" width="220" height="90" rx="7" fill="#f4e4ed"/>
-<text x="390" y="603" font-size="12" font-weight="700" fill="#a61c69">Терапевтический контекст</text>
-<text x="390" y="616" font-size="12" font-weight="400" fill="#18344b">Метаболические мишени оценивают</text>
-<text x="390" y="629" font-size="12" font-weight="400" fill="#18344b">в контексте конкретного ЗНО и</text>
-<text x="390" y="642" font-size="12" font-weight="400" fill="#18344b">биомаркера.</text>
+<rect x="110" y="588" width="493" height="90" rx="7" fill="#f4e4ed"/>
+<text x="122" y="607" font-size="13" fill="#18344b">Клетки могут усиливать гликолиз при доступном кислороде.</text>
+<text x="122" y="622" font-size="13" fill="#18344b">Перестройка обмена глутамина и липидов даёт субстраты для</text>
+<text x="122" y="637" font-size="13" fill="#18344b">биосинтеза и помогает поддерживать</text>
+<text x="122" y="652" font-size="13" fill="#18344b">окислительно-восстановительный баланс. Метаболизм</text>
+<text x="122" y="667" font-size="13" fill="#18344b">различается между опухолями.</text>
 <rect x="8" y="409" width="551" height="139" rx="10" fill="#006e62"/>
 <rect x="11" y="439" width="545" height="106" rx="7" fill="#fff"/>
 <circle cx="31" cy="425" r="14" fill="#143850" opacity=".55"/>
@@ -265,21 +216,12 @@
 <g transform="translate(21 459.5) scale(1.0)">
 <circle cx="34" cy="34" r="33" fill="#006e62"/><use xlink:href="#icon-9" transform="translate(34 34) scale(1.28)"/>
 </g>
-<rect x="110" y="443" width="240" height="99" rx="7" fill="#e0eeec"/>
-<text x="117" y="458" font-size="12" font-weight="700" fill="#006e62">Ключевые механизмы</text>
-<text x="117" y="471" font-size="12" font-weight="400" fill="#18344b">Нарушения репарации ДНК, включая</text>
-<text x="117" y="484" font-size="12" font-weight="400" fill="#18344b">HRR и MMR, способствуют накоплению</text>
-<text x="117" y="497" font-size="12" font-weight="400" fill="#18344b">мутаций и перестроек.</text>
-<text x="117" y="512" font-size="12" font-weight="700" fill="#006e62">Примеры</text>
-<text x="117" y="525" font-size="12" font-weight="400" fill="#18344b">BRCA-ассоциированные опухоли,</text>
-<text x="117" y="538" font-size="12" font-weight="400" fill="#18344b">dMMR.</text>
-<rect x="355" y="443" width="196" height="99" rx="7" fill="#e0eeec"/>
-<text x="362" y="458" font-size="12" font-weight="700" fill="#006e62">Терапевтический контекст</text>
-<text x="362" y="471" font-size="12" font-weight="400" fill="#18344b">Олапариб как поддерживающая</text>
-<text x="362" y="484" font-size="12" font-weight="400" fill="#18344b">терапия при отдельных</text>
-<text x="362" y="497" font-size="12" font-weight="400" fill="#18344b">BRCA-мутированных опухолях</text>
-<text x="362" y="510" font-size="12" font-weight="400" fill="#18344b">яичника после ответа на</text>
-<text x="362" y="523" font-size="12" font-weight="400" fill="#18344b">платину.</text>
+<rect x="110" y="443" width="441" height="99" rx="7" fill="#e0eeec"/>
+<text x="122" y="466" font-size="13" fill="#18344b">Дефекты гомологичной рекомбинации, например при</text>
+<text x="122" y="481" font-size="13" fill="#18344b">утрате функции BRCA1/2, нарушают репарацию</text>
+<text x="122" y="496" font-size="13" fill="#18344b">двуцепочечных разрывов. При дефиците MMR</text>
+<text x="122" y="511" font-size="13" fill="#18344b">накапливаются ошибки в микросателлитах. Ошибки</text>
+<text x="122" y="526" font-size="13" fill="#18344b">расхождения хромосом могут вести к анеуплоидии.</text>
 <rect x="8" y="264" width="579" height="139" rx="10" fill="#326481"/>
 <rect x="11" y="294" width="573" height="106" rx="7" fill="#fff"/>
 <circle cx="31" cy="280" r="14" fill="#143850" opacity=".55"/>
@@ -288,19 +230,13 @@
 <g transform="translate(21 314.5) scale(1.0)">
 <circle cx="34" cy="34" r="33" fill="#326481"/><use xlink:href="#icon-10" transform="translate(34 34) scale(1.28)"/>
 </g>
-<rect x="110" y="298" width="255" height="99" rx="7" fill="#e6ecf0"/>
-<text x="117" y="313" font-size="12" font-weight="700" fill="#326481">Ключевые механизмы</text>
-<text x="117" y="326" font-size="12" font-weight="400" fill="#18344b">Иммунные и стромальные клетки</text>
-<text x="117" y="339" font-size="12" font-weight="400" fill="#18344b">выделяют цитокины, которые могут</text>
-<text x="117" y="352" font-size="12" font-weight="400" fill="#18344b">поддерживать прогрессию.</text>
-<text x="117" y="367" font-size="12" font-weight="700" fill="#326481">Примеры</text>
-<text x="117" y="380" font-size="12" font-weight="400" fill="#18344b">Примеры сигналов: IL‑6 и TNF.</text>
-<rect x="370" y="298" width="209" height="99" rx="7" fill="#e6ecf0"/>
-<text x="377" y="313" font-size="12" font-weight="700" fill="#326481">Терапевтический контекст</text>
-<text x="377" y="326" font-size="12" font-weight="400" fill="#18344b">Подходы к</text>
-<text x="377" y="339" font-size="12" font-weight="400" fill="#18344b">опухоль-промотирующему</text>
-<text x="377" y="352" font-size="12" font-weight="400" fill="#18344b">воспалению изучаются.</text>
+<rect x="110" y="298" width="469" height="99" rx="7" fill="#e6ecf0"/>
+<text x="122" y="321" font-size="13" fill="#18344b">Миелоидные и стромальные клетки выделяют цитокины. IL‑6</text>
+<text x="122" y="336" font-size="13" fill="#18344b">может активировать STAT3, а TNF — пути с участием</text>
+<text x="122" y="351" font-size="13" fill="#18344b">NF‑κB. В зависимости от контекста эти сигналы</text>
+<text x="122" y="366" font-size="13" fill="#18344b">поддерживают выживание опухолевых клеток, рост сосудов</text>
+<text x="122" y="381" font-size="13" fill="#18344b">и иммунное подавление.</text>
 <rect x="8" y="806" width="1520" height="52" rx="10" fill="#dceef7"/>
 <text x="23" y="824" font-size="13" font-weight="700" fill="#18344b">9–10 — способствующие характеристики. Дополнения модели 2022 года: фенотипическая пластичность, эпигенетическое перепрограммирование, микробиомы и сенесцентные клетки.</text>
-<text x="23" y="844" font-size="13" font-weight="400" fill="#18344b">Источник: Hanahan D., Cancer Discovery, 2022 · DOI 10.1158/2159-8290.CD-21-1059. Клинические примеры — по показаниям FDA (США).</text>
+<text x="23" y="844" font-size="13" font-weight="400" fill="#18344b">Источник: Hanahan D., Cancer Discovery, 2022 · DOI 10.1158/2159-8290.CD-21-1059.</text>
 </svg>
