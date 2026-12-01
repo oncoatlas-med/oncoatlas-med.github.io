@@ -1,0 +1,306 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3072" height="1728" viewBox="0 0 1536 864" font-family="Arial, Liberation Sans, sans-serif" role="img" aria-labelledby="title">
+<title id="title">Ключевые признаки злокачественности</title>
+<rect x="0" y="0" width="1536" height="864" rx="0" fill="#f7fbfd"/>
+<rect x="8" y="5" width="1520" height="103" rx="10" fill="#095288"/>
+<g text-anchor="middle">
+<text x="768" y="34" font-size="31" font-weight="700" fill="white">Ключевые признаки злокачественности</text>
+<text x="768" y="61" font-size="22" font-weight="700" fill="white">Hallmarks of Cancer и терапевтические подходы</text>
+<text x="768" y="87" font-size="15" font-weight="400" fill="white">Восемь функциональных признаков и две способствующие характеристики по модели Hanahan (2022)</text>
+</g>
+<defs><g id="icon-1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="15"/><path d="M-8 4l5-7 5 4 7-9M5-8h4v4"/></g><g id="icon-2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="15"/><path d="M-10-10 10 10"/></g><g id="icon-3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17q7 6 14 7v10q0 10-14 17Q-14 10-14 0v-10q7-1 14-7zM-6 0l4 4 8-8"/></g><g id="icon-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 17Q-18 15-12 0q3 5 4 2Q-9-7 1-17q-1 9 7 15 3 3 3-3Q20 12 0 17zM0 17q-10-5 0-12 9 10 0 12z"/></g><g id="icon-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-10-15C-12-2 10 2 10 15M10-15C12-2-10 2-10 15M-9-12h18m-18 24h18"/></g><g id="icon-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 17V-2l-8-9m8 9 8-11m-8 19 11-4 9-12M5 2l10 3M2-13v-4"/></g><g id="icon-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-9" cy="-7" r="6"/><circle cx="10" cy="8" r="5"/><path d="M0-8h15m-5-5 5 5-5 5M1 8h-15m5-5-5 5 5 5"/></g><g id="icon-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-17" y="-9" width="34" height="18" rx="9" transform="rotate(-30)"/><path d="M-11 4q-2-8 3-6t5 0-1-4 5-2 5-1 5-3"/></g><g id="icon-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-11-15C-11-5 11 5 11 15M11-15C11-5-11 5-11 15M-10-12h20m-16 6h12M-6 6H6m-16 6h20"/></g><g id="icon-10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="13"/><path d="M0-18v5m0 26v5m-18-18h5m26 0h5"/><circle r="2"/><circle cx="-6" cy="-5" r="1"/><circle cx="6" cy="5" r="1"/></g></defs>
+<circle cx="767" cy="451" r="186" fill="white"/>
+<path fill="#008861" d="M660.06,300.04 A185 185 0 0 1 764.78,266.01 L765.75,347.01 A104 104 0 0 0 706.88,366.13 Z"/>
+<text x="715.09" y="296.22" font-size="17" font-weight="700" text-anchor="middle" fill="white">1</text>
+<use xlink:href="#icon-1" transform="translate(724.66 320.71) scale(.8)"/>
+<path fill="#008861" d="M732.79,357.03 L736.21,366.43 L732.85,367.73 L742.28,374.92 L745.68,363.56 L742.20,364.48 L739.45,354.87Z"/>
+<path fill="#0075bc" d="M769.22,266.01 A185 185 0 0 1 873.94,300.04 L827.12,366.13 A104 104 0 0 0 768.25,347.01 Z"/>
+<text x="818.91" y="296.22" font-size="17" font-weight="700" text-anchor="middle" fill="white">2</text>
+<use xlink:href="#icon-2" transform="translate(809.34 320.71) scale(.8)"/>
+<path fill="#0075bc" d="M794.55,354.87 L791.80,364.48 L788.32,363.56 L791.72,374.92 L801.15,367.73 L797.79,366.43 L801.21,357.03Z"/>
+<path fill="#682aa1" d="M877.53,302.65 A185 185 0 0 1 942.25,391.72 L865.52,417.68 A104 104 0 0 0 829.13,367.60 Z"/>
+<text x="902.91" y="357.25" font-size="17" font-weight="700" text-anchor="middle" fill="white">3</text>
+<use xlink:href="#icon-3" transform="translate(877.84 370.47) scale(.8)"/>
+<path fill="#682aa1" d="M845.80,389.43 L837.92,395.58 L835.64,392.79 L831.72,403.98 L843.57,403.70 L841.62,400.68 L849.91,395.09Z"/>
+<path fill="#c45700" d="M943.62,395.95 A185 185 0 0 1 943.62,506.05 L866.29,481.95 A104 104 0 0 0 866.29,420.05 Z"/>
+<text x="935.00" y="456.00" font-size="17" font-weight="700" text-anchor="middle" fill="white">4</text>
+<use xlink:href="#icon-4" transform="translate(904.00 451.00) scale(.8)"/>
+<path fill="#c45700" d="M866.94,447.50 L856.94,447.85 L856.75,444.26 L847.00,451.00 L856.75,457.74 L856.94,454.15 L866.94,454.50Z"/>
+<path fill="#00818b" d="M942.25,510.28 A185 185 0 0 1 877.53,599.35 L829.13,534.40 A104 104 0 0 0 865.52,484.32 Z"/>
+<text x="902.91" y="554.75" font-size="17" font-weight="700" text-anchor="middle" fill="white">5</text>
+<use xlink:href="#icon-5" transform="translate(877.84 531.53) scale(.8)"/>
+<path fill="#00818b" d="M849.91,506.91 L841.62,501.32 L843.57,498.30 L831.72,498.02 L835.64,509.21 L837.92,506.42 L845.80,512.57Z"/>
+<path fill="#cc2945" d="M873.94,601.96 A185 185 0 0 1 769.22,635.99 L768.25,554.99 A104 104 0 0 0 827.12,535.87 Z"/>
+<text x="818.91" y="615.78" font-size="17" font-weight="700" text-anchor="middle" fill="white">6</text>
+<use xlink:href="#icon-6" transform="translate(809.34 581.29) scale(.8)"/>
+<path fill="#cc2945" d="M801.21,544.97 L797.79,535.57 L801.15,534.27 L791.72,527.08 L788.32,538.44 L791.80,537.52 L794.55,547.13Z"/>
+<path fill="#095ea1" d="M764.78,635.99 A185 185 0 0 1 660.06,601.96 L706.88,535.87 A104 104 0 0 0 765.75,554.99 Z"/>
+<text x="715.09" y="615.78" font-size="17" font-weight="700" text-anchor="middle" fill="white">7</text>
+<use xlink:href="#icon-7" transform="translate(724.66 581.29) scale(.8)"/>
+<path fill="#095ea1" d="M739.45,547.13 L742.20,537.52 L745.68,538.44 L742.28,527.08 L732.85,534.27 L736.21,535.57 L732.79,544.97Z"/>
+<path fill="#a61c69" d="M656.47,599.35 A185 185 0 0 1 591.75,510.28 L668.48,484.32 A104 104 0 0 0 704.87,534.40 Z"/>
+<text x="631.09" y="554.75" font-size="17" font-weight="700" text-anchor="middle" fill="white">8</text>
+<use xlink:href="#icon-8" transform="translate(656.16 531.53) scale(.8)"/>
+<path fill="#a61c69" d="M688.20,512.57 L696.08,506.42 L698.36,509.21 L702.28,498.02 L690.43,498.30 L692.38,501.32 L684.09,506.91Z"/>
+<path fill="#006e62" d="M590.38,506.05 A185 185 0 0 1 590.38,395.95 L667.71,420.05 A104 104 0 0 0 667.71,481.95 Z"/>
+<text x="599.00" y="456.00" font-size="17" font-weight="700" text-anchor="middle" fill="white">9</text>
+<use xlink:href="#icon-9" transform="translate(630.00 451.00) scale(.8)"/>
+<path fill="#006e62" d="M667.06,454.50 L677.06,454.15 L677.25,457.74 L687.00,451.00 L677.25,444.26 L677.06,447.85 L667.06,447.50Z"/>
+<path fill="#326481" d="M591.75,391.72 A185 185 0 0 1 656.47,302.65 L704.87,367.60 A104 104 0 0 0 668.48,417.68 Z"/>
+<text x="631.09" y="357.25" font-size="17" font-weight="700" text-anchor="middle" fill="white">10</text>
+<use xlink:href="#icon-10" transform="translate(656.16 370.47) scale(.8)"/>
+<path fill="#326481" d="M684.09,395.09 L692.38,400.68 L690.43,403.70 L702.28,403.98 L698.36,392.79 L696.08,395.58 L688.20,389.43Z"/>
+<path d="M699 445Q702 401 749 386Q790 376 824 410Q846 443 825 479Q792 517 739 500Q709 491 699 445Z" fill="#f7dce7" stroke="#cd637f" stroke-width="2"/>
+<circle cx="705.20" cy="440.69" r="8.56" fill="#e887aa" stroke="#b34e78" stroke-width="1.2"/><circle cx="704.20" cy="439.69" r="2.91" fill="#863259"/>
+<circle cx="710.53" cy="423.53" r="8.97" fill="#e887aa" stroke="#b34e78" stroke-width="1.2"/><circle cx="709.53" cy="422.53" r="3.05" fill="#863259"/>
+<circle cx="721.98" cy="408.81" r="6.89" fill="#9294d1" stroke="#6564a6" stroke-width="1.2"/><circle cx="720.98" cy="407.81" r="2.34" fill="#494986"/>
+<circle cx="738.31" cy="398.11" r="6.41" fill="#9294d1" stroke="#6564a6" stroke-width="1.2"/><circle cx="737.31" cy="397.11" r="2.18" fill="#494986"/>
+<circle cx="757.74" cy="392.60" r="9.57" fill="#e887aa" stroke="#b34e78" stroke-width="1.2"/><circle cx="756.74" cy="391.60" r="3.25" fill="#863259"/>
+<circle cx="778.18" cy="392.88" r="8.36" fill="#e887aa" stroke="#b34e78" stroke-width="1.2"/><circle cx="777.18" cy="391.88" r="2.84" fill="#863259"/>
+<circle cx="797.41" cy="398.92" r="6.12" fill="#e887aa" stroke="#b34e78" stroke-width="1.2"/><circle cx="796.41" cy="397.92" r="2.08" fill="#863259"/>
+<circle cx="813.34" cy="410.06" r="6.93" fill="#9294d1" stroke="#6564a6" stroke-width="1.2"/><circle cx="812.34" cy="409.06" r="2.36" fill="#494986"/>
+<circle cx="824.25" cy="425.09" r="6.11" fill="#e887aa" stroke="#b34e78" stroke-width="1.2"/><circle cx="823.25" cy="424.09" r="2.08" fill="#863259"/>
+<circle cx="828.96" cy="442.39" r="8.86" fill="#9294d1" stroke="#6564a6" stroke-width="1.2"/><circle cx="827.96" cy="441.39" r="3.01" fill="#494986"/>
+<circle cx="826.95" cy="460.08" r="8.18" fill="#e887aa" stroke="#b34e78" stroke-width="1.2"/><circle cx="825.95" cy="459.08" r="2.78" fill="#863259"/>
+<circle cx="818.45" cy="476.24" r="7.80" fill="#e47083" stroke="#bd465e" stroke-width="1.2"/><circle cx="817.45" cy="475.24" r="2.65" fill="#8c354c"/>
+<circle cx="804.37" cy="489.13" r="9.24" fill="#e887aa" stroke="#b34e78" stroke-width="1.2"/><circle cx="803.37" cy="488.13" r="3.14" fill="#863259"/>
+<circle cx="786.24" cy="497.34" r="9.04" fill="#e887aa" stroke="#b34e78" stroke-width="1.2"/><circle cx="785.24" cy="496.34" r="3.07" fill="#863259"/>
+<circle cx="766.02" cy="499.99" r="8.79" fill="#e47083" stroke="#bd465e" stroke-width="1.2"/><circle cx="765.02" cy="498.99" r="2.99" fill="#8c354c"/>
+<circle cx="745.91" cy="496.79" r="7.11" fill="#e887aa" stroke="#b34e78" stroke-width="1.2"/><circle cx="744.91" cy="495.79" r="2.42" fill="#863259"/>
+<circle cx="728.09" cy="488.09" r="9.83" fill="#e47083" stroke="#bd465e" stroke-width="1.2"/><circle cx="727.09" cy="487.09" r="3.34" fill="#8c354c"/>
+<circle cx="714.48" cy="474.82" r="6.41" fill="#e47083" stroke="#bd465e" stroke-width="1.2"/><circle cx="713.48" cy="473.82" r="2.18" fill="#8c354c"/>
+<circle cx="706.57" cy="458.43" r="6.39" fill="#e47083" stroke="#bd465e" stroke-width="1.2"/><circle cx="705.57" cy="457.43" r="2.17" fill="#8c354c"/>
+<circle cx="743.99" cy="475.93" r="8.41" fill="#e887aa" stroke="#b34e78" stroke-width="1.2"/><circle cx="742.99" cy="474.93" r="2.86" fill="#863259"/>
+<circle cx="731.34" cy="464.29" r="8.92" fill="#9294d1" stroke="#6564a6" stroke-width="1.2"/><circle cx="730.34" cy="463.29" r="3.03" fill="#494986"/>
+<circle cx="725.75" cy="449.02" r="6.50" fill="#e47083" stroke="#bd465e" stroke-width="1.2"/><circle cx="724.75" cy="448.02" r="2.21" fill="#8c354c"/>
+<circle cx="728.32" cy="433.16" r="6.32" fill="#e47083" stroke="#bd465e" stroke-width="1.2"/><circle cx="727.32" cy="432.16" r="2.15" fill="#8c354c"/>
+<circle cx="738.56" cy="419.84" r="9.32" fill="#9294d1" stroke="#6564a6" stroke-width="1.2"/><circle cx="737.56" cy="418.84" r="3.17" fill="#494986"/>
+<circle cx="754.43" cy="411.70" r="9.54" fill="#e47083" stroke="#bd465e" stroke-width="1.2"/><circle cx="753.43" cy="410.70" r="3.24" fill="#8c354c"/>
+<circle cx="772.79" cy="410.35" r="8.31" fill="#9294d1" stroke="#6564a6" stroke-width="1.2"/><circle cx="771.79" cy="409.35" r="2.83" fill="#494986"/>
+<circle cx="790.01" cy="416.07" r="6.28" fill="#9294d1" stroke="#6564a6" stroke-width="1.2"/><circle cx="789.01" cy="415.07" r="2.13" fill="#494986"/>
+<circle cx="802.66" cy="427.71" r="6.91" fill="#e47083" stroke="#bd465e" stroke-width="1.2"/><circle cx="801.66" cy="426.71" r="2.35" fill="#8c354c"/>
+<circle cx="808.25" cy="442.98" r="9.94" fill="#e887aa" stroke="#b34e78" stroke-width="1.2"/><circle cx="807.25" cy="441.98" r="3.38" fill="#863259"/>
+<circle cx="805.68" cy="458.84" r="9.47" fill="#e47083" stroke="#bd465e" stroke-width="1.2"/><circle cx="804.68" cy="457.84" r="3.22" fill="#8c354c"/>
+<circle cx="795.44" cy="472.16" r="7.11" fill="#9294d1" stroke="#6564a6" stroke-width="1.2"/><circle cx="794.44" cy="471.16" r="2.42" fill="#494986"/>
+<circle cx="779.57" cy="480.30" r="9.34" fill="#e887aa" stroke="#b34e78" stroke-width="1.2"/><circle cx="778.57" cy="479.30" r="3.17" fill="#863259"/>
+<circle cx="761.21" cy="481.65" r="7.48" fill="#e887aa" stroke="#b34e78" stroke-width="1.2"/><circle cx="760.21" cy="480.65" r="2.54" fill="#863259"/>
+<circle cx="777.23" cy="460.49" r="8.68" fill="#9294d1" stroke="#6564a6" stroke-width="1.2"/><circle cx="776.23" cy="459.49" r="2.95" fill="#494986"/>
+<circle cx="760.36" cy="461.99" r="9.75" fill="#9294d1" stroke="#6564a6" stroke-width="1.2"/><circle cx="759.36" cy="460.99" r="3.31" fill="#494986"/>
+<circle cx="748.48" cy="451.45" r="6.29" fill="#9294d1" stroke="#6564a6" stroke-width="1.2"/><circle cx="747.48" cy="450.45" r="2.14" fill="#494986"/>
+<circle cx="750.55" cy="436.81" r="6.68" fill="#9294d1" stroke="#6564a6" stroke-width="1.2"/><circle cx="749.55" cy="435.81" r="2.27" fill="#494986"/>
+<circle cx="765.01" cy="429.09" r="6.98" fill="#e47083" stroke="#bd465e" stroke-width="1.2"/><circle cx="764.01" cy="428.09" r="2.37" fill="#8c354c"/>
+<circle cx="780.96" cy="434.10" r="7.52" fill="#9294d1" stroke="#6564a6" stroke-width="1.2"/><circle cx="779.96" cy="433.10" r="2.56" fill="#494986"/>
+<circle cx="786.40" cy="448.08" r="8.75" fill="#e887aa" stroke="#b34e78" stroke-width="1.2"/><circle cx="785.40" cy="447.08" r="2.98" fill="#863259"/>
+<circle cx="767.00" cy="446.00" r="8.74" fill="#e887aa" stroke="#b34e78" stroke-width="1.2"/><circle cx="766.00" cy="445.00" r="2.97" fill="#863259"/>
+<text x="767" y="520" fill="#173c5b" text-anchor="middle" font-weight="700" font-size="10.5">Опухоль и её микроокружение</text>
+<polyline points="650,251 674,288" fill="none" stroke="#008861" stroke-width="3"/><polygon points="674,288 663.4424949071353,282.29569581682966 673.0957621127667,276.0341170888525" fill="#008861"/>
+<polyline points="879,253 853,287" fill="none" stroke="#0075bc" stroke-width="3"/><polygon points="853,287 854.8270262764361,275.1398998745705 863.9670766425055,282.12935015450597" fill="#0075bc"/>
+<polyline points="953,287 913,322" fill="none" stroke="#682aa1" stroke-width="3"/><polygon points="913,322 917.1369310895096,310.73564022411176 924.7138253207268,319.39494791693136" fill="#682aa1"/>
+<polyline points="980,446 948,447" fill="none" stroke="#c45700" stroke-width="3"/><polygon points="948,447 958.346155564692,440.92076772682674 958.7055492762566,452.4213664968936" fill="#c45700"/>
+<polyline points="957,571 925,551" fill="none" stroke="#00818b" stroke-width="3"/><polygon points="925,551 936.9794026165379,551.702789407209 930.8811219620416,561.4600384544032" fill="#00818b"/>
+<polyline points="879,700 840,624" fill="none" stroke="#cc2945" stroke-width="3"/><polygon points="840,624 849.9264822955643,630.7427701455596 839.6894558387353,635.9959810905112" fill="#cc2945"/>
+<polyline points="656,700 696,626" fill="none" stroke="#095ea1" stroke-width="3"/><polygon points="696,626 696.0533797421267,637.9998812745431 685.9312892840901,632.5284810269558" fill="#095ea1"/>
+<polyline points="576,568 607,550" fill="none" stroke="#a61c69" stroke-width="3"/><polygon points="607,550 600.7817546993772,560.2632073632603 595.0040765183694,550.3127616070803" fill="#a61c69"/>
+<polyline points="550,450 584,450" fill="none" stroke="#006e62" stroke-width="3"/><polygon points="584,450 573.4690092573155,455.75310646325045 573.4690092573155,444.24689353674955" fill="#006e62"/>
+<polyline points="577,285 621,322" fill="none" stroke="#326481" stroke-width="3"/><polygon points="621,322 609.2372800076971,319.625464596457 616.642677909358,310.81904547015756" fill="#326481"/>
+<rect x="8" y="117" width="748" height="141" rx="10" fill="#008861"/>
+<rect x="11" y="147" width="742" height="108" rx="7" fill="#fff"/>
+<circle cx="31" cy="133" r="14" fill="#143850" opacity=".55"/>
+<g text-anchor="middle"><text x="31" y="139" font-size="16" font-weight="700" fill="white">1</text></g>
+<text x="51" y="138" font-size="17" font-weight="700" fill="white">Поддержание пролиферативного сигнала</text>
+<g transform="translate(21 168.5) scale(1.0)">
+<circle cx="34" cy="34" r="33" fill="#008861"/><use xlink:href="#icon-1" transform="translate(34 34) scale(1.28)"/>
+</g>
+<rect x="110" y="151" width="348" height="101" rx="7" fill="#e0f1ec"/>
+<text x="117" y="166" font-size="12" font-weight="700" fill="#008861">Ключевые механизмы</text>
+<text x="117" y="179" font-size="12" font-weight="400" fill="#18344b">Активация онкогенных путей EGFR–RAS–MAPK и</text>
+<text x="117" y="192" font-size="12" font-weight="400" fill="#18344b">PI3K–AKT–mTOR поддерживает деление клеток.</text>
+<text x="117" y="207" font-size="12" font-weight="700" fill="#008861">Примеры</text>
+<text x="117" y="220" font-size="12" font-weight="400" fill="#18344b">EGFR-мутированный НМРЛ, BRAF-мутированная</text>
+<text x="117" y="233" font-size="12" font-weight="400" fill="#18344b">меланома.</text>
+<rect x="463" y="151" width="285" height="101" rx="7" fill="#e0f1ec"/>
+<text x="470" y="166" font-size="12" font-weight="700" fill="#008861">Терапевтический контекст</text>
+<text x="470" y="179" font-size="12" font-weight="400" fill="#18344b">Осимертиниб при НМРЛ с определёнными</text>
+<text x="470" y="192" font-size="12" font-weight="400" fill="#18344b">активирующими вариантами EGFR.</text>
+<rect x="780" y="117" width="748" height="141" rx="10" fill="#0075bc"/>
+<rect x="783" y="147" width="742" height="108" rx="7" fill="#fff"/>
+<circle cx="803" cy="133" r="14" fill="#143850" opacity=".55"/>
+<g text-anchor="middle"><text x="803" y="139" font-size="16" font-weight="700" fill="white">2</text></g>
+<text x="823" y="138" font-size="17" font-weight="700" fill="white">Уклонение от подавления роста</text>
+<g transform="translate(793 168.5) scale(1.0)">
+<circle cx="34" cy="34" r="33" fill="#0075bc"/><use xlink:href="#icon-2" transform="translate(34 34) scale(1.28)"/>
+</g>
+<rect x="882" y="151" width="348" height="101" rx="7" fill="#e0eef7"/>
+<text x="889" y="166" font-size="12" font-weight="700" fill="#0075bc">Ключевые механизмы</text>
+<text x="889" y="179" font-size="12" font-weight="400" fill="#18344b">Потеря функции супрессоров роста, например RB1 или</text>
+<text x="889" y="192" font-size="12" font-weight="400" fill="#18344b">TP53, нарушает контроль клеточного цикла.</text>
+<text x="889" y="207" font-size="12" font-weight="700" fill="#0075bc">Примеры</text>
+<text x="889" y="220" font-size="12" font-weight="400" fill="#18344b">Пример мишени: ось CDK4/6–RB–E2F.</text>
+<rect x="1235" y="151" width="285" height="101" rx="7" fill="#e0eef7"/>
+<text x="1242" y="166" font-size="12" font-weight="700" fill="#0075bc">Терапевтический контекст</text>
+<text x="1242" y="179" font-size="12" font-weight="400" fill="#18344b">Рибоциклиб с эндокринотерапией при</text>
+<text x="1242" y="192" font-size="12" font-weight="400" fill="#18344b">HR⁺/HER2⁻ раке молочной железы по</text>
+<text x="1242" y="205" font-size="12" font-weight="400" fill="#18344b">показаниям.</text>
+<rect x="947" y="264" width="581" height="139" rx="10" fill="#682aa1"/>
+<rect x="950" y="294" width="575" height="106" rx="7" fill="#fff"/>
+<circle cx="970" cy="280" r="14" fill="#143850" opacity=".55"/>
+<g text-anchor="middle"><text x="970" y="286" font-size="16" font-weight="700" fill="white">3</text></g>
+<text x="990" y="285" font-size="17" font-weight="700" fill="white">Уклонение от иммунного уничтожения</text>
+<g transform="translate(960 314.5) scale(1.0)">
+<circle cx="34" cy="34" r="33" fill="#682aa1"/><use xlink:href="#icon-3" transform="translate(34 34) scale(1.28)"/>
+</g>
+<rect x="1049" y="298" width="256" height="99" rx="7" fill="#ede5f4"/>
+<text x="1056" y="313" font-size="12" font-weight="700" fill="#682aa1">Ключевые механизмы</text>
+<text x="1056" y="326" font-size="12" font-weight="400" fill="#18344b">Сигнал PD‑1/PD‑L1 и снижение</text>
+<text x="1056" y="339" font-size="12" font-weight="400" fill="#18344b">презентации антигенов могут ослаблять</text>
+<text x="1056" y="352" font-size="12" font-weight="400" fill="#18344b">противоопухолевый ответ.</text>
+<text x="1056" y="367" font-size="12" font-weight="700" fill="#682aa1">Примеры</text>
+<text x="1056" y="380" font-size="12" font-weight="400" fill="#18344b">меланома, НМРЛ.</text>
+<rect x="1310" y="298" width="210" height="99" rx="7" fill="#ede5f4"/>
+<text x="1317" y="313" font-size="12" font-weight="700" fill="#682aa1">Терапевтический контекст</text>
+<text x="1317" y="326" font-size="12" font-weight="400" fill="#18344b">Пембролизумаб при</text>
+<text x="1317" y="339" font-size="12" font-weight="400" fill="#18344b">нерезектабельной или</text>
+<text x="1317" y="352" font-size="12" font-weight="400" fill="#18344b">метастатической меланоме.</text>
+<rect x="975" y="409" width="553" height="139" rx="10" fill="#c45700"/>
+<rect x="978" y="439" width="547" height="106" rx="7" fill="#fff"/>
+<circle cx="998" cy="425" r="14" fill="#143850" opacity=".55"/>
+<g text-anchor="middle"><text x="998" y="431" font-size="16" font-weight="700" fill="white">4</text></g>
+<text x="1018" y="430" font-size="17" font-weight="700" fill="white">Сопротивление клеточной гибели</text>
+<g transform="translate(988 459.5) scale(1.0)">
+<circle cx="34" cy="34" r="33" fill="#c45700"/><use xlink:href="#icon-4" transform="translate(34 34) scale(1.28)"/>
+</g>
+<rect x="1077" y="443" width="241" height="99" rx="7" fill="#f8ebe0"/>
+<text x="1084" y="458" font-size="12" font-weight="700" fill="#c45700">Ключевые механизмы</text>
+<text x="1084" y="471" font-size="12" font-weight="400" fill="#18344b">Повышенная активность BCL‑2 и других</text>
+<text x="1084" y="484" font-size="12" font-weight="400" fill="#18344b">антиапоптотических белков может</text>
+<text x="1084" y="497" font-size="12" font-weight="400" fill="#18344b">поддерживать выживание клетки.</text>
+<text x="1084" y="512" font-size="12" font-weight="700" fill="#c45700">Примеры</text>
+<text x="1084" y="525" font-size="12" font-weight="400" fill="#18344b">хронический лимфолейкоз (ХЛЛ).</text>
+<rect x="1323" y="443" width="197" height="99" rx="7" fill="#f8ebe0"/>
+<text x="1330" y="458" font-size="12" font-weight="700" fill="#c45700">Терапевтический контекст</text>
+<text x="1330" y="471" font-size="12" font-weight="400" fill="#18344b">Венетоклакс, ингибитор BCL‑2,</text>
+<text x="1330" y="484" font-size="12" font-weight="400" fill="#18344b">применяется при ХЛЛ по</text>
+<text x="1330" y="497" font-size="12" font-weight="400" fill="#18344b">показаниям.</text>
+<rect x="952" y="554" width="576" height="130" rx="10" fill="#00818b"/>
+<rect x="955" y="584" width="570" height="97" rx="7" fill="#fff"/>
+<circle cx="975" cy="570" r="14" fill="#143850" opacity=".55"/>
+<g text-anchor="middle"><text x="975" y="576" font-size="16" font-weight="700" fill="white">5</text></g>
+<text x="995" y="575" font-size="17" font-weight="700" fill="white">Репликативное бессмертие</text>
+<g transform="translate(965 600.0) scale(1.0)">
+<circle cx="34" cy="34" r="33" fill="#00818b"/><use xlink:href="#icon-5" transform="translate(34 34) scale(1.28)"/>
+</g>
+<rect x="1054" y="588" width="254" height="90" rx="7" fill="#e0f0f1"/>
+<text x="1061" y="603" font-size="12" font-weight="700" fill="#00818b">Ключевые механизмы</text>
+<text x="1061" y="616" font-size="12" font-weight="400" fill="#18344b">Поддержание теломер за счёт</text>
+<text x="1061" y="629" font-size="12" font-weight="400" fill="#18344b">теломеразы или альтернативного</text>
+<text x="1061" y="642" font-size="12" font-weight="400" fill="#18344b">удлинения теломер (ALT).</text>
+<text x="1061" y="657" font-size="12" font-weight="700" fill="#00818b">Примеры</text>
+<text x="1061" y="670" font-size="12" font-weight="400" fill="#18344b">активация TERT, фенотип ALT.</text>
+<rect x="1313" y="588" width="207" height="90" rx="7" fill="#e0f0f1"/>
+<text x="1320" y="603" font-size="12" font-weight="700" fill="#00818b">Терапевтический контекст</text>
+<text x="1320" y="616" font-size="12" font-weight="400" fill="#18344b">Иметелстат имеет узкое</text>
+<text x="1320" y="629" font-size="12" font-weight="400" fill="#18344b">показание FDA при отдельных</text>
+<text x="1320" y="642" font-size="12" font-weight="400" fill="#18344b">МДС с трансфузионной</text>
+<text x="1320" y="655" font-size="12" font-weight="400" fill="#18344b">зависимостью.</text>
+<rect x="777" y="690" width="751" height="110" rx="10" fill="#cc2945"/>
+<rect x="780" y="720" width="745" height="77" rx="7" fill="#fff"/>
+<circle cx="800" cy="706" r="14" fill="#143850" opacity=".55"/>
+<g text-anchor="middle"><text x="800" y="712" font-size="16" font-weight="700" fill="white">6</text></g>
+<text x="820" y="711" font-size="17" font-weight="700" fill="white">Ангиогенез и использование сосудов</text>
+<g transform="translate(790 730.0) scale(0.8823529411764706)">
+<circle cx="34" cy="34" r="33" fill="#cc2945"/><use xlink:href="#icon-6" transform="translate(34 34) scale(1.28)"/>
+</g>
+<rect x="879" y="724" width="350" height="70" rx="7" fill="#f9e5e9"/>
+<text x="886" y="739" font-size="12" font-weight="700" fill="#cc2945">Ключевые механизмы</text>
+<text x="886" y="750" font-size="12" font-weight="400" fill="#18344b">Гипоксия и VEGF стимулируют ангиогенез. Возможна</text>
+<text x="886" y="761" font-size="12" font-weight="400" fill="#18344b">кооптация существующих сосудов.</text>
+<text x="886" y="774" font-size="12" font-weight="700" fill="#cc2945">Примеры</text>
+<text x="886" y="785" font-size="12" font-weight="400" fill="#18344b">Метастатический колоректальный рак.</text>
+<rect x="1234" y="724" width="286" height="70" rx="7" fill="#f9e5e9"/>
+<text x="1241" y="739" font-size="12" font-weight="700" fill="#cc2945">Терапевтический контекст</text>
+<text x="1241" y="750" font-size="12" font-weight="400" fill="#18344b">Бевацизумаб с химиотерапией по показаниям.</text>
+<rect x="8" y="690" width="751" height="110" rx="10" fill="#095ea1"/>
+<rect x="11" y="720" width="745" height="77" rx="7" fill="#fff"/>
+<circle cx="31" cy="706" r="14" fill="#143850" opacity=".55"/>
+<g text-anchor="middle"><text x="31" y="712" font-size="16" font-weight="700" fill="white">7</text></g>
+<text x="51" y="711" font-size="17" font-weight="700" fill="white">Инвазия и метастазирование</text>
+<g transform="translate(21 730.0) scale(0.8823529411764706)">
+<circle cx="34" cy="34" r="33" fill="#095ea1"/><use xlink:href="#icon-7" transform="translate(34 34) scale(1.28)"/>
+</g>
+<rect x="110" y="724" width="350" height="70" rx="7" fill="#e1ecf4"/>
+<text x="117" y="739" font-size="12" font-weight="700" fill="#095ea1">Ключевые механизмы</text>
+<text x="117" y="750" font-size="12" font-weight="400" fill="#18344b">Изменения адгезии и ремоделирование матрикса</text>
+<text x="117" y="761" font-size="12" font-weight="400" fill="#18344b">способствуют инвазии и расселению клеток.</text>
+<text x="117" y="774" font-size="12" font-weight="700" fill="#095ea1">Примеры</text>
+<text x="117" y="785" font-size="12" font-weight="400" fill="#18344b">метастазы рака молочной железы.</text>
+<rect x="465" y="724" width="286" height="70" rx="7" fill="#e1ecf4"/>
+<text x="472" y="739" font-size="12" font-weight="700" fill="#095ea1">Терапевтический контекст</text>
+<text x="472" y="750" font-size="12" font-weight="400" fill="#18344b">Системное и локальное лечение выбирают по</text>
+<text x="472" y="761" font-size="12" font-weight="400" fill="#18344b">типу опухоли, биомаркерам и</text>
+<text x="472" y="772" font-size="12" font-weight="400" fill="#18344b">распространённости.</text>
+<rect x="8" y="554" width="603" height="130" rx="10" fill="#a61c69"/>
+<rect x="11" y="584" width="597" height="97" rx="7" fill="#fff"/>
+<circle cx="31" cy="570" r="14" fill="#143850" opacity=".55"/>
+<g text-anchor="middle"><text x="31" y="576" font-size="16" font-weight="700" fill="white">8</text></g>
+<text x="51" y="575" font-size="17" font-weight="700" fill="white">Перепрограммирование метаболизма</text>
+<g transform="translate(21 600.0) scale(1.0)">
+<circle cx="34" cy="34" r="33" fill="#a61c69"/><use xlink:href="#icon-8" transform="translate(34 34) scale(1.28)"/>
+</g>
+<rect x="110" y="588" width="268" height="90" rx="7" fill="#f4e4ed"/>
+<text x="117" y="603" font-size="12" font-weight="700" fill="#a61c69">Ключевые механизмы</text>
+<text x="117" y="616" font-size="12" font-weight="400" fill="#18344b">Перестройка гликолиза, обмена</text>
+<text x="117" y="629" font-size="12" font-weight="400" fill="#18344b">аминокислот и липидов приспосабливает</text>
+<text x="117" y="642" font-size="12" font-weight="400" fill="#18344b">клетку к условиям роста.</text>
+<text x="117" y="657" font-size="12" font-weight="700" fill="#a61c69">Примеры</text>
+<text x="117" y="670" font-size="12" font-weight="400" fill="#18344b">Пример механизма: аэробный гликолиз.</text>
+<rect x="383" y="588" width="220" height="90" rx="7" fill="#f4e4ed"/>
+<text x="390" y="603" font-size="12" font-weight="700" fill="#a61c69">Терапевтический контекст</text>
+<text x="390" y="616" font-size="12" font-weight="400" fill="#18344b">Метаболические мишени оценивают</text>
+<text x="390" y="629" font-size="12" font-weight="400" fill="#18344b">в контексте конкретного ЗНО и</text>
+<text x="390" y="642" font-size="12" font-weight="400" fill="#18344b">биомаркера.</text>
+<rect x="8" y="409" width="551" height="139" rx="10" fill="#006e62"/>
+<rect x="11" y="439" width="545" height="106" rx="7" fill="#fff"/>
+<circle cx="31" cy="425" r="14" fill="#143850" opacity=".55"/>
+<g text-anchor="middle"><text x="31" y="431" font-size="16" font-weight="700" fill="white">9</text></g>
+<text x="51" y="430" font-size="17" font-weight="700" fill="white">Геномная нестабильность и мутации</text>
+<g transform="translate(21 459.5) scale(1.0)">
+<circle cx="34" cy="34" r="33" fill="#006e62"/><use xlink:href="#icon-9" transform="translate(34 34) scale(1.28)"/>
+</g>
+<rect x="110" y="443" width="240" height="99" rx="7" fill="#e0eeec"/>
+<text x="117" y="458" font-size="12" font-weight="700" fill="#006e62">Ключевые механизмы</text>
+<text x="117" y="471" font-size="12" font-weight="400" fill="#18344b">Нарушения репарации ДНК, включая</text>
+<text x="117" y="484" font-size="12" font-weight="400" fill="#18344b">HRR и MMR, способствуют накоплению</text>
+<text x="117" y="497" font-size="12" font-weight="400" fill="#18344b">мутаций и перестроек.</text>
+<text x="117" y="512" font-size="12" font-weight="700" fill="#006e62">Примеры</text>
+<text x="117" y="525" font-size="12" font-weight="400" fill="#18344b">BRCA-ассоциированные опухоли,</text>
+<text x="117" y="538" font-size="12" font-weight="400" fill="#18344b">dMMR.</text>
+<rect x="355" y="443" width="196" height="99" rx="7" fill="#e0eeec"/>
+<text x="362" y="458" font-size="12" font-weight="700" fill="#006e62">Терапевтический контекст</text>
+<text x="362" y="471" font-size="12" font-weight="400" fill="#18344b">Олапариб как поддерживающая</text>
+<text x="362" y="484" font-size="12" font-weight="400" fill="#18344b">терапия при отдельных</text>
+<text x="362" y="497" font-size="12" font-weight="400" fill="#18344b">BRCA-мутированных опухолях</text>
+<text x="362" y="510" font-size="12" font-weight="400" fill="#18344b">яичника после ответа на</text>
+<text x="362" y="523" font-size="12" font-weight="400" fill="#18344b">платину.</text>
+<rect x="8" y="264" width="579" height="139" rx="10" fill="#326481"/>
+<rect x="11" y="294" width="573" height="106" rx="7" fill="#fff"/>
+<circle cx="31" cy="280" r="14" fill="#143850" opacity=".55"/>
+<g text-anchor="middle"><text x="31" y="286" font-size="16" font-weight="700" fill="white">10</text></g>
+<text x="51" y="285" font-size="17" font-weight="700" fill="white">Воспаление, способствующее опухоли</text>
+<g transform="translate(21 314.5) scale(1.0)">
+<circle cx="34" cy="34" r="33" fill="#326481"/><use xlink:href="#icon-10" transform="translate(34 34) scale(1.28)"/>
+</g>
+<rect x="110" y="298" width="255" height="99" rx="7" fill="#e6ecf0"/>
+<text x="117" y="313" font-size="12" font-weight="700" fill="#326481">Ключевые механизмы</text>
+<text x="117" y="326" font-size="12" font-weight="400" fill="#18344b">Иммунные и стромальные клетки</text>
+<text x="117" y="339" font-size="12" font-weight="400" fill="#18344b">выделяют цитокины, которые могут</text>
+<text x="117" y="352" font-size="12" font-weight="400" fill="#18344b">поддерживать прогрессию.</text>
+<text x="117" y="367" font-size="12" font-weight="700" fill="#326481">Примеры</text>
+<text x="117" y="380" font-size="12" font-weight="400" fill="#18344b">Примеры сигналов: IL‑6 и TNF.</text>
+<rect x="370" y="298" width="209" height="99" rx="7" fill="#e6ecf0"/>
+<text x="377" y="313" font-size="12" font-weight="700" fill="#326481">Терапевтический контекст</text>
+<text x="377" y="326" font-size="12" font-weight="400" fill="#18344b">Подходы к</text>
+<text x="377" y="339" font-size="12" font-weight="400" fill="#18344b">опухоль-промотирующему</text>
+<text x="377" y="352" font-size="12" font-weight="400" fill="#18344b">воспалению изучаются.</text>
+<rect x="8" y="806" width="1520" height="52" rx="10" fill="#dceef7"/>
+<text x="23" y="824" font-size="13" font-weight="700" fill="#18344b">9–10 — способствующие характеристики. Дополнения модели 2022 года: фенотипическая пластичность, эпигенетическое перепрограммирование, микробиомы и сенесцентные клетки.</text>
+<text x="23" y="844" font-size="13" font-weight="400" fill="#18344b">Источник: Hanahan D., Cancer Discovery, 2022 · DOI 10.1158/2159-8290.CD-21-1059. Клинические примеры — по показаниям FDA (США).</text>
+</svg>
