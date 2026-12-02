@@ -51,6 +51,7 @@ window.addEventListener('hashchange',start);
 const btn=(label,fn,kind='')=>`<button class="btn ${kind}" onclick="${fn}">${label}</button>`;
 function shell(title,body,back='home'){return `<button class="back" onclick="view('${back}')">← ${back==='home'?'Главная':'Каталог'}</button><h1>${title}</h1>${body}`}
 const TILE_ICONS = {
+  home: '<path d="m3 10 9-7 9 7v11h-6v-7H9v7H3Z"/>',
   catalog: '<path d="M9 3.8c2-1.5 4.5-1.2 6.2.5 1.4 1.4 3.8.7 4.8 2.5 1 1.8-.4 3.3.6 5.2 1.2 2.4-.1 5.5-2.8 6.1-2.2.5-2.9 2.7-5.4 2.6-2.1-.1-3.1-1.7-5.4-1.7-2.6 0-4.2-2.4-3.6-4.8.5-2-1.2-3.6.4-5.6C5 7.2 7.2 7.4 9 3.8Z"/><circle cx="11.5" cy="8.8" r="1.15"/><circle cx="8.3" cy="14.6" r="1.3"/><circle cx="15.2" cy="13.8" r="1.15"/>',
   tnm: '<path d="M12 22V3m-2 2 2-2 2 2M5 6v3.5c0 4 3 5.5 7 5.5s7-1.5 7-5.5V6M3 8l2-2 2 2m10 0 2-2 2 2"/>',
   calculators: '<path d="m7 13-2-1 5-8 3 2-2 3m-1-5 1-2 3 2-1 2M5 12l-1 2 2 1 1-2m7-2c4 2 5 6 2 9m-3-7c2 1 3 4 1 6M3 17h7m-4 0 2 3m9 0H8a3 3 0 0 0-3 3h15a3 3 0 0 0-3-3Z"/><circle cx="12" cy="11" r="2"/>',
@@ -4962,4 +4963,7 @@ function surgeryPage() {
 
 function render(){const pages={home,catalog,card,tnm:tnmPage,calculators:calcPage,scales,markers,regimens:regimenIndexPage,surgery:surgeryPage,sources:sourcesPage,favorites,about,admin};$('#app').innerHTML=(pages[state.page]||home)();allNodes('[data-nav]').forEach(x=>x.classList.toggle('active',x.dataset.nav===state.page));if(state.page==='catalog')listCards();if(state.page==='regimens' && state.regimenSection!=='complications')filterRegimenIndex()}
 window.view=view;window.toggleFav=toggleFav;window.setStage=setStage;window.searchHome=searchHome;window.filterRegimenIndex=filterRegimenIndex;window.listCards=listCards;window.filterStaging=filterStaging;window.calculate=calculate;window.updateDeauville=updateDeauville;window.updateAnthracyclines=updateAnthracyclines;window.updateMascc=updateMascc;window.updateCisne=updateCisne;window.updateR2iss=updateR2iss;window.filterImagingRads=filterImagingRads;window.filterCtcae=filterCtcae;window.khorana=khorana;window.child=child;window.imdc=imdc;window.filterMarkers=filterMarkers;
+for (const button of allNodes('.mobile-nav [data-nav]')) {
+  button.insertAdjacentHTML('afterbegin', tileIcon(button.dataset.nav));
+}
 start();
