@@ -1,6 +1,7 @@
 (function initSignalMap(groups,cross) {
   const el = id => document.getElementById('signal-' + id);
   const svg = el('svg');
+  const surface = el('surface');
   const ns = 'http://www.w3.org/2000/svg';
   const markerColor = '#466580';
   el('activate').querySelector('path').setAttribute('fill', markerColor);
@@ -33,6 +34,7 @@
       const x = group.x + boxWidth / 2, y = group.y + 85 + row * 46;
       const item = draw('g', {class:'signal-node',role:'button',tabindex:0,'aria-label':label,'aria-pressed':'false'}, foreground);
       draw('rect',{x:x-122,y:y-15,width:244,height:30,rx:8,stroke:color,fill:'white'},item);
+      item.dataset.signalNode = id;
       draw('text',{x,y:y+5,'text-anchor':'middle',fill:'#152b44','font-size':15,'font-weight':650},item,label);
       nodes.set(id,{id,label,description,group,row,x,y,item});
       item.addEventListener('click', () => { if (!dragged) selectNode(id); });
@@ -142,14 +144,19 @@
     const margin = Math.min(40, span / 8);
     return Math.min(total - span + margin, Math.max(-margin, origin));
   }
+  let paintFrame = null;
   function setView(x,y,scale) {
     if (!Number.isFinite(scale) || scale <= 0) return;
     const w = svg.clientWidth / scale, h = svg.clientHeight / scale;
     if (!w || !h) return;
     scaleNow = scale;
     view = {x:bound(x,w,width),y:bound(y,h,height),w,h};
-    svg.setAttribute('viewBox', `${view.x} ${view.y} ${w} ${h}`);
-    el('scale').textContent = `${Math.round(scale / fit * 100)} %`;
+    if (paintFrame !== null) return;
+    paintFrame = requestAnimationFrame(() => {
+      paintFrame = null;
+      svg.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`);
+      el('scale').textContent = `${Math.round(scaleNow / fit * 100)} %`;
+    });
   }
   function center(x,y,scale) {
     setView(x-svg.clientWidth/scale/2,y-svg.clientHeight/scale/2,scale);
@@ -205,42 +212,79 @@
     }
   });
 
-  const pointers = new Map();
+  const point = event => ({x:event.clientX,y:event.clientY});
+  const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
   let dragged = false;
-  svg.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || pointers.size >= 2) return;
-    if (!pointers.size) dragged = false;
-    pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
-    if (event.pointerType === 'touch') event.target.setPointerCapture?.(event.pointerId);
-    if (pointers.size === 2) dragged = true;
+  let pointer = null;
+  surface.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch' || event.button !== 0) return;
+    dragged = false;
+    pointer = {id:event.pointerId,position:point(event)};
   });
-  svg.addEventListener('pointermove', event => {
-    const before = pointers.get(event.pointerId);
-    if (!before) return;
-    const after = {x:event.clientX,y:event.clientY};
-    const dx = after.x-before.x, dy = after.y-before.y;
-    if (!dragged && Math.hypot(dx,dy) < 4) return;
+  surface.addEventListener('pointermove', event => {
+    if (pointer?.id !== event.pointerId) return;
+    const next = point(event);
+    if (!dragged && distance(pointer.position,next) < 4) return;
     dragged = true;
-    if (event.pointerType !== 'touch' && !svg.hasPointerCapture(event.pointerId)) svg.setPointerCapture(event.pointerId);
-    const scale = scaleNow;
-    const other = [...pointers].find(([id]) => id !== event.pointerId)?.[1];
-    if (other) {
-      const bounds = svg.getBoundingClientRect();
-      const oldDistance = Math.hypot(before.x-other.x,before.y-other.y);
-      const newDistance = Math.hypot(after.x-other.x,after.y-other.y);
-      setView(view.x-dx/(2*scale), view.y-dy/(2*scale),scale);
-      if (oldDistance > 0 && newDistance > 0) zoom(newDistance/oldDistance,((after.x+other.x)/2-bounds.left)/bounds.width,((after.y+other.y)/2-bounds.top)/bounds.height);
-    } else {
-      setView(view.x-dx/scale,view.y-dy/scale,scale);
-    }
-    pointers.set(event.pointerId,after);
+    if (!surface.hasPointerCapture(event.pointerId)) surface.setPointerCapture(event.pointerId);
+    setView(view.x-(next.x-pointer.position.x)/scaleNow,view.y-(next.y-pointer.position.y)/scaleNow,scaleNow);
+    pointer.position = next;
   });
   for (const name of ['pointerup','pointercancel','pointerleave','lostpointercapture']) {
-    svg.addEventListener(name, event => {
-      if (name === 'pointerleave' && svg.hasPointerCapture(event.pointerId)) return;
-      pointers.delete(event.pointerId);
+    surface.addEventListener(name, event => {
+      if (pointer?.id === event.pointerId && (name !== 'pointerleave' || !surface.hasPointerCapture(event.pointerId))) pointer = null;
     });
   }
+
+  // Touch Events on the HTML surface avoid handing gesture ownership to SVG descendants.
+  const touches = new Map();
+  let tap = null;
+  let bounds = null;
+  surface.addEventListener('touchstart', event => {
+    event.preventDefault();
+    if (!touches.size) {
+      const first = event.changedTouches[0];
+      tap = {position:point(first),node:event.target.closest('[data-signal-node]')?.dataset.signalNode};
+      bounds = surface.getBoundingClientRect();
+    }
+    for (const touch of Array.from(event.changedTouches)) touches.set(touch.identifier,point(touch));
+    if (touches.size > 1) tap = null;
+  }, {passive:false});
+  surface.addEventListener('touchmove', event => {
+    event.preventDefault();
+    if (!touches.size) return;
+    const before = [...touches.values()];
+    for (const touch of Array.from(event.changedTouches)) {
+      if (touches.has(touch.identifier)) touches.set(touch.identifier,point(touch));
+    }
+    const [first,second] = touches.values();
+    if (second) {
+      const oldDistance = distance(before[0],before[1]);
+      const newDistance = distance(first,second);
+      if (oldDistance < 1 || newDistance < 1) return;
+      const oldX = (before[0].x+before[1].x)/2-bounds.left;
+      const oldY = (before[0].y+before[1].y)/2-bounds.top;
+      const nextX = (first.x+second.x)/2-bounds.left;
+      const nextY = (first.y+second.y)/2-bounds.top;
+      const nextScale = Math.min(4,Math.max(fit,scaleNow*newDistance/oldDistance));
+      setView(view.x+oldX/scaleNow-nextX/nextScale,view.y+oldY/scaleNow-nextY/nextScale,nextScale);
+    } else {
+      const previous = tap?.position ?? before[0];
+      if (tap && distance(previous,first) < 6) return;
+      tap = null;
+      setView(view.x-(first.x-previous.x)/scaleNow,view.y-(first.y-previous.y)/scaleNow,scaleNow);
+    }
+  }, {passive:false});
+  function finishTouch(event) {
+    if (event.cancelable) event.preventDefault();
+    for (const touch of Array.from(event.changedTouches)) touches.delete(touch.identifier);
+    if (event.type === 'touchcancel') tap = null;
+    if (touches.size) return;
+    if (tap?.node) selectNode(tap.node);
+    tap = null;
+  }
+  surface.addEventListener('touchend',finishTouch,{passive:false});
+  surface.addEventListener('touchcancel',finishTouch);
 
   const search = el('search');
   const results = el('results');

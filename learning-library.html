@@ -220,6 +220,7 @@
         <label><input type="checkbox" id="signal-cross-toggle"> Показать все связи между путями</label>
         <span>→ Передача сигнала</span><span>⊣ Торможение</span><span>Пунктир — связь между путями</span>
       </div>
+      <div id="signal-surface">
       <svg id="signal-svg" viewBox="0 0 1520 1760" tabindex="0" role="group" aria-labelledby="signal-svg-title" aria-describedby="signal-svg-help">
         <title id="signal-svg-title">Интерактивная карта сигнальных путей</title>
         <defs>
@@ -231,6 +232,7 @@
           </marker>
         </defs>
       </svg>
+      </div>
       <p class="small muted signal-help" id="signal-svg-help">Перетаскивайте карту. Масштаб меняется кнопками, щипком или через Ctrl/⌘ и колесо. С клавиатуры работают стрелки, +, − и 0.</p>
       <section class="signal-selection" id="signal-selection" aria-labelledby="signal-node-title" hidden>
         <button id="signal-clear" type="button">Снять выделение</button>
@@ -298,6 +300,8 @@
 .signal-results button{display:block;width:100%;text-align:left;margin:2px 0}
 .signal-legend,.signal-help{font-size:13px;color:#344e65}
 .signal-help{margin:6px 0}
+#signal-surface{touch-action:none;overscroll-behavior:contain}
+#signal-surface *{touch-action:none}
 #signal-svg{display:block;width:100%;height:clamp(330px,64vh,730px);background:#edf3f8;border:1px solid #c1d0dc;border-radius:9px;touch-action:none;cursor:grab;user-select:none}
 #signal-svg:active{cursor:grabbing}
 .signal-node{cursor:pointer}
@@ -538,4 +542,4 @@ E('histogenesis-grid').innerHTML = DATA[0][2].map(([title, origin, examples]) =>
 ).join('');
 E('histogenesis-search').addEventListener('input', renderHistogenesis);
 renderHistogenesis();
-window.addEventListener("hashchange",openTopic);openTopic();</script><script src="./signal-map.js?v=2"></script></body></html>
+window.addEventListener("hashchange",openTopic);openTopic();</script><script src="./signal-map.js?v=3"></script></body></html>
