@@ -4,12 +4,16 @@
     <h2 id="histogenesis-title">Гистогенез и гистотипы</h2>
     <p>Основные группы злокачественных новообразований</p>
   </div>
-  <p><strong>Гистогенез</strong> описывает клеточное или тканевое происхождение опухоли. <strong>Гистотип</strong> обозначает её морфологический тип. Для диагноза по классификации ВОЗ учитывают локализацию, морфологию и, когда это предусмотрено критериями, иммунофенотип и молекулярные данные.</p>
-  <label for="histogenesis-search">Поиск по группам и гистотипам</label>
-  <input class="search" id="histogenesis-search" type="search" placeholder="Например, медуллобластома или NET">
-  <p class="count" id="histogenesis-count" role="status"></p>
+  <div class="histogenesis-toolbar">
+    <input class="search" id="histogenesis-search" type="search" aria-label="Поиск по группам и гистотипам" placeholder="Поиск по гистотипам…">
+    <p class="count" id="histogenesis-count" role="status"></p>
+  </div>
   <div class="histogenesis-grid" id="histogenesis-grid"></div>
-  <p class="meta"><strong>Как читать схему.</strong> Восемь групп дают учебный обзор и могут пересекаться. Например, медуллобластома относится к опухолям ЦНС и к эмбриональным опухолям. Низкодифференцированные эпителиальные NEC относятся и к карциномам, и к нейроэндокринным новообразованиям.</p>
+  <details class="molecular-transcript">
+    <summary>Как читать схему</summary>
+  <p><strong>Гистогенез</strong> описывает клеточное или тканевое происхождение опухоли. <strong>Гистотип</strong> обозначает её морфологический тип. Для диагноза по классификации ВОЗ учитывают локализацию, морфологию и, когда это предусмотрено критериями, иммунофенотип и молекулярные данные.</p>
+    <p> Восемь групп дают учебный обзор и могут пересекаться. Например, медуллобластома относится к опухолям ЦНС и к эмбриональным опухолям. Низкодифференцированные эпителиальные NEC относятся и к карциномам, и к нейроэндокринным новообразованиям.</p>
+  </details>
   <details class="molecular-transcript">
     <summary>Источники</summary>
     <ul>
@@ -212,15 +216,19 @@
 </dialog>
 <style>
 
-.histogenesis-header{background:#173e65;color:#fff;border-radius:13px;padding:16px 20px}
+.histogenesis.panel{padding:clamp(8px,2vw,16px)}
+.histogenesis-header{background:#173e65;color:#fff;border-radius:6px;padding:8px 12px}
 .histogenesis-header h2,.histogenesis-header p{margin:0}
-.histogenesis-header p{margin-top:4px}
-.histogenesis-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.histogenesis-card{background:var(--tint);border-top:4px solid var(--accent);border-radius:12px;padding:14px;overflow-wrap:anywhere}
-.histogenesis-card h3{color:var(--accent);font-size:17px;margin:0 0 8px;line-height:1.25}
-.histogenesis-card p,.histogenesis-card ul{font-size:14px;line-height:1.5}
-.histogenesis-card p{margin:0 0 10px}
-.histogenesis-card ul{padding-left:19px;margin:0 0 10px}
+.histogenesis-header h2{font-size:clamp(16px,3vw,22px);line-height:1.25}
+.histogenesis-header p{margin-top:2px;font-size:13px;line-height:1.35}
+.histogenesis-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0}
+.histogenesis-toolbar .search{flex:1 1 160px;min-width:0;width:auto;margin:0;padding:5px 8px;border-radius:6px;font-size:14px}
+.histogenesis-toolbar .count{margin:0}
+.histogenesis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:#e9eff3;padding:5px;border-radius:6px}
+.histogenesis-card{min-width:0;overflow-wrap:anywhere}
+.histogenesis-card h3{background:var(--accent);color:#fff;border-radius:5px;font-size:clamp(13px,2vw,16px);margin:0 0 3px;padding:5px 7px;line-height:1.2}
+.histogenesis-card p{background:var(--tint);border:1px solid #fff;border-radius:4px;font-size:clamp(12px,1.7vw,14px);line-height:1.35;margin:0 0 2px;padding:4px 6px}
+.histogenesis-card p strong{display:block;color:var(--accent);font-size:.92em}
 .histogenesis-card p:last-child{margin-bottom:0}
 .histogenesis-card:nth-child(1){--accent:#185184;--tint:#eaf3fc}
 .histogenesis-card:nth-child(2){--accent:#176451;--tint:#e6f5ef}
@@ -230,8 +238,6 @@
 .histogenesis-card:nth-child(6){--accent:#872761;--tint:#faedf5}
 .histogenesis-card:nth-child(7){--accent:#245b88;--tint:#eaf4fa}
 .histogenesis-card:nth-child(8){--accent:#356131;--tint:#eef7e9}
-@media(max-width:950px){.histogenesis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.histogenesis-grid{grid-template-columns:1fr}}
 @media print{.histogenesis label,.histogenesis .count{display:none}.histogenesis-card{break-inside:avoid}}
 .molecular-figure { margin: 16px 0; }
 .molecular-figure[hidden] { display: none; }
@@ -435,8 +441,10 @@ function renderHistogenesis() {
   E('histogenesis-count').textContent = count ? 'Групп: ' + count + ' из ' + DATA[0][2].length : 'Совпадений нет';
 }
 E('histogenesis-grid').innerHTML = DATA[0][2].map(([title, differentiation, examples, note]) =>
-  '<article class="histogenesis-card"><h3>' + esc(title) + '</h3><p>' + esc(differentiation) +
-  '</p><ul>' + examples.map(example => '<li>' + esc(example) + '</li>').join('') + '</ul><p>' + esc(note) + '</p></article>'
+  '<article class="histogenesis-card"><h3>' + esc(title) + '</h3>' +
+  '<p><strong>Характеристика</strong> ' + esc(differentiation) + '</p>' +
+  '<p><strong>Примеры</strong> ' + esc(examples.join(' · ')) + '</p>' +
+  '<p><strong>Пояснение</strong> ' + esc(note) + '</p></article>'
 ).join('');
 E('histogenesis-search').addEventListener('input', renderHistogenesis);
 renderHistogenesis();
