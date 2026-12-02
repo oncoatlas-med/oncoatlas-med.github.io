@@ -2,6 +2,9 @@
   const el = id => document.getElementById('signal-' + id);
   const svg = el('svg');
   const ns = 'http://www.w3.org/2000/svg';
+  const markerColor = '#466580';
+  el('activate').querySelector('path').setAttribute('fill', markerColor);
+  el('inhibit').querySelector('path').setAttribute('stroke', markerColor);
   function draw(tag, attrs, parent, label) {
     const item = document.createElementNS(ns, tag);
     for (const [key, value] of Object.entries(attrs)) item.setAttribute(key, value);
@@ -49,9 +52,11 @@
     let d;
     if (crossLink) {
       const side = a.x <= b.x ? 1 : -1;
-      const bend = a.x + side * (152 + index % 4 * 6);
-      const end = b.x + (a.x === b.x ? side : -side) * 122;
-      d = `M ${a.x+side*122} ${a.y} C ${bend} ${a.y}, ${bend} ${b.y}, ${end} ${b.y}`;
+      const targetSide = a.x === b.x ? side : -side;
+      const lane = 182 + index % 4 * 4;
+      const startLane = a.x + side * lane, endLane = b.x + targetSide * lane;
+      const corridor = Math.min(a.group.y,b.group.y) + boxHeight + 4 + index % 4 * 5;
+      d = `M ${a.x+side*122} ${a.y} H ${startLane} V ${corridor} H ${endLane} V ${b.y} H ${b.x+targetSide*122}`;
     } else if (b.row === a.row + 1) {
       d = `M ${a.x} ${a.y+15} V ${b.y-15}`;
     } else {
@@ -85,7 +90,10 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = peer.label;
-      button.addEventListener('click', () => focusNode(peer.id));
+      button.addEventListener('click', () => {
+        focusNode(peer.id);
+        svg.focus();
+      });
       const verb = edge.type === 'inhibit' ? 'подавляет' : 'передаёт сигнал';
       row.append(outgoing ? `Выход · ${verb} → ` : `Вход · ${verb} ← `, button);
       if (edge.note) row.append(' · ' + edge.note);
@@ -128,11 +136,19 @@
 
   let view = {x:0,y:0,w:width,h:height};
   let fit = 1;
+  let scaleNow = 1;
+  function bound(origin, span, total) {
+    if (span >= total) return (total - span) / 2;
+    const margin = Math.min(40, span / 8);
+    return Math.min(total - span + margin, Math.max(-margin, origin));
+  }
   function setView(x,y,scale) {
+    if (!Number.isFinite(scale) || scale <= 0) return;
     const w = svg.clientWidth / scale, h = svg.clientHeight / scale;
     if (!w || !h) return;
-    view = {x,y,w,h};
-    svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
+    scaleNow = scale;
+    view = {x:bound(x,w,width),y:bound(y,h,height),w,h};
+    svg.setAttribute('viewBox', `${view.x} ${view.y} ${w} ${h}`);
     el('scale').textContent = `${Math.round(scale / fit * 100)} %`;
   }
   function center(x,y,scale) {
@@ -144,14 +160,15 @@
     center(width/2,height/2,fit);
   }
   function zoom(factor, px = .5, py = .5) {
-    const current = svg.clientWidth / view.w;
-    const scale = Math.min(4,Math.max(fit,current*factor));
+    const scale = Math.min(4,Math.max(fit,scaleNow*factor));
     setView(view.x+px*(view.w-svg.clientWidth/scale),view.y+py*(view.h-svg.clientHeight/scale),scale);
   }
   function focusNode(id) {
     const node = nodes.get(id);
     selectNode(id);
-    center(node.x,node.y,Math.min(2,Math.max(1.12,svg.clientWidth/view.w)));
+    pathway.value = String(groups.indexOf(node.group));
+    const readableScale = Math.min(1.12, svg.clientWidth / 274);
+    center(node.x,node.y,Math.max(scaleNow,readableScale));
   }
   el('zoom-in').addEventListener('click', () => zoom(1.35));
   el('zoom-out').addEventListener('click', () => zoom(1/1.35));
@@ -177,13 +194,13 @@
     if (event.target !== svg) return;
     const step = view.w / 12;
     const shifts = {ArrowUp:[0,-step],ArrowDown:[0,step],ArrowLeft:[-step,0],ArrowRight:[step,0]};
-    const scale = svg.clientWidth / view.w;
+    const scale = scaleNow;
     if (shifts[event.key]) {
       event.preventDefault();
       setView(view.x+shifts[event.key][0],view.y+shifts[event.key][1],scale);
     } else if (['+','=','-','0'].includes(event.key)) {
       event.preventDefault();
-      if (event.key === '0') overview();
+      if (event.key === '0') el('reset').click();
       else zoom(event.key === '-' ? 1/1.35 : 1.35);
     }
   });
@@ -191,9 +208,10 @@
   const pointers = new Map();
   let dragged = false;
   svg.addEventListener('pointerdown', event => {
-    if (event.button !== 0) return;
+    if (event.button !== 0 || pointers.size >= 2) return;
     if (!pointers.size) dragged = false;
     pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    if (event.pointerType === 'touch') event.target.setPointerCapture?.(event.pointerId);
     if (pointers.size === 2) dragged = true;
   });
   svg.addEventListener('pointermove', event => {
@@ -203,8 +221,8 @@
     const dx = after.x-before.x, dy = after.y-before.y;
     if (!dragged && Math.hypot(dx,dy) < 4) return;
     dragged = true;
-    if (!svg.hasPointerCapture(event.pointerId)) svg.setPointerCapture(event.pointerId);
-    const scale = svg.clientWidth / view.w;
+    if (event.pointerType !== 'touch' && !svg.hasPointerCapture(event.pointerId)) svg.setPointerCapture(event.pointerId);
+    const scale = scaleNow;
     const other = [...pointers].find(([id]) => id !== event.pointerId)?.[1];
     if (other) {
       const bounds = svg.getBoundingClientRect();
@@ -226,13 +244,28 @@
 
   const search = el('search');
   const results = el('results');
+  const aliases = {ras:'KRAS NRAS HRAS',ctnnb:'CTNNB1 beta-catenin',nfkb:'NFKB NF-kappaB',yap:'YAP1 WWTR1 TAZ'};
+  function normalize(value) {
+    return value.toLowerCase().replaceAll('ё','е').replaceAll('β','beta')
+      .replaceAll('κ','k').replaceAll('α','alpha').replace(/[^\p{L}\p{N}]+/gu,'');
+  }
   function filter() {
-    const normalize = value => value.toLowerCase().replace(/[‐‑–—−]/g,'-').replaceAll('ё','е');
-    const terms = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+    const terms = search.value.trim().split(/\s+/).map(normalize).filter(Boolean);
     results.replaceChildren();
     if (terms.length) {
-      for (const node of nodes.values()) {
-        if (!terms.every(term => normalize([node.label,node.description,node.group.title].join(' ')).includes(term))) continue;
+      const query = terms.join('');
+      const matches = [...nodes.values()].filter(node => {
+        const fields = [node.id,node.label,aliases[node.id] || '',node.description,node.group.title].map(normalize);
+        return terms.every(term => fields.some(field => field.includes(term)));
+      });
+      const rank = node => {
+        const label = normalize(node.label);
+        if (label === query || (aliases[node.id] || '').split(' ').some(alias => normalize(alias) === query)) return 0;
+        if (label.startsWith(query)) return 1;
+        return normalize(node.description).includes(query) ? 2 : 3;
+      };
+      matches.sort((a,b) => rank(a)-rank(b));
+      for (const node of matches) {
         const button = document.createElement('button');
         button.type = 'button';
         button.textContent = `${node.label} · ${node.group.title}`;
@@ -279,21 +312,16 @@
     expand.textContent = 'На весь экран';
     expand.focus();
   });
-  let wasVisible = false;
   new ResizeObserver(() => {
-    if (!svg.clientWidth || !svg.clientHeight) {
-      wasVisible = false;
+    if (!svg.clientWidth || !svg.clientHeight) return;
+    if (Math.abs(scaleNow-fit) < .005) {
+      overview();
       return;
     }
-    const scale = svg.clientWidth / view.w;
-    if (!wasVisible || Math.abs(scale-fit)<.005 && !selected) overview();
-    else {
-      const previousScale = svg.clientHeight / view.h;
-      fit = Math.min(svg.clientWidth/width,svg.clientHeight/height);
-      center(view.x+view.w/2,view.y+view.h/2,Math.max(fit,Math.min(scale,previousScale)));
-    }
-    wasVisible = true;
+    fit = Math.min(svg.clientWidth/width,svg.clientHeight/height);
+    center(view.x+view.w/2,view.y+view.h/2,Math.max(fit,scaleNow));
   }).observe(svg);
+  overview();
 })([
   {
     title: "RTK–RAS–MAPK",
