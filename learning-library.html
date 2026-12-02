@@ -199,6 +199,60 @@
     <summary>Текстовая версия и поиск по препаратам</summary>
   </details>
 </section>
+<section class="panel" id="signal-map" hidden aria-labelledby="signal-heading">
+  <h2 id="signal-heading">Карта сигнальных путей канцерогенеза</h2>
+  <p>Выберите путь или найдите молекулу. Нажмите на узел, чтобы подсветить входящие и исходящие связи.</p>
+  <div class="signal-dock">
+    <div class="signal-body" id="signal-body">
+      <div class="signal-toolbar">
+        <div class="signal-search-box">
+          <input id="signal-search" type="search" aria-label="Поиск по молекулам и путям" placeholder="Найти EGFR, TP53, β-катенин…">
+          <div id="signal-results" class="signal-results" aria-label="Результаты поиска" hidden></div>
+        </div>
+        <select id="signal-pathway" aria-label="Перейти к сигнальному пути"><option value="">Все пути</option></select>
+        <button type="button" id="signal-zoom-in" aria-label="Увеличить">+</button>
+        <button type="button" id="signal-zoom-out" aria-label="Уменьшить">−</button>
+        <output id="signal-scale" aria-label="Масштаб"></output>
+        <button type="button" id="signal-reset">Общий вид</button>
+        <button type="button" id="signal-expand">На весь экран</button>
+      </div>
+      <div class="signal-legend">
+        <label><input type="checkbox" id="signal-cross-toggle"> Показать все связи между путями</label>
+        <span>→ Передача сигнала</span><span>⊣ Торможение</span><span>Пунктир — связь между путями</span>
+      </div>
+      <svg id="signal-svg" viewBox="0 0 1520 1760" tabindex="0" role="group" aria-labelledby="signal-svg-title" aria-describedby="signal-svg-help">
+        <title id="signal-svg-title">Интерактивная карта сигнальных путей</title>
+        <defs>
+          <marker id="signal-activate" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" viewBox="0 0 6 6">
+            <path d="M0 0 L6 3 L0 6 Z" fill="context-stroke"/>
+          </marker>
+          <marker id="signal-inhibit" markerWidth="6" markerHeight="8" refX="5" refY="4" orient="auto" viewBox="0 0 6 8">
+            <path d="M5 0 V8" stroke="context-stroke" stroke-width="1.5"/>
+          </marker>
+        </defs>
+      </svg>
+      <p class="small muted signal-help" id="signal-svg-help">Перетаскивайте карту. Масштаб меняется кнопками, щипком или через Ctrl/⌘ и колесо. С клавиатуры работают стрелки, +, − и 0.</p>
+      <section class="signal-selection" id="signal-selection" aria-labelledby="signal-node-title" hidden>
+        <button id="signal-clear" type="button">Снять выделение</button>
+        <h3 id="signal-node-title" aria-live="polite"></h3>
+        <p id="signal-node-description"></p>
+        <ul id="signal-connections"></ul>
+      </section>
+    </div>
+  </div>
+  <dialog id="signal-dialog" aria-label="Сигнальные пути на весь экран"></dialog>
+  <p class="meta">Учебная карта показывает основные каскады, контрольные контуры и отдельные межпутевые связи. Стрелки могут объединять несколько промежуточных событий. Активность и последствия сигнала зависят от клеточного контекста.</p>
+  <details class="molecular-transcript">
+    <summary>Источники карты</summary>
+    <ul>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/29625050/">Sanchez-Vega и соавт. · Oncogenic Signaling Pathways in The Cancer Genome Atlas</a></li>
+      <li><a href="https://reactome.org/content/detail/R-HSA-162582">Reactome · Передача сигнала</a></li>
+      <li><a href="https://reactome.org/content/detail/R-HSA-8953897">Reactome · Клеточный ответ на стимулы</a></li>
+      <li><a href="https://reactome.org/content/detail/R-HSA-5358351">Reactome · Hedgehog</a></li>
+    </ul>
+  </details>
+  <details class="molecular-transcript" id="signal-text"><summary>Краткая таблица путей и поиск</summary></details>
+</section>
 <div id="table-location"><section class="panel"><div class="small muted" id="subtitle"></div><h2 id="heading"></h2><input class="search" id="search" type="search" placeholder="Поиск по группе, препарату, механизму или биомаркеру…" aria-label="Поиск по таблице"><div class="count" id="count"></div><div class="tablewrap"><table class="data"><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><div class="meta">Материал учебный, не является клиническим протоколом. Показания и регистрационный статус препаратов зависят от типа опухоли, молекулярного варианта, стадии, линии терапии и страны. Сведения по иллюстрациям уточнены там, где исходная формулировка могла вводить в заблуждение. Независимая клиническая экспертиза не проведена.</div><div class="sources">Источники для дальнейшей проверки: <a href="https://www.who.int/health-topics/cancer" target="_blank" rel="noopener">WHO</a><a href="https://www.cancer.gov/about-cancer/treatment/types/chemotherapy" target="_blank" rel="noopener">NCI: Chemotherapy</a><a href="https://www.cancer.gov/about-cancer/treatment/types/targeted-therapies" target="_blank" rel="noopener">NCI: Targeted therapy</a><a href="https://www.cancer.gov/about-cancer/treatment/types/immunotherapy" target="_blank" rel="noopener">NCI: Immunotherapy</a><a href="https://doi.org/10.1016/j.ejca.2008.10.026" target="_blank" rel="noopener">RECIST 1.1</a><a href="https://www.esmo.org/guidelines" target="_blank" rel="noopener">ESMO</a></div></section></div>
 <dialog id="molecular-dialog" aria-label="Увеличенное изображение">
   <div class="molecular-controls">
@@ -233,6 +287,33 @@
 @media(max-width:950px){.histogenesis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.histogenesis-grid{grid-template-columns:1fr}}
 @media print{.histogenesis label,.histogenesis .count{display:none}.histogenesis-card{break-inside:avoid}}
+#signal-map{margin:16px 0}
+.signal-toolbar,.signal-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
+.signal-toolbar button,.signal-toolbar select,.signal-toolbar input,.signal-selection button,.signal-results button{font:inherit;color:#152b44;background:#fff;border:1px solid #b7c6d4;border-radius:7px;padding:6px 9px}
+.signal-toolbar button,.signal-selection button,.signal-results button{cursor:pointer}
+.signal-search-box{position:relative;flex:1 1 210px;min-width:0}
+.signal-search-box input{width:100%}
+.signal-toolbar select{max-width:100%}
+.signal-results{position:absolute;z-index:2;top:100%;left:0;right:0;max-height:240px;overflow:auto;background:white;border:1px solid #b7c6d4;border-radius:7px;padding:4px}
+.signal-results button{display:block;width:100%;text-align:left;margin:2px 0}
+.signal-legend,.signal-help{font-size:13px;color:#344e65}
+.signal-help{margin:6px 0}
+#signal-svg{display:block;width:100%;height:clamp(330px,64vh,730px);background:#edf3f8;border:1px solid #c1d0dc;border-radius:9px;touch-action:none;cursor:grab;user-select:none}
+#signal-svg:active{cursor:grabbing}
+.signal-node{cursor:pointer}
+.signal-node:hover rect,.signal-node:focus rect,.signal-active rect{stroke-width:3;fill:#dff1ff}
+.signal-muted{opacity:.24}
+.signal-edge{stroke:#466580;stroke-width:2.2;fill:none;pointer-events:none}
+.signal-cross{stroke:#984712;stroke-dasharray:5 4}
+.signal-edge-active{stroke:#006bb6;stroke-width:3.2}
+.signal-edge-hidden{display:none}
+.signal-selection{background:#eff6fb;border-radius:8px;padding:10px;margin:8px 0}
+.signal-selection h3,.signal-selection p{margin:3px 0 6px}
+.signal-selection li{margin:4px 0}
+#signal-clear{float:right;margin:0 0 4px 6px}
+#signal-dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:clamp(8px,2vw,22px);overflow:auto}
+#signal-dialog #signal-svg{height:clamp(300px,67dvh,1050px)}
+@media(max-width:480px){.signal-toolbar,.signal-legend{gap:5px}.signal-toolbar button,.signal-toolbar select{font-size:13px}}
 .molecular-figure { margin: 16px 0; }
 .molecular-figure[hidden] { display: none; }
 .molecular-figure img, .molecular-scroll img { display: block; width: 100%; height: auto; }
@@ -362,6 +443,7 @@ const molecularTargetsIndex = 3;
 const drugGroupsIndex = 1;
 const immunotherapyIndex = 4;
 const hallmarksIndex = 5;
+const signalMapIndex = 6;
 let selected=0;function openTopic(){const match=/^#topic-(\d+)$/.exec(location.hash);const diagnostic = location.hash === '#topic-8' || location.hash.startsWith('#diagnostic-');
 E("diagnostic-methods").hidden = !diagnostic;
 
@@ -378,7 +460,9 @@ const hallmarks = selected === hallmarksIndex;
 E("hallmarks-figure").hidden = !hallmarks;
 const drugGroups = selected === drugGroupsIndex;
 E("drug-groups-figure").hidden = !drugGroups;
-const tableContainer = E(drugGroups ? 'drug-groups-text' : immunotherapy ? 'immune-text' : hallmarks ? 'hallmarks-text' : 'table-location');
+const signalMap = selected === signalMapIndex;
+E("signal-map").hidden = !signalMap;
+const tableContainer = E(signalMap ? 'signal-text' : drugGroups ? 'drug-groups-text' : immunotherapy ? 'immune-text' : hallmarks ? 'hallmarks-text' : 'table-location');
 if (tablePanel.parentElement !== tableContainer) tableContainer.append(tablePanel);
 render();
 if (diagnostic) {
@@ -390,7 +474,7 @@ if (diagnostic) {
   const topics = DATA.map(([title, , rows], index) => {
     if (index === molecularBiomarkersIndex) return '';
     const number = index < molecularBiomarkersIndex ? index + 1 : index;
-    const combined = index === molecularTargetsIndex;
+    const combined = index === molecularTargetsIndex || index === signalMapIndex;
     return '<button class="topic '+(selected===index?'active':'')+'" data-i="'+index+'"><strong>'+number+'. '+esc(title)+'</strong>'+(combined?'':'<small>'+rows.length+' разделов</small>')+'</button>';
   });
   E("topics").innerHTML = topics.join('')+'<a class="topic topic-link '+(selected===DATA.length?'active':'')+'" href="#topic-8"><strong>7. Диагностика ЗНО</strong></a>';
@@ -454,4 +538,4 @@ E('histogenesis-grid').innerHTML = DATA[0][2].map(([title, origin, examples]) =>
 ).join('');
 E('histogenesis-search').addEventListener('input', renderHistogenesis);
 renderHistogenesis();
-window.addEventListener("hashchange",openTopic);openTopic();</script></body></html>
+window.addEventListener("hashchange",openTopic);openTopic();</script><script src="./signal-map.js"></script></body></html>
