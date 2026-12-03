@@ -494,6 +494,10 @@ function renderStagingOverview(overview) {
   return `<section class="panel" id="card-staging" tabindex="-1"><h2>${esc(overview.title)}</h2>
     ${overview.note ? `<p>${esc(overview.note)}</p>` : ''}
     ${criteria(overview.items)}
+    ${overview.links?.length ? `<ul>${overview.links.map(id => {
+      const entry = stagingEntries.get(id);
+      return `<li><a href="#tnm/${esc(id)}">${esc(entry.title)}</a> · ${esc(entry.edition)}</li>`;
+    }).join('')}</ul>` : ''}
     ${(overview.sections ?? []).map((section, index) => `<details class="marker-entry"${index === 0 ? ' open' : ''}>
       <summary>${esc(section.title)}</summary><div class="marker-detail">${criteria(section.items)}
       ${section.source ? `<p class="fine">${treatmentSource(section.source[1], section.source[0])}</p>` : ''}

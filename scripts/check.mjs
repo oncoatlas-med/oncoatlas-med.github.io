@@ -31,6 +31,9 @@ const contextualCards = ['c025', 'c029', 'c030', 'c031', 'c045', 'c046', 'c050',
 assert.deepEqual(ids, Array.from({length: cards.length}, (_, i) => 'c' + String(i + 1).padStart(3, '0')));
 assert.equal(new Set(cards.map(c => c.number)).size, cards.length);
 for (const card of cards) {
+  for (const id of card.stageOverview?.links ?? []) {
+    assert.ok(stagingIds.has(id), card.id + ' invalid staging link: ' + id);
+  }
   for (const id of card.relatedCards ?? []) {
     assert.ok(id !== card.id && cards.find(related => related.id === id)?.relatedCards?.includes(card.id),
       card.id + ' missing reciprocal link for ' + id);
