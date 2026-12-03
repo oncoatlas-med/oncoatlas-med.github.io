@@ -8,7 +8,9 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ("app.js", "cards.json", "regimens.json", "index.html", "learning-library.html", "learning.html")
+FILES = ("app.js", "cards.json", "regimens.json", "staging.json", "markers.json",
+         "index.html", "learning-library.html", "learning.html", "carcinogenesis.html", "diagnostic-methods.js",
+         "signal-map.js", "immune-map.js")
 URL = re.compile(r'https?://[^"\x27\s<)>]+')
 TITLE = re.compile(r'<title[^>]*>(.*?)</title>', re.IGNORECASE | re.DOTALL)
 FIELDS = ("url", "http_status", "final_url", "title", "content_type", "error")

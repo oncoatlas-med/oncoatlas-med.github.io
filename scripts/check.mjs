@@ -71,6 +71,21 @@ const data = runInNewContext(app.replace(/\nstart\(\);\n$/, '\n') + `
         return id === row.card.id && regimensFor(id, stage).some(protocol => regimenKey(protocol) === key);
       }),
     })),
+    coverage: DATA.map(card => {
+      const contexts = NON_TNM_CARD_INFO[card.id] ? ['I'] : CARD_STAGES[card.id] ?? STAGES;
+      const algorithms = SURGICAL_ALGORITHMS.filter(item => item.cards.includes(card.id));
+      return {
+        id: card.id, title: card.title, stages: contexts.length,
+        staging: stagingCardLink(card.id), searchable: stagingResults(card.id),
+        protocols: contexts.filter(stage => regimensFor(card.id, stage).length).length,
+        surgicalPlans: contexts.filter(stage => NON_TNM_CARD_INFO[card.id]
+          ? STAGE_SURGERY[card.id]?.I?.procedure || CONTEXTUAL_SURGERY[card.id]
+          : surgeryForStage(card, stage)?.procedure).length,
+        takeaways: contexts.filter(stage => (STAGE_MNEMONICS[card.id] ?? REMAINING_MNEMONICS[card.id])?.[stage]).length,
+        algorithms: algorithms.map(item => item.id),
+        videos: algorithms.flatMap(item => [item.video, ...(item.openVideos ?? [])].filter(Boolean).map(video => video.url)),
+      };
+    }),
     surgeryVideos: SURGICAL_ALGORITHMS.flatMap(algorithm =>
       [algorithm.video, ...(algorithm.openVideos ?? [])].filter(Boolean)),
     cardMarkup: DATA.flatMap(c => {
@@ -94,6 +109,12 @@ for (const {id, title, code, global} of data.catalogSearch) {
 for (const row of data.regimenSearch) {
   assert.ok(row.indexed, row.id + ' missing indexed regimen: ' + row.title);
   assert.ok(row.contexts.length && row.contexts.every(Boolean), row.id + ' invalid regimen link: ' + row.title);
+}
+for (const row of data.coverage) {
+  assert.ok(row.staging && row.searchable.includes(row.title.replaceAll('&', '&amp;')), row.id + ' missing staging entry');
+  if (staging.other[row.id]) {
+    assert.match(data.cardMarkup.find(view => view.id === row.id).html, /id="card-staging"/, row.id + ' missing staging target');
+  }
 }
 for (const video of data.surgeryVideos) {
   assert.equal(new URL(video.url).protocol, 'https:', video.title);
@@ -166,5 +187,13 @@ if (process.argv[2] === '--inventory') {
     for (const row of entries) for (const protocol of row.protocols) {
       console.log([row.id, data.nonTnm.includes(row.id) ? 'Клиническая ситуация' : row.stage, protocol.regimen, protocol.url].join('\t'));
     }
+  }
+}
+
+if (process.argv.includes('--coverage')) {
+  console.log('id\tНозология\tПредставлений\tС дозовым протоколом\tС хирургической тактикой\tС отдельной памяткой\tХирургические алгоритмы\tСсылки на видео');
+  for (const row of data.coverage) {
+    console.log([row.id, row.title, row.stages, row.protocols, row.surgicalPlans, row.takeaways,
+      row.algorithms.join(', '), row.videos.join(' | ')].join('\t'));
   }
 }

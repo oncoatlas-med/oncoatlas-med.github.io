@@ -16,8 +16,8 @@ function start() {
   const [page, id, section, key] = path.split('/');
   const pages = ['home', 'catalog', 'card', 'tnm', 'calculators', 'scales', 'markers', 'regimens', 'surgery', 'sources', 'favorites', 'about', 'admin'];
   state.page = pages.includes(page) ? page : 'home';
-  if (state.page === 'card' && state.card !== id) {
-    state.stage = (CARD_STAGES[id] ?? STAGES)[0];
+  if (state.page === 'card') {
+    state.stage = NON_TNM_CARD_INFO[id] ? 'I' : (CARD_STAGES[id] ?? STAGES)[0];
     state.treatmentTab = 'drugs';
   }
   state.card = state.page === 'card' ? id : null;
@@ -33,7 +33,7 @@ function start() {
   if (state.page === 'card' && DATA.some(card => card.id === id)) {
     if (section === 'molecular') target = '#molecular';
     else if (section === 'staging') target = '#card-staging';
-    else if ((CARD_STAGES[id] ?? STAGES).includes(section)) {
+    else if ((NON_TNM_CARD_INFO[id] ? ['I'] : CARD_STAGES[id] ?? STAGES).includes(section)) {
       state.stage = section;
       state.treatmentTab = key === 'surgery' ? 'surgery' : 'drugs';
       if (regimensFor(id, section).some(protocol => regimenKey(protocol) === key)) target = '#regimen-' + key;
@@ -375,7 +375,7 @@ function globalSearch(query) {
       matches([group, name, description].join(' '))).map(([name, , url]) => [name, url, group]))],
     ['Другие системы стадирования', DATA.filter(card => stagingData.other[card.id] &&
       matches([card.title, card.id, CARD_SEARCH_ALIASES[card.id], stagingData.other[card.id], card.stageOverview?.title].join(' ')))
-      .map(card => [card.title, '#card/' + card.id + (card.stageOverview ? '/staging' : ''), stagingData.other[card.id]])],
+      .map(card => [card.title, '#card/' + card.id + '/staging', stagingData.other[card.id]])],
     ['Стадирование', stagingData.entries.filter(entry => DATA.some(card => entry.cards.includes(card.id) &&
       matches([card.title, card.id, CARD_SEARCH_ALIASES[card.id], ...card.icd10, entry.title, entry.edition].join(' '))))
       .map(entry => [entry.title, '#tnm/' + entry.id, entry.edition])],
@@ -517,7 +517,7 @@ function renderNonTnmTreatment(c) {
     `<div class="notice" style="margin:10px 0"><p><b>${esc(title)}.</b> ${esc(detail)}</p></div>`).join('');
   const surgery = STAGE_SURGERY[c.id]?.I ?? {procedure: CONTEXTUAL_SURGERY[c.id], url: info.url};
   return `<div class="panel"><h2>5. Лечение по клинической ситуации</h2>
-    <p><b>${esc(info.heading)}</b></p><p>${esc(info.explanation)}</p><p class="fine">${reference}</p>
+    <p${c.stageOverview ? '' : ' id="card-staging" tabindex="-1"'}><b>${esc(info.heading)}</b></p><p>${esc(info.explanation)}</p><p class="fine">${reference}</p>
     ${contexts}${cardTakeaway(c, 'I')}${renderTreatmentTabs(renderDrugContent(c.id, 'I'), renderSurgeryContent(surgery))}</div>`;
 }
 function cardTakeaway(card, stage) {
@@ -546,8 +546,8 @@ function relatedCardLinks(card) {
   return `<section class="panel"><h2>Связанные карточки</h2><ul>${links.join('')}</ul></section>`;
 }
 
-function card(){const c=DATA.find(x=>x.id===state.card);if(!c)return shell('Карточка не найдена','<p>Выберите нозологию в каталоге.</p>','catalog');const f=favs().includes(c.id);return shell(esc(c.title),`<div class="eyebrow">Карточка №${String(c.number).padStart(3,'0')} · ${esc(c.group)}</div><div class="actions">${btn(f?'★ В избранном':'☆ В избранное',`toggleFav('${c.id}')`)}${btn('Сохранить PDF','window.print()','secondary')}${stagingCardLink(c.id)}${c.id === 'c029' ? '<a class="btn secondary" href="#scales/r2iss">Рассчитать R2-ISS</a>' : ''}${c.id === 'c009' ? '<a class="btn secondary" href="#calculators/albi">Рассчитать ALBI</a>' : ''}${['c026','c027','c028','c056','c081'].includes(c.id) ? '<a class="btn secondary" href="#scales/deauville">Deauville / Lugano</a>' : ''}</div><div class="panel"><h2>1. Гистотип и локализация</h2><p><b>МКБ‑10:</b> ${esc((c.icd10 ?? []).join(', '))}</p>${c.icd10Note ? `<p class="fine">${esc(c.icd10Note)}</p>` : ''}<p><b>Происхождение:</b> ${esc(c.origin)}</p><p><b>Локализация:</b> ${esc(c.location)}</p></div><div class="panel"><h2 id="molecular" tabindex="-1">2. Молекулярные паттерны</h2><p>${esc(c.molecular).split('; ').join(' · ')}</p>${c.id === 'c090' ? '<p class="fine"><a href="./carcinogenesis.html#knudson">Гипотеза двух ударов Кнудсона</a></p>' : ''}${c.id === 'c001' ? '<p class="fine"><a href="./carcinogenesis.html#clonal-resistance">Клональная эволюция и резистентность</a></p>' : ''}</div><div class="panel"><h2>3. Диагностика</h2><p>${esc(c.diagnostics)}</p>${cardImagingLinks(c.id)}${['c085','c086','c087','c088','c089','c090','c091','c092','c093','c094'].includes(c.id) ? '<p class="fine"><a href="./learning-library.html#topic-8">Справочник методов диагностики ЗНО</a></p>' : ''}</div><div class="panel"><h2>4. Онкомаркеры${c.markers.includes('продукция:')? ' и гормональная продукция':''}</h2><p>${esc(c.markers)}</p>${cardMarkerLinks(c.id)}</div>${c.id === 'c038' ? `<div class="panel"><h2>Стадирование · AJCC 9</h2><p>Версия 9 действует с 1 января 2025 года. При использовании AJCC 8 указывайте версию рядом со стадией. IVA по AJCC 8 означала T4 или N3 при M0. В AJCC 9 при M0 эти категории входят в стадию III, а IVA и IVB относятся только к M1.</p><p>${treatmentSource('https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/staging.html', 'Группы стадий AJCC 9 · ACS')} · ${treatmentSource('https://www.facs.org/quality-programs/cancer-programs/education/ajcc-protocol-webinar-on-version-9-staging-system-for-nasopharynx-cancer/', 'Версия и дата вступления в силу · ACS/AJCC')}</p></div>` : ''}${c.id === 'c005' ? `<p class="fine"><a href="#card/c044">Отдельная карточка аденокарциномы прямой кишки</a></p>` : ''}${renderStagingOverview(c.stageOverview)}${NON_TNM_CARD_INFO[c.id] ? renderNonTnmTreatment(c) : `<div class="panel"><h2>5. ${esc(c.treatmentHeading ?? 'Лечение по стадиям')}${stagingData.other[c.id] === 'Lugano' ? ' · Lugano' : c.id === 'c041' ? ' · FIGO' : ''}</h2><div class="tabs">${(CARD_STAGES[c.id] ?? STAGES).map(s=>`<button class="tab ${state.stage===s?'selected':''}" data-stage="${s}" aria-pressed="${state.stage===s}" onclick="setStage('${s}')">${s}</button>`).join('')}</div>${c.stageTreatmentNote ? `<p class="fine">${esc(c.stageTreatmentNote)}</p>` : ''}
-${stagingData.other[c.id] === 'Lugano' ? `<p class="fine">Распространённость определяют по Lugano. При выборе терапии дополнительно учитывают гистотип, объём поражения и факторы риска. ${treatmentSource('https://www.ncbi.nlm.nih.gov/books/NBK66038/table/CDR0000062675__176/', 'Критерии Lugano')}</p>` : ''}<p id="stageContent" aria-live="polite"><b>${state.stage}:</b> ${esc(c[state.stage])}</p>${renderStageSituations(c.stageSituations?.[state.stage])}${cardTakeaway(c, state.stage)}${stageExtras(c)}<p class="fine">${c.treatmentHeading ? 'Категории лечения приведены укрупнённо.' : 'Стадии приведены укрупнённо.'} Реальная тактика определяется гистотипом, подстадией, биомаркерами, резектабельностью, функциональным статусом и линией терапии.</p></div>`}${relatedCardLinks(c)}<div class="notice"><b>Статус:</b> редакционный черновик. Независимая медицинская проверка не проведена.</div>${c.references?.length ? `<div class="sources">Источники по нозологии: ${c.references.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</div>` : ''}<div class="sources">Источники для проверки: ${sources.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</div>`,'catalog')}
+function card(){const c=DATA.find(x=>x.id===state.card);if(!c)return shell('Карточка не найдена','<p>Выберите нозологию в каталоге.</p>','catalog');const f=favs().includes(c.id);return shell(esc(c.title),`<div class="eyebrow">Карточка №${String(c.number).padStart(3,'0')} · ${esc(c.group)}</div><div class="actions">${btn(f?'★ В избранном':'☆ В избранное',`toggleFav('${c.id}')`)}${btn('Сохранить PDF','window.print()','secondary')}${stagingCardLink(c.id)}${c.id === 'c029' ? '<a class="btn secondary" href="#scales/r2iss">Рассчитать R2-ISS</a>' : ''}${c.id === 'c009' ? '<a class="btn secondary" href="#calculators/albi">Рассчитать ALBI</a>' : ''}${['c026','c027','c028','c056','c081'].includes(c.id) ? '<a class="btn secondary" href="#scales/deauville">Deauville / Lugano</a>' : ''}</div><div class="panel"><h2>1. Гистотип и локализация</h2><p><b>МКБ‑10:</b> ${esc((c.icd10 ?? []).join(', '))}</p>${c.icd10Note ? `<p class="fine">${esc(c.icd10Note)}</p>` : ''}<p><b>Происхождение:</b> ${esc(c.origin)}</p><p><b>Локализация:</b> ${esc(c.location)}</p></div><div class="panel"><h2 id="molecular" tabindex="-1">2. Молекулярные паттерны</h2><p>${esc(c.molecular).split('; ').join(' · ')}</p>${c.id === 'c090' ? '<p class="fine"><a href="./carcinogenesis.html#knudson">Гипотеза двух ударов Кнудсона</a></p>' : ''}${c.id === 'c001' ? '<p class="fine"><a href="./carcinogenesis.html#clonal-resistance">Клональная эволюция и резистентность</a></p>' : ''}</div><div class="panel"><h2>3. Диагностика</h2><p>${esc(c.diagnostics)}</p>${cardImagingLinks(c.id)}${['c085','c086','c087','c088','c089','c090','c091','c092','c093','c094'].includes(c.id) ? '<p class="fine"><a href="./learning-library.html#topic-8">Справочник методов диагностики ЗНО</a></p>' : ''}</div><div class="panel"><h2>4. Онкомаркеры${c.markers.includes('продукция:')? ' и гормональная продукция':''}</h2><p>${esc(c.markers)}</p>${cardMarkerLinks(c.id)}</div>${c.id === 'c038' ? `<div class="panel"><h2>Стадирование · AJCC 9</h2><p>Версия 9 действует с 1 января 2025 года. При использовании AJCC 8 указывайте версию рядом со стадией. IVA по AJCC 8 означала T4 или N3 при M0. В AJCC 9 при M0 эти категории входят в стадию III, а IVA и IVB относятся только к M1.</p><p>${treatmentSource('https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/staging.html', 'Группы стадий AJCC 9 · ACS')} · ${treatmentSource('https://www.facs.org/quality-programs/cancer-programs/education/ajcc-protocol-webinar-on-version-9-staging-system-for-nasopharynx-cancer/', 'Версия и дата вступления в силу · ACS/AJCC')}</p></div>` : ''}${c.id === 'c005' ? `<p class="fine"><a href="#card/c044">Отдельная карточка аденокарциномы прямой кишки</a></p>` : ''}${renderStagingOverview(c.stageOverview)}${NON_TNM_CARD_INFO[c.id] ? renderNonTnmTreatment(c) : `<div class="panel"><h2>5. ${esc(c.treatmentHeading ?? 'Лечение по стадиям')}${stagingData.other[c.id] === 'Lugano' ? ' · Lugano' : c.id === 'c041' ? ' · FIGO' : ''}</h2><div class="tabs">${(CARD_STAGES[c.id] ?? STAGES).map(s=>`<button class="tab ${state.stage===s?'selected':''}" data-stage="${s}" aria-pressed="${state.stage===s}" onclick="setStage('${s}')">${s}</button>`).join('')}</div>${c.stageTreatmentNote ? `<p class="fine"${stagingData.other[c.id] && !c.stageOverview ? ' id="card-staging" tabindex="-1"' : ''}>${esc(c.stageTreatmentNote)}</p>` : ''}
+${stagingData.other[c.id] === 'Lugano' ? `<p class="fine"${c.stageOverview ? '' : ' id="card-staging" tabindex="-1"'}>Распространённость определяют по Lugano. При выборе терапии дополнительно учитывают гистотип, объём поражения и факторы риска. ${treatmentSource('https://www.ncbi.nlm.nih.gov/books/NBK66038/table/CDR0000062675__176/', 'Критерии Lugano')}</p>` : ''}<p id="stageContent" aria-live="polite"><b>${state.stage}:</b> ${esc(c[state.stage])}</p>${renderStageSituations(c.stageSituations?.[state.stage])}${cardTakeaway(c, state.stage)}${stageExtras(c)}<p class="fine">${c.treatmentHeading ? 'Категории лечения приведены укрупнённо.' : 'Стадии приведены укрупнённо.'} Реальная тактика определяется гистотипом, подстадией, биомаркерами, резектабельностью, функциональным статусом и линией терапии.</p></div>`}${relatedCardLinks(c)}<div class="notice"><b>Статус:</b> редакционный черновик. Независимая медицинская проверка не проведена.</div>${c.references?.length ? `<div class="sources">Источники по нозологии: ${c.references.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</div>` : ''}<div class="sources">Источники для проверки: ${sources.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</div>`,'catalog')}
 
 // Редакционные примеры режимов. Не использовать как индивидуальные назначения.
 const STAGES = ['I', 'II', 'III', 'IV'];
@@ -652,13 +652,19 @@ const STAGE_MNEMONICS={
  c003:{I:"Отобранные T1–2N0: операция → платина + этопозид.",II:"Платина + этопозид + ЛТ.",III:"Платина + этопозид + ЛТ.",IV:"Платина + этопозид + иммунопрепарат."},
  c004:{I:"HR+: эндокринотерапия; HER2+: таксан + анти-HER2; при риске — таксан + алкилирующий.",II:"HER2+: таксан + платина + двойная анти-HER2; TNBC: таксан + платина + PD-1 → антрациклин + алкилирующий.",III:"Неоадъювантно: HER2+ — таксан + платина + анти-HER2; TNBC — таксан + платина + PD-1 → антрациклин + алкилирующий.",IV:"HR+: эндокринотерапия + CDK4/6; HER2+: анти-HER2; TNBC — терапия по PD-L1/BRCA."},
  c005:{I:"Резекция; цитостатики обычно не нужны.",II:"Резекция; при высоком риске — фторпиримидин ± платина.",III:"Фторпиримидин + платина (FOLFOX/CAPOX).",IV:"Фторпиримидин + иринотекан/платина ± анти-VEGF/анти-EGFR по биомаркерам."},
- c006:{I:"Эндоскопическая резекция / гастрэктомия; ХТ не всем.",II:"Антиметаболит + платина + таксан (FLOT) → операция → FLOT.",III:"Антиметаболит + платина + таксан (FLOT) → операция → FLOT при резектабельности.",IV:"Фторпиримидин + платина ± иммунопрепарат/анти-HER2 по биомаркерам."},
+ c006:{I:"Эндоскопическая резекция / гастрэктомия; ХТ не всем.",II:"Резектабельная опухоль: периоперационный FLOT с дурвалумабом по показаниям → гастрэктомия с D2 на хирургическом этапе.",III:"Резектабельная опухоль: периоперационный FLOT с дурвалумабом по показаниям и операция. При нерезектабельности — системная терапия с повторной оценкой.",IV:"Фторпиримидин + платина ± иммунопрепарат/анти-HER2 по биомаркерам."},
  c007:{I:"Эндоскопическая резекция / эзофагэктомия.",II:"Аденокарцинома: антиметаболит + платина + таксан (FLOT); плоскоклеточный — отдельная ХЛТ.",III:"Аденокарцинома: FLOT → операция; плоскоклеточный — ХЛТ ± операция.",IV:"Платина + фторпиримидин ± иммунопрепарат по гистотипу/биомаркерам."},
  c008:{I:"Резекция → фторпиримидин + платина + иринотекан (mFOLFIRINOX) у отобранных.",II:"Резекция → фторпиримидин + платина + иринотекан (mFOLFIRINOX) у отобранных.",III:"Системная терапия (фторпиримидин + платина + иринотекан либо гемцитабин + таксан) → повторная оценка.",IV:"Фторпиримидин + платина + иринотекан либо гемцитабин + таксан."},
  c009:{I:"Резекция / трансплантация / абляция; ориентир — BCLC.",II:"Резекция / трансплантация или локорегионарное лечение по BCLC.",III:"Локорегионарное лечение либо PD-L1 + анти-VEGF при нерезектабельности.",IV:"PD-L1 + анти-VEGF либо другие системные режимы по показаниям."}
 };
 
 const REMAINING_MNEMONICS={
+  c041: {
+    I: 'Типичная ГТН низкого риска — монохимиотерапия. Локализованные PSTT/ETT — преимущественно операция.',
+    II: 'При распространении в пределах половых органов лечение типичной ГТН зависит от балла риска. PSTT/ETT ведут по отдельному алгоритму.',
+    III: 'Лёгкие или узлы ниже диафрагмы. Выбор ХТ при типичной ГТН зависит от балла риска и дополнительных факторов при 5–6 баллах.',
+    IV: 'При типичной ГТН — многокомпонентная ХТ в экспертном центре. При ультравысоком риске оценить необходимость индукции.',
+  },
   "c010": {
     "I": "Резекция по локализации при R0.",
     "II": "Резекция + адъювантный фторпиримидин при показаниях.",
@@ -2409,8 +2415,14 @@ const searchIndex = new Map(DATA.map(c => {
 
 function findCards(query, group = 'Все') {
   const terms = normalizeRegimenSearch(query).split(' ').filter(Boolean);
-  return DATA.filter(c => (group === 'Все' || c.group === group) &&
+  const matches = DATA.filter(c => (group === 'Все' || c.group === group) &&
     terms.every(term => searchIndex.get(c.id).includes(term)));
+  if (!terms.length) return matches;
+  const exactTitleOrAlias = card => {
+    const names = normalizeRegimenSearch([card.title, card.id, CARD_SEARCH_ALIASES[card.id]].join(' ')).split(' ');
+    return terms.every(term => names.includes(term));
+  };
+  return [...matches.filter(exactTitleOrAlias), ...matches.filter(card => !exactTitleOrAlias(card))];
 }
 
 const STAGE_DRUG_NOTES = {
@@ -3623,7 +3635,7 @@ function renderDrugContent(id, stage, intro) {
 
 function renderSurgeryContent(surgery) {
   const algorithm = SURGICAL_ALGORITHMS.find(item => item.cards.includes(state.card));
-  const algorithmLink = algorithm ? '#surgery/' + algorithm.id + '/' + state.card + '/' + state.stage : null;
+  const algorithmLink = algorithm ? '#surgery/' + algorithm.id + '/' + state.card + '/' + encodeURIComponent(state.stage) : null;
   return `<div class="notice" style="margin:10px 0">
     ${surgery?.procedure ? `<p>${esc(surgery.procedure)}</p>
       ${surgery.limits ? `<p><b>Ограничения и противопоказания.</b> ${esc(surgery.limits)}</p>` : ''}`
@@ -3648,6 +3660,7 @@ function renderTreatmentTabs(drugContent, surgeryContent) {
 function setTreatmentTab(t) {
   if (!['drugs', 'surgery'].includes(t)) return;
   state.treatmentTab = t;
+  updateTreatmentLink();
   render();
   $(`[data-treatment="${t}"]`)?.focus({preventScroll: true});
 }
@@ -3655,9 +3668,16 @@ function setTreatmentTab(t) {
 function setStage(s) {
   if (!(CARD_STAGES[state.card] ?? STAGES).includes(s)) return;
   state.stage = s;
+  updateTreatmentLink();
   render();
   $(`[data-stage="${s}"]`)?.focus({preventScroll: true});
 }
+function updateTreatmentLink() {
+  const stage = NON_TNM_CARD_INFO[state.card] ? 'I' : state.stage;
+  const suffix = state.treatmentTab === 'surgery' ? '/surgery' : '';
+  history.replaceState(history.state, '', '#card/' + state.card + '/' + encodeURIComponent(stage) + suffix);
+}
+
 const stagingData = window.ONCO_STAGING ?? {entries: [], other: {}};
 const stagingEntries = new Map(stagingData.entries.map(entry => [entry.id, entry]));
 const stagingByCard = new Map(DATA.map(card => [
@@ -3674,19 +3694,19 @@ function stagingCardLink(id) {
   if (card?.stageOverview?.sections) return `<a class="btn secondary" href="#card/${esc(id)}/staging">Критерии стадирования</a>`;
   const entries = stagingByCard.get(id);
   if (entries?.length) return `<a class="btn secondary" href="#tnm/${esc(entries.length === 1 ? entries[0].id : id)}">Открыть стадирование</a>`;
-  return card?.stageOverview ? `<a class="btn secondary" href="#card/${esc(id)}/staging">Открыть стадирование</a>` : '';
+  return stagingData.other[id] ? `<a class="btn secondary" href="#card/${esc(id)}/staging">Открыть стадирование</a>` : '';
 }
 
 function stagingResults(query = '', group = 'Все') {
   const terms = normalizeSearch(query.replace(/(^|\s)с(?=\d)/gi, '$1c')).split(' ').filter(Boolean);
-  const cards = DATA.filter(card => (stagingNames.has(card.id) || card.stageOverview) &&
+  const cards = DATA.filter(card => (stagingNames.has(card.id) || stagingData.other[card.id]) &&
     (group === 'Все' || card.group === group) &&
     terms.every(term => normalizeSearch([stagingNames.get(card.id), card.id, card.title, ...card.icd10, CARD_SEARCH_ALIASES[card.id], card.stageOverview?.title, stagingData.other[card.id]].join(' ')).includes(term)));
   if (!cards.length) return '<p class="panel muted" role="status">Ничего не найдено.</p>';
   return cards.map(card => {
     const entries = stagingByCard.get(card.id);
     const target = entries.length === 1 ? entries[0].id : card.id;
-    const editions = entries.length === 1 ? entries[0].edition : entries.length ? 'Две ветки по HPV-статусу' : stagingData.other[card.id];
+    const editions = entries.length === 1 ? entries[0].edition : entries.length ? entries.map(entry => entry.edition).join(' / ') : stagingData.other[card.id];
     const href = entries.length ? '#tnm/' + target : '#card/' + card.id + '/staging';
     return `<a class="item staging-result" href="${esc(href)}">
       <span><strong>${esc(card.title)}</strong><small>${esc(card.icd10.join(', '))} · ${esc(editions)}</small></span>
@@ -3737,7 +3757,7 @@ function tnmPage() {
     <div id="stagingResults">${stagingResults()}</div>
     <details class="marker-entry"><summary>Другие системы стадирования и оценки риска</summary>
       <div class="marker-detail">${DATA.filter(card => stagingData.other[card.id]).map(card =>
-        `<p><a href="#card/${esc(card.id)}${card.stageOverview ? '/staging' : ''}">${esc(card.title)}</a> · ${esc(stagingData.other[card.id])}</p>`).join('')}</div></details>
+        `<p><a href="#card/${esc(card.id)}/staging">${esc(card.title)}</a> · ${esc(stagingData.other[card.id])}</p>`).join('')}</div></details>
     <p class="fine"><a href="https://www.facs.org/quality-programs/cancer-programs/american-joint-committee-on-cancer/version-9/" target="_blank" rel="noopener">Редакции AJCC</a> ·
     <a href="https://www.uicc.org/what-we-do/sharing-knowledge/tnm/publications-and-resources" target="_blank" rel="noopener">Редакции и исправления UICC</a></p>`);
 }
@@ -3749,7 +3769,7 @@ ${calcBox('Карбоплатин (Calvert)','cal',[['auc','Целевая AUC',
 ${calcBox('CKD-EPI 2021 — рСКФ','ckdepi',[['age','Возраст, лет','60'],['scr','Креатинин, мкмоль/л (IDMS)','90'],['height','Рост, см (для абсолютной рСКФ)','170'],['weight','Масса, кг (для абсолютной рСКФ)','70']],'Расчёт для взрослых ≥18 лет: CKD-EPI 2021 без расового коэффициента. Основной результат — мл/мин/1,73 м²; при заполнении роста и массы дополнительно рассчитывается абсолютная рСКФ (мл/мин) по Mosteller. При нестабильном креатинине, саркопении и пограничных решениях оценка может быть неточной; рассмотрите цистатин C и/или измеренную СКФ. Для дозирования проверяйте инструкцию препарата: некоторые пороги основаны на CrCl по Cockcroft–Gault. Для карбоплатина предпочтительна измеренная СКФ.',[['sex','Пол','Мужской','Женский']])}
 ${calcBox('ALBI · функция печени','albi',[['bilirubin','Общий билирубин, мкмоль/л','20'],['albumin','Альбумин, г/л','40']],'ALBI = 0,66 × log₁₀(билирубин) − 0,085 × альбумин. Класс 1 ≤ −2,60; класс 2 > −2,60 и ≤ −1,39; класс 3 > −1,39. Оценивает резерв печени при ГЦР. Для выбора тактики дополнительно учитывают распространённость опухоли и клинические данные.',[],['Johnson и соавт. · исходная формула','https://pubmed.ncbi.nlm.nih.gov/25512453/'])}
 ${calcBox('Индекс массы тела','bmi',[['bh','Рост, см','170'],['bw','Масса, кг','70']],'ИМТ = кг / м².')}
-${calcBox('Абсолютное число нейтрофилов','anc',[['wbc','Лейкоциты, ×10⁹/л','4.2'],['neu','Нейтрофилы, %','55'],['bands','Палочкоядерные, % (если отдельно)','0']],'ANC = WBC × (% нейтрофилов + % палочкоядерных)/100. Не прибавлять палочкоядерные дважды.')}
+${calcBox('Абсолютное число нейтрофилов','anc',[['wbc','Лейкоциты, ×10⁹/л','4.2'],['neu','Нейтрофилы, %','55'],['bands','Палочкоядерные, % (если указаны отдельно)','0']],'ANC = WBC × (% нейтрофилов + % палочкоядерных)/100. Не прибавлять палочкоядерные дважды.')}
 ${calcBox('Скорректированный кальций','ca',[['cat','Общий кальций, ммоль/л','2.1'],['alb','Альбумин, г/л','32']],'Ca скорр. = Ca + 0,02 × (40 − альбумин). При тяжёлых состояниях предпочтителен ионизированный кальций.')}
 ${calcBox('QTc по Fridericia','qtc',[['qt','QT, мс','380'],['rr','RR, мс','850']],'QTcF = QT / ∛(RR в секундах). Оценивать с ЭКГ и клиническим контекстом.')}
 ${calcBox('RECIST 1.1 · ответ по измерениям', 'recist', [
@@ -3762,7 +3782,7 @@ ${calcBox('RECIST 1.1 · ответ по измерениям', 'recist', [
 </div>
 ${anthracyclinePanel()}`)}
 function calcBox(title,id,fields,note,selects=[],source){return `<div class="panel" id="calculators-${id}" tabindex="-1"><h2>${title}</h2>${fields.map(([k,label,ph])=>`<label class="field">${label}<input type="number" step="any" data-calc="${id}" id="${id}_${k}" placeholder="${ph}" oninput="calculate('${id}')"></label>`).join('')}${selects.map(([k,label,...opts])=>`<label class="field">${label}<select id="${id}_${k}" onchange="calculate('${id}')">${opts.map((v,i)=>`<option value="${i}">${v}</option>`).join('')}</select></label>`).join('')}<div class="result" id="res_${id}" role="status">Введите значения</div><p class="fine">${note}</p>${source ? `<p class="fine">${treatmentSource(source[1], source[0])}</p>` : ''}</div>`}
-function calculate(id){const v=k=>{let s=$(`#${id}_${k}`)?.value;return s===''||s==null?NaN:Number(s)};const valid=(...a)=>a.every(x=>Number.isFinite(x)&&x>=0);let out='Проверьте введённые значения';const f=(x,d=2)=>x.toLocaleString('ru-RU',{maximumFractionDigits:d,minimumFractionDigits:d});if (id === 'albi') {
+function calculate(id){const v=k=>{let s=$(`#${id}_${k}`)?.value;return s===''||s==null?NaN:Number(s)};const bands = () => $('#anc_bands').validity.badInput ? NaN : v('bands') || 0;const valid=(...a)=>a.every(x=>Number.isFinite(x)&&x>=0);let out='Проверьте введённые значения';const f=(x,d=2)=>x.toLocaleString('ru-RU',{maximumFractionDigits:d,minimumFractionDigits:d});if (id === 'albi') {
   const bilirubin = v('bilirubin');
   const albumin = v('albumin');
   if (valid(bilirubin, albumin) && bilirubin > 0 && albumin > 0) {
@@ -3770,7 +3790,7 @@ function calculate(id){const v=k=>{let s=$(`#${id}_${k}`)?.value;return s===''||
     const grade = score <= -2.60 ? 1 : score <= -1.39 ? 2 : 3;
     out = f(score, 3) + ' · ALBI ' + grade;
   }
-}if(id==='bsa'&&valid(v('h'),v('w'))&&v('h')>0&&v('w')>0)out=f(Math.sqrt(v('h')*v('w')/3600),3)+' м²';if(id==='cal'&&valid(v('auc'),v('gfr'))&&v('auc')>0&&v('gfr')>0&&v('gfr')<=250)out=f(v('auc')*(v('gfr')+25),0)+' мг (расчёт, не назначение)';if(id==='ckdepi'&&valid(v('age'),v('scr'))&&v('age')>=18&&v('age')<=120&&v('scr')>0){const female=v('sex')===1,creat=v('scr')/88.4,k=female?0.7:0.9,alpha=female?-0.241:-0.302,ratio=creat/k;const egfr=142*Math.pow(Math.min(ratio,1),alpha)*Math.pow(Math.max(ratio,1),-1.2)*Math.pow(0.9938,v('age'))*(female?1.012:1);out=f(egfr,1)+' мл/мин/1,73 м²';if(valid(v('height'),v('weight'))&&v('height')>0&&v('weight')>0){const bsa=Math.sqrt(v('height')*v('weight')/3600);out+=' · абсолютная рСКФ '+f(egfr*bsa/1.73,1)+' мл/мин'}}if(id==='bmi'&&valid(v('bh'),v('bw'))&&v('bh')>0&&v('bw')>0)out=f(v('bw')/((v('bh')/100)**2),1)+' кг/м²';if(id==='anc'&&valid(v('wbc'),v('neu'),v('bands'))&&v('neu')+v('bands')<=100)out=f(v('wbc')*(v('neu')+v('bands'))/100,2)+' ×10⁹/л';if(id==='ca'&&valid(v('cat'),v('alb')))out=f(v('cat')+.02*(40-v('alb')),2)+' ммоль/л';if(id==='qtc'&&valid(v('qt'),v('rr'))&&v('rr')>0)out=f(v('qt')/Math.cbrt(v('rr')/1000),0)+' мс';if (id === 'recist') out = recistInterpretation(v('base'), v('nadir'), v('current'), v('newlesion') === 1, f);$(`#res_${id}`).textContent=out}
+}if(id==='bsa'&&valid(v('h'),v('w'))&&v('h')>0&&v('w')>0)out=f(Math.sqrt(v('h')*v('w')/3600),3)+' м²';if(id==='cal'&&valid(v('auc'),v('gfr'))&&v('auc')>0&&v('gfr')>0&&v('gfr')<=250)out=f(v('auc')*(v('gfr')+25),0)+' мг (расчёт, не назначение)';if(id==='ckdepi'&&valid(v('age'),v('scr'))&&v('age')>=18&&v('age')<=120&&v('scr')>0){const female=v('sex')===1,creat=v('scr')/88.4,k=female?0.7:0.9,alpha=female?-0.241:-0.302,ratio=creat/k;const egfr=142*Math.pow(Math.min(ratio,1),alpha)*Math.pow(Math.max(ratio,1),-1.2)*Math.pow(0.9938,v('age'))*(female?1.012:1);out=f(egfr,1)+' мл/мин/1,73 м²';if(valid(v('height'),v('weight'))&&v('height')>0&&v('weight')>0){const bsa=Math.sqrt(v('height')*v('weight')/3600);out+=' · абсолютная рСКФ '+f(egfr*bsa/1.73,1)+' мл/мин'}}if(id==='bmi'&&valid(v('bh'),v('bw'))&&v('bh')>0&&v('bw')>0)out=f(v('bw')/((v('bh')/100)**2),1)+' кг/м²';if(id==='anc'&&valid(v('wbc'),v('neu'),bands())&&v('neu')+bands()<=100)out=f(v('wbc')*(v('neu')+bands())/100,2)+' ×10⁹/л';if(id==='ca'&&valid(v('cat'),v('alb')))out=f(v('cat')+.02*(40-v('alb')),2)+' ммоль/л';if(id==='qtc'&&valid(v('qt'),v('rr'))&&v('rr')>0)out=f(v('qt')/Math.cbrt(v('rr')/1000),0)+' мс';if (id === 'recist') out = recistInterpretation(v('base'), v('nadir'), v('current'), v('newlesion') === 1, f);$(`#res_${id}`).textContent=out}
 function recistInterpretation(base, nadir, current, newLesion, format) {
   if (newLesion) return 'PD — прогрессирование по RECIST 1.1. Подтверждён новый опухолевый очаг.';
   if (![base, nadir, current].every(Number.isFinite) || base <= 0 || nadir < 0 || current < 0 || nadir > base) {
@@ -4727,6 +4747,26 @@ const SURGICAL_CARD_NOTES = [
 ];
 
 const SURGICAL_VIDEO_SUPPLEMENTS = {
+  c090: {
+    title: 'Энуклеация при ретинобластоме: миоконъюнктивальная техника',
+    note: 'Swathi Kaliki, LV Prasad Eye Institute. В учебной статье есть ссылка на операционную демонстрацию.',
+    url: 'https://cehjournal.org/articles/10.56920/cehj.330',
+  },
+  c094: {
+    title: 'Микрохирургическая резекция медуллобластомы задней черепной ямки',
+    note: 'Операционное видео к публикации. Показан затылочный межполушарный транстенториальный доступ в отдельном клиническом случае.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13726826/',
+  },
+  c095: {
+    title: 'Эндоскопическая межмышечная диссекция НЭО прямой кишки',
+    note: 'Видеоприложение к пилотному исследованию опухолей 10–20 мм. Выбор между эндоскопической, трансанальной и радикальной хирургией зависит от глубины, grade и статуса узлов.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11998635/',
+  },
+  c092: {
+    title: 'Торакоскопическая резекция нейробластомы с вовлечением грудных сосудов',
+    note: 'Supplementary Video 1 к открытой статье Journal of Minimal Access Surgery. Показан отдельный случай опухоли заднего средостения с охватом подключичных сосудов.',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11354942/',
+  },
   "c088": {
     "title": "Интраоперационное исследование края при эстезионейробластоме",
     "note": "Video S1 в открытой статье. Короткий фрагмент забора материала для замороженного среза.",
@@ -4952,7 +4992,7 @@ function supplementalSurgerySituations(card) {
   if (context) return context.contexts.map(([title, detail]) => [title, detail]);
   return (CARD_STAGES[card.id] ?? STAGES).map(stage => {
     const surgery = surgeryForStage(card, stage);
-    return [stageLabel(card, stage), surgery?.procedure ?? card[stage], surgery?.limits];
+    return [stageLabel(card, stage), surgery?.procedure ?? 'Роль хирургии для этой категории в справочнике пока не описана.', surgery?.limits];
   });
 }
 
@@ -4998,10 +5038,11 @@ function surgeryPage() {
   const algorithm = SURGICAL_ALGORITHMS.find(item => item.id === state.surgerySection);
   if (algorithm) {
     const returnCard = algorithm.cards.includes(state.surgeryOrigin) ? state.surgeryOrigin : null;
-    const stage = (CARD_STAGES[returnCard] ?? STAGES).includes(state.surgeryStage) ? state.surgeryStage : (CARD_STAGES[returnCard] ?? STAGES)[0];
+    const returnStages = NON_TNM_CARD_INFO[returnCard] ? ['I'] : CARD_STAGES[returnCard] ?? STAGES;
+    const stage = returnStages.includes(state.surgeryStage) ? state.surgeryStage : returnStages[0];
     const links = algorithm.cards.map(id => {
       const card = DATA.find(item => item.id === id);
-      const href = '#card/' + id + '/' + (id === returnCard ? stage : (CARD_STAGES[id] ?? STAGES)[0]) + '/surgery';
+      const href = '#card/' + id + '/' + encodeURIComponent(id === returnCard ? stage : NON_TNM_CARD_INFO[id] ? 'I' : (CARD_STAGES[id] ?? STAGES)[0]) + '/surgery';
       return '<a class="btn secondary" href="' + esc(href) + '">' + esc(card.title) + '</a>';
     }).join('');
     return shell(esc(algorithm.title), `

@@ -6,11 +6,11 @@
     lag: ['NEJM · RELATIVITY-047', 'https://doi.org/10.1056/NEJMoa2109970'],
     transfer: ['NCI · перенос Т-клеток', 'https://www.cancer.gov/about-cancer/treatment/types/immunotherapy/t-cell-transfer-therapy'],
     tcr: ['FDA · Tecelra', 'https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/tecelra'],
-    til: ['FDA · Amtagvi', 'https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/amtagvi'],
+    til: ['FDA · Amtagvi', 'https://www.fda.gov/vaccines-blood-biologics/approved-blood-products/amtagvi'],
     vaccine: ['NCI · терапевтические вакцины', 'https://www.cancer.gov/about-cancer/treatment/types/immunotherapy/cancer-treatment-vaccines'],
     virus: ['FDA · инструкция Imlygic', 'https://www.fda.gov/media/94129/download'],
     optim: ['JCO · OPTiM', 'https://doi.org/10.1200/JCO.2014.58.3377'],
-    bis: ['FDA · тарлатамаб', 'https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-tarlatamab-dlle-extensive-stage-small-cell-lung-cancer'],
+    bis: ['FDA · тарлатамаб', 'https://www.fda.gov/drugs/cancer-approvals/fda-grants-traditional-approval-tarlatamab-dlle-extensive-stage-small-cell-lung-cancer'],
   };
   // Each interaction lists its participating cells in the same order as the diagram.
   const layers = [

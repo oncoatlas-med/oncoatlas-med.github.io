@@ -78,7 +78,7 @@ async function main() {
       }
       assert.ok(await page.locator('.sources').getByRole('link', {name:card.references[0][0]}).isVisible());
       const staging = page.getByRole('link', {name:'Открыть стадирование'});
-      assert.equal(await staging.count(), stagingLinks[card.id] || card.stageOverview ? 1 : 0, card.id);
+      assert.equal(await staging.count(), 1, card.id);
       if (stagingLinks[card.id]) assert.equal(await staging.getAttribute('href'), '#tnm/' + stagingLinks[card.id]);
       if (card.stageOverview) {
         assert.equal(await staging.getAttribute('href'), '#card/' + card.id + '/staging');
@@ -113,6 +113,26 @@ async function main() {
         for (const [label] of situations) await page.getByText(label + '.', {exact:true}).waitFor();
       }
     }
+    await page.goto(home + '#tnm');
+    await page.locator('#stagingQuery').fill('c069');
+    await page.locator('#stagingResults a[href="#card/c069/staging"]').click();
+    await page.locator('#card-staging:focus').waitFor();
+
+    await page.goto(home + '#card/c006/III');
+    await page.locator('[data-treatment=surgery]').click();
+    await page.reload();
+    assert.equal(await page.locator('[data-stage=III]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('[data-treatment=surgery]').getAttribute('aria-pressed'), 'true');
+
+    await page.goto(home + '#calculators/anc');
+    await page.locator('#anc_wbc').fill('4.2');
+    await page.locator('#anc_neu').fill('55');
+    assert.match(await page.locator('#res_anc').innerText(), /^2,31/);
+    await page.locator('#anc_bands').fill('5');
+    assert.match(await page.locator('#res_anc').innerText(), /^2,52/);
+    await page.locator('#anc_bands').fill('50');
+    assert.match(await page.locator('#res_anc').innerText(), /Проверьте/);
+
     await page.goto(home + '#tnm/uveal');
     await page.getByText('Радужка · отдельные критерии T', {exact:true}).click();
     await page.getByText(/T1a ≤3 часовых секторов/).waitFor();
