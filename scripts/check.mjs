@@ -112,6 +112,8 @@ for (const row of data.regimenSearch) {
 }
 for (const row of data.coverage) {
   assert.ok(row.staging && row.searchable.includes(row.title.replaceAll('&', '&amp;')), row.id + ' missing staging entry');
+  assert.equal(row.surgicalPlans, row.stages, row.id + ' missing surgical guidance');
+  assert.equal(row.takeaways, row.stages, row.id + ' missing a dedicated takeaway');
   if (staging.other[row.id]) {
     assert.match(data.cardMarkup.find(view => view.id === row.id).html, /id="card-staging"/, row.id + ' missing staging target');
   }

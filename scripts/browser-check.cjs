@@ -133,6 +133,18 @@ async function main() {
     await page.locator('#anc_bands').fill('50');
     assert.match(await page.locator('#res_anc').innerText(), /Проверьте/);
 
+    await page.goto(home + '#card/c017/IV');
+    await page.getByText('IVA · радикальная цель.', {exact:true}).waitFor();
+    await page.getByText('IVB · отдалённые метастазы.', {exact:true}).waitFor();
+    await page.locator('.treatment-content:visible').getByText(/KEYNOTE-A18 — пембролизумаб/).waitFor();
+    await page.locator('.treatment-content:visible').getByText(/Тисотумаб ведотин — рецидивный/).waitFor();
+    await page.locator('[data-treatment=surgery]').click();
+    assert.match(await page.locator('.treatment-content:visible').innerText(), /При первичном IVA/);
+
+    await page.goto(home + '#card/c013/IV');
+    await page.getByText('IVA · cN1M0.', {exact:true}).waitFor();
+    await page.getByText('IVB · M1.', {exact:true}).waitFor();
+
     await page.goto(home + '#tnm/uveal');
     await page.getByText('Радужка · отдельные критерии T', {exact:true}).click();
     await page.getByText(/T1a ≤3 часовых секторов/).waitFor();
