@@ -98,7 +98,7 @@ const data = runInNewContext(app.replace(/\nstart\(\);\n$/, '\n') + `
       }));
     }),
     rows: DATA.map(c => (NON_TNM_CARD_INFO[c.id] ? ['I'] : CARD_STAGES[c.id] ?? STAGES).map(stage => ({
-      id: c.id, stage, protocols: regimensFor(c.id, stage)
+      id: c.id, stage, protocols: regimensFor(c.id, stage), drugNote: STAGE_DRUG_NOTES[c.id]?.[stage]
     })))
   })
 `, {document:{querySelectorAll() { return []; }}, window:{ONCO_CARDS:cards, ONCO_REGIMENS:additionalRegimens, ONCO_STAGING:staging, addEventListener() {}}});
@@ -162,6 +162,12 @@ for (const [id, groups] of Object.entries(additionalRegimens)) {
 for (const group of data.groups) {
   for (const id of Object.keys(group)) assert.ok(ids.includes(id), 'Unknown card in treatment data: ' + id);
 }
+for (const {id, stage, protocols, drugNote} of data.rows.flat()) {
+  if (!protocols.length) {
+    assert.ok(drugNote?.[0]?.trim(), id + ' missing drug treatment guidance at ' + stage);
+    assert.equal(new URL(drugNote[1]).protocol, 'https:', id + ' missing drug guidance source');
+  }
+}
 const protocols = new Set();
 let populated = 0;
 for (const row of data.rows.flat()) {
@@ -197,5 +203,14 @@ if (process.argv.includes('--coverage')) {
   for (const row of data.coverage) {
     console.log([row.id, row.title, row.stages, row.protocols, row.surgicalPlans, row.takeaways,
       row.algorithms.join(', '), row.videos.join(' | ')].join('\t'));
+  }
+}
+
+
+if (process.argv.includes('--drug-gaps')) {
+  console.log('id\tСтадия или ситуация\tЕсть пояснение\tПояснение\tИсточник');
+  for (const row of data.rows.flat().filter(row => !row.protocols.length)) {
+    const context = data.nonTnm.includes(row.id) ? 'Клинические ситуации' : row.stage;
+    console.log([row.id, context, row.drugNote ? 'да' : 'нет', ...(row.drugNote ?? ['', ''])].join('\t'));
   }
 }
