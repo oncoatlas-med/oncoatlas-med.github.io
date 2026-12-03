@@ -770,6 +770,46 @@
           "https://www.cancer.gov/types/urethral/hp/urethral-treatment-pdq"
         ]
       ]
+    },
+    {
+      "id": "rectal-net",
+      "title": "Нейроэндокринная опухоль прямой кишки",
+      "edition": "AJCC Version 9",
+      "url": "https://www.cap.org/wp-content/uploads/protocols/ColoRectal.NET_5.0.0.0.REL_CAPCP.pdf?download=true",
+      "cards": [
+        "c095"
+      ],
+      "t": "T1 — слизистая или подслизистая и ≤2 см. T2 — инвазия мышечной оболочки или размер >2 см. T3 — выход за мышечную оболочку в субсерозу или периректальную ткань. T4 — висцеральная брюшина или соседние органы.",
+      "n": "N0 — регионарных метастазов нет. N1 — есть регионарные метастазы.",
+      "m": "M0 — отдалённых метастазов нет. M1 — отдалённые метастазы.",
+      "groups": "I — T1N0/NXM0. IIA — T2N0M0. IIB — T3N0M0. IIIA — T4N0M0. IIIB — любое T при N1M0. IV — M1.",
+      "scope": "Для высокодифференцированных NET. Grade фиксируют отдельно от анатомической стадии.",
+      "references": [
+        [
+          "AJCC Version 9 · группы стадий, Taiwan Cancer Registry",
+          "https://twcr.tw/wp-content/uploads/2026/04/ajcc-v9-20260415.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "appendiceal-net",
+      "title": "Нейроэндокринная опухоль аппендикса",
+      "edition": "AJCC Version 9",
+      "url": "https://www.cap.org/wp-content/uploads/2026/07/Appendix.NET_5.0.0.0.REL_CAPCP.pdf?download=true",
+      "cards": [
+        "c096"
+      ],
+      "t": "T1 — ≤2 см. T2 — >2–4 см. T3 — >4 см или инвазия субсерозы/мезоаппендикса. T4 — висцеральная брюшина или соседние органы.",
+      "n": "N0 — регионарных метастазов нет. N1 — есть регионарные метастазы.",
+      "m": "M0 — отдалённых метастазов нет. M1 — отдалённые метастазы.",
+      "groups": "I — T1N0M0 или T1NXM0. II — T2N0M0, T2NXM0 или T3N0M0. III — T4N0M0 либо любое T при N1M0. IV — M1.",
+      "scope": "Для высокодифференцированных NET. Grade фиксируют отдельно от анатомической стадии.",
+      "references": [
+        [
+          "AJCC Version 9 · группы стадий, Taiwan Cancer Registry",
+          "https://twcr.tw/wp-content/uploads/2026/04/ajcc-v9-20260415.pdf"
+        ]
+      ]
     }
   ],
   "other": {
@@ -798,6 +838,7 @@
     "c091": "Нефробластома · COG / SIOP-RTSG",
     "c092": "Нейробластома · INRGSS / COG 2021",
     "c093": "Рабдомиосаркома · COG / IRS / EpSSG",
-    "c094": "Медуллобластома · WHO CNS5 / M-статус"
+    "c094": "Медуллобластома · WHO CNS5 / M-статус",
+    "c097": "TNM первичной локализации · лечебные ситуации"
   }
 }

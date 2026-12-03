@@ -307,6 +307,9 @@ const SEARCH_TOOLS = [
 ];
 
 const CARD_SEARCH_ALIASES = {
+  c095: 'НЭО NET карциноид прямой кишки ректальная нейроэндокринная опухоль',
+  c096: 'НЭО NET карциноид аппендикса червеобразного отростка aNET',
+  c097: 'НЭК NEC GEP-NEC нейроэндокринный рак пищеварительной системы',
   "c088": "ONB esthesioneuroblastoma Kadish Hyams",
   "c089": "CUP рак неизвестной первичной локализации карцинома невыявленный первичный очаг",
   "c090": "RB1 retinoblastoma энуклеация ICRB",
@@ -530,8 +533,17 @@ function cardMarkerLinks(id) {
   return '<p class="fine">' + links.join(' · ') + '</p>';
 }
 
+function relatedCardLinks(card) {
+  if (!card.relatedCards?.length) return '';
+  const links = card.relatedCards.map(id => {
+    const related = DATA.find(item => item.id === id);
+    return related ? `<li><a href="#card/${esc(id)}">${esc(related.title)}</a></li>` : '';
+  });
+  return `<section class="panel"><h2>Связанные карточки</h2><ul>${links.join('')}</ul></section>`;
+}
+
 function card(){const c=DATA.find(x=>x.id===state.card);if(!c)return shell('Карточка не найдена','<p>Выберите нозологию в каталоге.</p>','catalog');const f=favs().includes(c.id);return shell(esc(c.title),`<div class="eyebrow">Карточка №${String(c.number).padStart(3,'0')} · ${esc(c.group)}</div><div class="actions">${btn(f?'★ В избранном':'☆ В избранное',`toggleFav('${c.id}')`)}${btn('Сохранить PDF','window.print()','secondary')}${stagingCardLink(c.id)}${c.id === 'c029' ? '<a class="btn secondary" href="#scales/r2iss">Рассчитать R2-ISS</a>' : ''}${c.id === 'c009' ? '<a class="btn secondary" href="#calculators/albi">Рассчитать ALBI</a>' : ''}${['c026','c027','c028','c056','c081'].includes(c.id) ? '<a class="btn secondary" href="#scales/deauville">Deauville / Lugano</a>' : ''}</div><div class="panel"><h2>1. Гистотип и локализация</h2><p><b>МКБ‑10:</b> ${esc((c.icd10 ?? []).join(', '))}</p>${c.icd10Note ? `<p class="fine">${esc(c.icd10Note)}</p>` : ''}<p><b>Происхождение:</b> ${esc(c.origin)}</p><p><b>Локализация:</b> ${esc(c.location)}</p></div><div class="panel"><h2 id="molecular" tabindex="-1">2. Молекулярные паттерны</h2><p>${esc(c.molecular).split('; ').join(' · ')}</p>${c.id === 'c090' ? '<p class="fine"><a href="./carcinogenesis.html#knudson">Гипотеза двух ударов Кнудсона</a></p>' : ''}${c.id === 'c001' ? '<p class="fine"><a href="./carcinogenesis.html#clonal-resistance">Клональная эволюция и резистентность</a></p>' : ''}</div><div class="panel"><h2>3. Диагностика</h2><p>${esc(c.diagnostics)}</p>${cardImagingLinks(c.id)}${['c085','c086','c087','c088','c089','c090','c091','c092','c093','c094'].includes(c.id) ? '<p class="fine"><a href="./learning-library.html#topic-8">Справочник методов диагностики ЗНО</a></p>' : ''}</div><div class="panel"><h2>4. Онкомаркеры${c.markers.includes('продукция:')? ' и гормональная продукция':''}</h2><p>${esc(c.markers)}</p>${cardMarkerLinks(c.id)}</div>${c.id === 'c038' ? `<div class="panel"><h2>Стадирование · AJCC 9</h2><p>Версия 9 действует с 1 января 2025 года. При использовании AJCC 8 указывайте версию рядом со стадией. IVA по AJCC 8 означала T4 или N3 при M0. В AJCC 9 при M0 эти категории входят в стадию III, а IVA и IVB относятся только к M1.</p><p>${treatmentSource('https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/staging.html', 'Группы стадий AJCC 9 · ACS')} · ${treatmentSource('https://www.facs.org/quality-programs/cancer-programs/education/ajcc-protocol-webinar-on-version-9-staging-system-for-nasopharynx-cancer/', 'Версия и дата вступления в силу · ACS/AJCC')}</p></div>` : ''}${c.id === 'c005' ? `<p class="fine"><a href="#card/c044">Отдельная карточка аденокарциномы прямой кишки</a></p>` : ''}${renderStagingOverview(c.stageOverview)}${NON_TNM_CARD_INFO[c.id] ? renderNonTnmTreatment(c) : `<div class="panel"><h2>5. ${esc(c.treatmentHeading ?? 'Лечение по стадиям')}${stagingData.other[c.id] === 'Lugano' ? ' · Lugano' : c.id === 'c041' ? ' · FIGO' : ''}</h2><div class="tabs">${(CARD_STAGES[c.id] ?? STAGES).map(s=>`<button class="tab ${state.stage===s?'selected':''}" data-stage="${s}" aria-pressed="${state.stage===s}" onclick="setStage('${s}')">${s}</button>`).join('')}</div>${c.stageTreatmentNote ? `<p class="fine">${esc(c.stageTreatmentNote)}</p>` : ''}
-${stagingData.other[c.id] === 'Lugano' ? `<p class="fine">Распространённость определяют по Lugano. При выборе терапии дополнительно учитывают гистотип, объём поражения и факторы риска. ${treatmentSource('https://www.ncbi.nlm.nih.gov/books/NBK66038/table/CDR0000062675__176/', 'Критерии Lugano')}</p>` : ''}<p id="stageContent" aria-live="polite"><b>${state.stage}:</b> ${esc(c[state.stage])}</p>${renderStageSituations(c.stageSituations?.[state.stage])}${cardTakeaway(c, state.stage)}${stageExtras(c)}<p class="fine">${c.treatmentHeading ? 'Категории лечения приведены укрупнённо.' : 'Стадии приведены укрупнённо.'} Реальная тактика определяется гистотипом, подстадией, биомаркерами, резектабельностью, функциональным статусом и линией терапии.</p></div>`}<div class="notice"><b>Статус:</b> редакционный черновик. Независимая медицинская проверка не проведена.</div>${c.references?.length ? `<div class="sources">Источники по нозологии: ${c.references.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</div>` : ''}<div class="sources">Источники для проверки: ${sources.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</div>`,'catalog')}
+${stagingData.other[c.id] === 'Lugano' ? `<p class="fine">Распространённость определяют по Lugano. При выборе терапии дополнительно учитывают гистотип, объём поражения и факторы риска. ${treatmentSource('https://www.ncbi.nlm.nih.gov/books/NBK66038/table/CDR0000062675__176/', 'Критерии Lugano')}</p>` : ''}<p id="stageContent" aria-live="polite"><b>${state.stage}:</b> ${esc(c[state.stage])}</p>${renderStageSituations(c.stageSituations?.[state.stage])}${cardTakeaway(c, state.stage)}${stageExtras(c)}<p class="fine">${c.treatmentHeading ? 'Категории лечения приведены укрупнённо.' : 'Стадии приведены укрупнённо.'} Реальная тактика определяется гистотипом, подстадией, биомаркерами, резектабельностью, функциональным статусом и линией терапии.</p></div>`}${relatedCardLinks(c)}<div class="notice"><b>Статус:</b> редакционный черновик. Независимая медицинская проверка не проведена.</div>${c.references?.length ? `<div class="sources">Источники по нозологии: ${c.references.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</div>` : ''}<div class="sources">Источники для проверки: ${sources.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</div>`,'catalog')}
 
 // Редакционные примеры режимов. Не использовать как индивидуальные назначения.
 const STAGES = ['I', 'II', 'III', 'IV'];
@@ -2830,6 +2842,72 @@ const STAGE_DRUG_NOTES = {
 };
 
 const STAGE_SURGERY = {
+  "c095": {
+    "I": {
+      "procedure": "При малой G1 без глубокой инвазии и подозрительных узлов выполнить специализированную эндоскопическую резекцию единым блоком. При остатке оценить рубец и возможность повторного удаления.",
+      "limits": "При размере 10–20 мм решение зависит от МРТ/эндоУЗИ, grade, инвазии и краёв.",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/jne.13309"
+    },
+    "II": {
+      "procedure": "При мышечной инвазии обсудить онкологическую резекцию с регионарной лимфодиссекцией.",
+      "limits": "Учитывать локализацию, результаты МРТ таза и функциональные последствия.",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/jne.13309"
+    },
+    "III": {
+      "procedure": "При резектабельных регионарных узлах рассмотреть радикальную резекцию в профильной команде.",
+      "limits": "Подтвердить M0 и оценить возможность R0.",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/jne.13309"
+    },
+    "IV": {
+      "procedure": "При диссеминации вмешательство обсуждают для контроля осложнений или при технической возможности локального контроля у отобранных пациентов.",
+      "limits": "Решение зависит от объёма метастазов и системной тактики.",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/jne.13309"
+    }
+  },
+  "c096": {
+    "I": {
+      "procedure": "После R0-аппендэктомии типичной опухоли низкого риска дополнительная операция обычно не требуется.",
+      "limits": "При R1 или сомнительной морфологии пересмотреть препарат на консилиуме.",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/jne.13332"
+    },
+    "II": {
+      "procedure": "При крупной опухоли обсудить правостороннюю гемиколэктомию с регионарной лимфодиссекцией.",
+      "limits": "Повышение T из-за глубины инвазии оценивают вместе с grade, размером и краями.",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/jne.13332"
+    },
+    "III": {
+      "procedure": "Рассмотреть онкологическую резекцию при подтверждённых регионарных метастазах или местной инвазии.",
+      "limits": "Перед расширением операции исключить диссеминацию по показаниям.",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/jne.13332"
+    },
+    "IV": {
+      "procedure": "Операцию обсуждают при осложнениях или достижимом локальном контроле у подходящих пациентов.",
+      "limits": "Данные для метастатической NET аппендикса ограничены.",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/jne.13332"
+    }
+  },
+  "c097": {
+    "Локализованная": {
+      "procedure": "Радикальная резекция возможна после полного стадирования у отобранных пациентов.",
+      "limits": "Учитывать локализацию, альтернативы и высокий риск системного рецидива.",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/jne.13249"
+    },
+    "Местнораспространённая": {
+      "procedure": "Сопоставить химиолучевое лечение и возможность R0-резекции на профильном консилиуме.",
+      "limits": "Учитывать ответ на системное лечение и морбидность операции.",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/jne.13249"
+    },
+    "Метастатическая": {
+      "procedure": "Операция возможна по показаниям при кровотечении, непроходимости и других осложнениях.",
+      "limits": "Основой лечения служит системная терапия.",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/jne.13249"
+    },
+    "Прогрессирование": {
+      "procedure": "При изолированном локальном прогрессировании обсудить локальный контроль, если он изменит течение или симптоматику.",
+      "limits": "При распространённом прогрессировании решение определяется системной тактикой.",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/jne.13249"
+    }
+  },
   "c088": {
     "Операбельная": {
       "procedure": "Эндоскопическая эндоназальная или комбинированная резекция по анатомии. Спланировать отрицательные края и реконструкцию основания черепа.",
@@ -4574,6 +4652,9 @@ const SURGICAL_ALGORITHMS = [
 ];
 
 const SURGICAL_CARD_NOTES = [
+  ['c095', 'Оцените размер, глубину, grade и регионарные узлы перед выбором локальной или радикальной резекции.', 'Размер, глубина, grade, лимфоваскулярная инвазия и края резекции.', '2026-12-03'],
+  ['c096', 'Начните с пересмотра гистологии после аппендэктомии и оценки показаний к расширению операции.', 'Размер, локализация в аппендиксе, глубина инвазии мезоаппендикса, grade и края.', '2026-12-03'],
+  ['c097', 'Выберите местную тактику после морфологического подтверждения и стадирования по первичной локализации.', 'Дифференцировка, мелко- или крупноклеточная морфология, Ki‑67, края и узлы. При смешанной опухоли опишите компоненты.', '2026-12-03'],
   ["c088", "Эндоскопическая эндоназальная или комбинированная резекция по анатомии. Спланировать отрицательные края и реконструкцию основания черепа.", "Указать Hyams, края, инвазию кости и твёрдой мозговой оболочки по материалу.", "2026-11-30"],
   ["c089", "Радикальное удаление одиночного метастаза рассматривают у отобранных больных после полного стадирования. Сравнить с радикальным облучением.", "Зафиксировать гистотип, ИГХ и материал, доступный для молекулярного исследования.", "2026-11-30"],
   ["c090", "Первичная энуклеация при далеко зашедшем одностороннем заболевании по решению офтальмоонколога. Избегать перфорации глаза, получить достаточный отрезок зрительного нерва.", "Указать распространение в хориоидею, склеру, постламинарный зрительный нерв и его пересечённый край.", "2026-11-30"],

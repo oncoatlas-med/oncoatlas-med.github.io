@@ -31,6 +31,10 @@ const contextualCards = ['c025', 'c029', 'c030', 'c031', 'c045', 'c046', 'c050',
 assert.deepEqual(ids, Array.from({length: cards.length}, (_, i) => 'c' + String(i + 1).padStart(3, '0')));
 assert.equal(new Set(cards.map(c => c.number)).size, cards.length);
 for (const card of cards) {
+  for (const id of card.relatedCards ?? []) {
+    assert.ok(id !== card.id && cards.find(related => related.id === id)?.relatedCards?.includes(card.id),
+      card.id + ' missing reciprocal link for ' + id);
+  }
   assert.ok(Array.isArray(card.icd10) && card.icd10.length, card.id + ' missing ICD-10 codes');
   assert.equal(new Set(card.icd10).size, card.icd10.length, card.id + ' duplicate ICD-10 code');
   for (const code of card.icd10) assert.match(code, /^C\d{2}(?:\.\d)?$/, card.id + ' invalid ICD-10 code');
@@ -79,7 +83,7 @@ const data = runInNewContext(app.replace(/\nstart\(\);\n$/, '\n') + `
       id: c.id, stage, protocols: regimensFor(c.id, stage)
     })))
   })
-`, {window:{ONCO_CARDS:cards, ONCO_REGIMENS:additionalRegimens, ONCO_STAGING:staging, addEventListener() {}}});
+`, {document:{querySelectorAll() { return []; }}, window:{ONCO_CARDS:cards, ONCO_REGIMENS:additionalRegimens, ONCO_STAGING:staging, addEventListener() {}}});
 assert.deepEqual([...data.nonTnm].sort(), contextualCards);
 for (const {id, title, code, global} of data.catalogSearch) {
   assert.ok(title && code && global, id + ' missing from search');
@@ -100,6 +104,9 @@ for (const {id, stage, tab, count, html} of data.cardMarkup) {
   assert.match(html, new RegExp('data-treatment="' + tab + '" aria-pressed="true"'), label);
   assert.doesNotMatch(html, />\s*(?:undefined|null)\s*</, label + ' missing content');
   assert.match(html, /Кратко для запоминания/, label + ' missing takeaway');
+  for (const related of cards.find(card => card.id === id).relatedCards ?? []) {
+    assert.ok(html.includes('href="#card/' + related + '"'), label + ' missing link to ' + related);
+  }
 }
 
 for (const [id, groups] of Object.entries(additionalRegimens)) {
