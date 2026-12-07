@@ -21,7 +21,7 @@ async function main() {
     await page.goto(home);
     const warning = page.getByRole('button', {name:'Закрыть предупреждение'});
     if (await warning.isVisible()) await warning.click();
-    await page.getByRole('button', {name:/Карточки ЗНО/}).click();
+    await page.locator('.tiles').getByRole('button', {name:/Виды ЗНО/}).click();
     await page.locator('#cardList .item').last().waitFor();
     assert.equal(await page.locator('#cardList .item').count(), cards.length);
     await page.locator('#find').fill('торипалимаб');

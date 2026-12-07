@@ -49,7 +49,7 @@ function start() {
 }
 window.addEventListener('hashchange',start);
 const btn=(label,fn,kind='')=>`<button class="btn ${kind}" onclick="${fn}">${label}</button>`;
-function shell(title,body,back='home'){return `<button class="back" onclick="view('${back}')">← ${back==='home'?'Главная':'Каталог'}</button><h1>${title}</h1>${body}`}
+function shell(title,body,back='home'){return `<button class="back" onclick="view('${back}')">← ${back==='home'?'Главная':'Виды ЗНО'}</button><h1>${title}</h1>${body}`}
 const TILE_ICONS = {
   home: '<path d="m3 10 9-7 9 7v11h-6v-7H9v7H3Z"/>',
   catalog: '<path d="M9 3.8c2-1.5 4.5-1.2 6.2.5 1.4 1.4 3.8.7 4.8 2.5 1 1.8-.4 3.3.6 5.2 1.2 2.4-.1 5.5-2.8 6.1-2.2.5-2.9 2.7-5.4 2.6-2.1-.1-3.1-1.7-5.4-1.7-2.6 0-4.2-2.4-3.6-4.8.5-2-1.2-3.6.4-5.6C5 7.2 7.2 7.4 9 3.8Z"/><circle cx="11.5" cy="8.8" r="1.15"/><circle cx="8.3" cy="14.6" r="1.3"/><circle cx="15.2" cy="13.8" r="1.15"/>',
@@ -66,7 +66,7 @@ function tileIcon(page) {
   return `<svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${TILE_ICONS[page]}</svg>`;
 }
 
-function home(){const tiles=[['Карточки ЗНО',`${DATA.length} нозологий: гистология, диагностика, лечение`,'catalog'],['TNM-справочник','Краткие критерии и версии классификаций','tnm'],['Калькуляторы','BSA, Calvert, CKD-EPI 2021, RECIST','calculators'],['Онкомаркеры','Показания и ограничения','markers'],['Шкалы','ECOG, Khorana, Child–Pugh, IMDC','scales'],['Источники','Рекомендации, журналы и базы исследований','sources'],['Схемы лечения','Лекарственные схемы и осложнения терапии','regimens'],['Хирургические алгоритмы','Основы онкохирургии и тактика по нозологиям','surgery']];return `<div class="intro"><h1>ОнкоАтлас</h1><p class="muted">Краткий клинический справочник по онкологии. Свободный доступ, без регистрации.</p></div><input class="search" aria-label="Поиск по справочнику" placeholder="Опухоль, схема, маркер, осложнение…" oninput="searchHome(this.value)"><div id="quickSearch" aria-live="polite"></div><div class="tiles">${tiles.map(([n,d,p])=>`<button class="tile" onclick="view('${p}')">${tileIcon(p)}<h3>${n}</h3><p>${d}</p></button>`).join('')}</div><div class="notice">Медицинский контент — справочная редакция, <b>не прошедшая независимую клиническую экспертизу</b>. Для назначения терапии используйте актуальные руководства и инструкции. Данные пациентов на сайт не вводите.</div>`}
+function home(){const tiles=[['Виды ЗНО',`${DATA.length} нозологий: гистология, диагностика, лечение`,'catalog'],['TNM-справочник','Краткие критерии и версии классификаций','tnm'],['Калькуляторы','BSA, Calvert, CKD-EPI 2021, RECIST','calculators'],['Онкомаркеры','Показания и ограничения','markers'],['Шкалы','ECOG, Khorana, Child–Pugh, IMDC','scales'],['Источники','Рекомендации, журналы и базы исследований','sources'],['Схемы лечения','Лекарственные схемы и осложнения терапии','regimens'],['Хирургические алгоритмы','Основы онкохирургии и тактика по нозологиям','surgery']];return `<div class="intro"><h1>ОнкоАтлас</h1><p class="muted">Краткий клинический справочник по онкологии. Свободный доступ, без регистрации.</p></div><input class="search" aria-label="Поиск по справочнику" placeholder="Опухоль, схема, маркер, осложнение…" oninput="searchHome(this.value)"><div id="quickSearch" aria-live="polite"></div><div class="tiles">${tiles.map(([n,d,p])=>`<button class="tile" onclick="view('${p}')">${tileIcon(p)}<h3>${n}</h3><p>${d}</p></button>`).join('')}</div><div class="notice">Медицинский контент — справочная редакция, <b>не прошедшая независимую клиническую экспертизу</b>. Для назначения терапии используйте актуальные руководства и инструкции. Данные пациентов на сайт не вводите.</div>`}
 const SEARCH_LIBRARY = [
   ['Фундаментальный канцерогенез · триггер и фиксация мутаций', './carcinogenesis.html#damage', 'повреждение ДНК репликация репарация кодон кодоны рамка считывания'],
   ['Фундаментальный канцерогенез · драйверы, аберрации и эпигенетика', './carcinogenesis.html#drivers', 'MSI dMMR микросателлитная нестабильность MLH1 драйвер хромосомные аберрации хромотрипсис эпигенетическая перестройка хроматин метилирование'],
@@ -389,7 +389,7 @@ function globalSearch(query) {
       .map((marker) => [marker.name, '#markers/' + MARKERS.indexOf(marker), marker.context])],
     ['Библиотека знаний', SEARCH_LIBRARY.filter(([title, , keywords]) => matches(title + ' ' + keywords))
       .map(([title, href]) => [title, href, 'Учебный материал'])],
-    ['Карточки ЗНО', findCards(query.replace(/(^|\s)с(?=\d)/gi, '$1c'))
+    ['Виды ЗНО', findCards(query.replace(/(^|\s)с(?=\d)/gi, '$1c'))
       .map(card => {
         const molecular = matches(card.molecular);
         return [card.title, '#card/' + card.id + (molecular ? '/molecular' : ''),
@@ -407,7 +407,7 @@ function globalSearch(query) {
 function searchHome(query) {
   $('#quickSearch').innerHTML = globalSearch(query);
 }
-function catalog(){return shell('Карточки ЗНО',`<div class="catalog-tools"><input class="search" id="find" aria-label="Поиск по каталогу" placeholder="Поиск по опухоли, гистотипу, биомаркеру или препарату…" oninput="listCards()"><select id="group" aria-label="Группа опухолей" onchange="listCards()">${groups.map(g=>`<option>${esc(g)}</option>`).join('')}</select></div><p class="muted" id="count" aria-live="polite"></p><div id="cardList"></div>`)}
+function catalog(){return shell('Виды ЗНО',`<div class="catalog-tools"><input class="search" id="find" aria-label="Поиск по каталогу" placeholder="Поиск по опухоли, гистотипу, биомаркеру или препарату…" oninput="listCards()"><select id="group" aria-label="Группа опухолей" onchange="listCards()">${groups.map(g=>`<option>${esc(g)}</option>`).join('')}</select></div><p class="muted" id="count" aria-live="polite"></p><div id="cardList"></div>`)}
 function listCards(){const q = $('#find').value, g = $('#group').value; const filtered = findCards(q, g);$('#count').textContent=`Найдено: ${filtered.length} из ${DATA.length}`;$('#cardList').innerHTML=filtered.map(c=>`<button class="item" onclick="view('card','${c.id}')"><span><strong>${esc(c.title)}</strong><small>${esc(c.group)} · № ${String(c.number).padStart(3,'0')}</small></span>→</button>`).join('')||'<div class="panel muted">Совпадений нет</div>'}
 const favkey = 'oncoatlas_favorites_v2';
 let sessionFavorites;
