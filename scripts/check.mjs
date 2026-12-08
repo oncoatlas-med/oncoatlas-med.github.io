@@ -27,7 +27,7 @@ for (const id of Object.keys(staging.other)) {
 assert.deepEqual([...stagedCards].sort(), cards.map(card => card.id));
 const stages = ['I', 'II', 'III', 'IV'];
 const ids = cards.map(c => c.id);
-const contextualCards = ['c025', 'c029', 'c030', 'c031', 'c045', 'c046', 'c050', 'c056', ...cards.filter(card => card.treatmentContexts).map(card => card.id)];
+const contextualCards = ['c025', 'c029', 'c030', 'c031', 'c046', 'c050', 'c056', ...cards.filter(card => card.treatmentContexts).map(card => card.id)];
 assert.deepEqual(ids, Array.from({length: cards.length}, (_, i) => 'c' + String(i + 1).padStart(3, '0')));
 assert.equal(new Set(cards.map(c => c.number)).size, cards.length);
 for (const card of cards) {
@@ -81,7 +81,7 @@ const data = runInNewContext(app.replace(/\nstart\(\);\n$/, '\n') + `
         surgicalPlans: contexts.filter(stage => NON_TNM_CARD_INFO[card.id]
           ? STAGE_SURGERY[card.id]?.I?.procedure || CONTEXTUAL_SURGERY[card.id]
           : surgeryForStage(card, stage)?.procedure).length,
-        takeaways: contexts.filter(stage => (STAGE_MNEMONICS[card.id] ?? REMAINING_MNEMONICS[card.id])?.[stage]).length,
+        takeaways: contexts.filter(stage => card.stageDetails?.[stage]?.takeaway ?? (STAGE_MNEMONICS[card.id] ?? REMAINING_MNEMONICS[card.id])?.[stage]).length,
         algorithms: algorithms.map(item => item.id),
         videos: algorithms.flatMap(item => [item.video, ...(item.openVideos ?? [])].filter(Boolean).map(video => video.url)),
       };
@@ -98,7 +98,7 @@ const data = runInNewContext(app.replace(/\nstart\(\);\n$/, '\n') + `
       }));
     }),
     rows: DATA.map(c => (NON_TNM_CARD_INFO[c.id] ? ['I'] : CARD_STAGES[c.id] ?? STAGES).map(stage => ({
-      id: c.id, stage, protocols: regimensFor(c.id, stage), drugNote: STAGE_DRUG_NOTES[c.id]?.[stage]
+      id: c.id, stage, protocols: regimensFor(c.id, stage), drugNote: c.stageDetails?.[stage]?.drugNote ?? STAGE_DRUG_NOTES[c.id]?.[stage]
     })))
   })
 `, {document:{querySelectorAll() { return []; }}, window:{ONCO_CARDS:cards, ONCO_REGIMENS:additionalRegimens, ONCO_STAGING:staging, addEventListener() {}}});

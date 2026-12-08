@@ -13,7 +13,8 @@ function view(page, id) {
 function start() {
   let path = '';
   try { path = decodeURIComponent(location.hash.slice(1)); } catch { /* Invalid deep link. */ }
-  const [page, id, section, key] = path.split('/');
+  const [page, id, requestedSection, key] = path.split('/');
+  const section = page === 'card' ? CARD_STAGE_ALIASES[id]?.[requestedSection] ?? requestedSection : requestedSection;
   const pages = ['home', 'catalog', 'card', 'tnm', 'calculators', 'scales', 'markers', 'regimens', 'surgery', 'sources', 'favorites', 'about', 'admin'];
   state.page = pages.includes(page) ? page : 'home';
   if (state.page === 'card') {
@@ -434,16 +435,6 @@ const NON_TNM_CARD_INFO = {
   c029: {heading:"Множественная миелома · ISS / R-ISS / R2-ISS",explanation:"ISS, R-ISS и R2-ISS — прогностические системы, не аналоги TNM I–IV. Системная терапия выбирается по критериям симптомной миеломы, трансплантационной пригодности, цитогенетике, функции почек и предшествующему лечению. При пригодности к ауто-ТГСК обсуждают индукцию с последующим сбором клеток, трансплантацией и поддержкой. При непригодности один из вариантов первой линии — DRd. CyBorD применяют при соответствующем клиническом выборе.",url:"https://www.cancer.gov/types/myeloma/hp/myeloma-treatment-pdq"},
   c030: {heading:"Острый миелоидный лейкоз · ELN / генетическая группа риска",explanation:"TNM I–IV не применяется. Оценивать генетические изменения, ELN-риск, пригодность к интенсивной индукции и ответ/MRD. Для ОПЛ требуется срочная отдельная тактика. При других вариантах ОМЛ показаны разные подходы. 7+3 относится к интенсивной индукции, азацитидин + венетоклакс — к лечению пациентов, которым интенсивная индукция не подходит.",url:"https://www.cancer.gov/types/leukemia/hp/adult-aml-treatment-pdq"},
   c031: {heading:"Хронический миелоидный лейкоз · хроническая / бластная фаза",explanation:"TNM I–IV не применяется. Терапия зависит от фазы ХМЛ, BCR::ABL1, мутационного профиля, коморбидности и ответа. По WHO 2022 выделяют хроническую и бластную фазы, ICC 2022 также выделяет фазу акселерации. По ELN 2025 контролируют BCR::ABL1 по международной шкале не реже чем каждые 3 месяца до подтверждённого большого молекулярного ответа (≤0,1%), затем при стабильном ответе обычно каждые 4–6 месяцев.",url:"https://www.cancer.gov/types/leukemia/hp/cml-treatment-pdq"},
-  c045: {
-    heading: "Базальноклеточный рак · риск рецидива и распространённость",
-    explanation: "Тактику при локализованной базалиоме определяют риск рецидива и возможность полного удаления. При местно-распространённой или метастатической болезни оценивают возможность радикального локального лечения и показания к системной терапии.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/37604067/",
-    contexts: [
-      ["Хирургическое лечение · низкий риск", "Стандартное иссечение с гистологической оценкой краёв. Для опухоли низкого риска при стандартной оценке краёв ориентир EADO — 3–4 мм клинического отступа. Если операция противопоказана, обсуждают лучевую терапию или, при отдельных поверхностных очагах, местные методы."],
-      ["Хирургическое лечение · высокий риск или рецидив", "Предпочтительна микрографически контролируемая хирургия, включая метод Мооса, особенно в анатомически критических зонах. Если она недоступна, объём иссечения и реконструкции планируют по локализации и предполагаемому субклиническому распространению."],
-      ["Местно-распространённая или метастатическая болезнь", "Консилиум оценивает возможность радикальной операции и облучения. При невозможности радикального локального лечения обсуждают системную терапию. Рутинного адъювантного системного лечения после полного иссечения локализованной базалиомы нет."],
-    ],
-  },
   c046: {
     heading: "ХЛЛ/ЛМЛ · стадирование и активность болезни",
     explanation: "При ХЛЛ используют Rai (0–IV) или Binet (A–C). По Binet при Hb ≥100 г/л и тромбоцитах ≥100 × 10⁹/л стадия A означает менее трёх поражённых лимфоидных областей, B — три или более, C — Hb <100 г/л и/или тромбоциты <100 × 10⁹/л. При ЛМЛ анатомическое распространение описывают по Lugano. Необходимость системной терапии определяют по активности болезни и клинической ситуации.",
@@ -507,6 +498,16 @@ function renderStagingOverview(overview) {
     <p class="fine">${treatmentSource(overview.source[1], overview.source[0])}</p></section>`;
 }
 
+function renderStageCriteria(card, stage) {
+  const detail = card.stageDetails?.[stage];
+  if (detail?.criteria) return `<p class="fine"><b>Критерии стадии.</b> ${esc(detail.criteria)}</p>`;
+  if (!STAGES.includes(stage)) return '';
+  const entries = stagingByCard.get(card.id);
+  if (!entries?.length) return '';
+  return `<details class="fine"><summary>Критерии стадирования и редакция TNM</summary>${entries.map(entry =>
+    `<p><b>${esc(entry.title)} · ${esc(entry.edition)}</b> ${esc(entry.groups)} <a href="#tnm/${esc(entry.id)}">Таблица TNM</a></p>`).join('')}</details>`;
+}
+
 function renderStageSituations(situations) {
   return (situations ?? []).map(([label, detail]) =>
     `<p class="notice"><b>${esc(label)}.</b> ${esc(detail)}</p>`).join('');
@@ -523,7 +524,7 @@ function renderNonTnmTreatment(c) {
     ${contexts}${cardTakeaway(c, 'I')}${renderTreatmentTabs(renderDrugContent(c.id, 'I'), renderSurgeryContent(surgery))}</div>`;
 }
 function cardTakeaway(card, stage) {
-  const text = (STAGE_MNEMONICS[card.id] ?? REMAINING_MNEMONICS[card.id])?.[stage] ?? card.takeaway;
+  const text = card.stageDetails?.[stage]?.takeaway ?? (STAGE_MNEMONICS[card.id] ?? REMAINING_MNEMONICS[card.id])?.[stage] ?? card.takeaway;
   return text ? `<p class="fine"><b>Кратко для запоминания.</b> ${esc(text)}</p>` : '';
 }
 
@@ -549,7 +550,7 @@ function relatedCardLinks(card) {
 }
 
 function card(){const c=DATA.find(x=>x.id===state.card);if(!c)return shell('Карточка не найдена','<p>Выберите нозологию в каталоге.</p>','catalog');const f=favs().includes(c.id);return shell(esc(c.title),`<div class="eyebrow">Карточка №${String(c.number).padStart(3,'0')} · ${esc(c.group)}</div><div class="actions">${btn(f?'★ В избранном':'☆ В избранное',`toggleFav('${c.id}')`)}${btn('Сохранить PDF','window.print()','secondary')}${stagingCardLink(c.id)}${c.id === 'c029' ? '<a class="btn secondary" href="#scales/r2iss">Рассчитать R2-ISS</a>' : ''}${c.id === 'c009' ? '<a class="btn secondary" href="#calculators/albi">Рассчитать ALBI</a>' : ''}${['c026','c027','c028','c056','c081'].includes(c.id) ? '<a class="btn secondary" href="#scales/deauville">Deauville / Lugano</a>' : ''}</div><div class="panel"><h2>1. Гистотип и локализация</h2><p><b>МКБ‑10:</b> ${esc((c.icd10 ?? []).join(', '))}</p>${c.icd10Note ? `<p class="fine">${esc(c.icd10Note)}</p>` : ''}<p><b>Происхождение:</b> ${esc(c.origin)}</p><p><b>Локализация:</b> ${esc(c.location)}</p></div><div class="panel"><h2 id="molecular" tabindex="-1">2. Молекулярные паттерны</h2><p>${esc(c.molecular).split('; ').join(' · ')}</p>${c.id === 'c090' ? '<p class="fine"><a href="./carcinogenesis.html#knudson">Гипотеза двух ударов Кнудсона</a></p>' : ''}${c.id === 'c001' ? '<p class="fine"><a href="./carcinogenesis.html#clonal-resistance">Клональная эволюция и резистентность</a></p>' : ''}</div><div class="panel"><h2>3. Диагностика</h2><p>${esc(c.diagnostics)}</p>${cardImagingLinks(c.id)}${['c085','c086','c087','c088','c089','c090','c091','c092','c093','c094'].includes(c.id) ? '<p class="fine"><a href="./learning-library.html#topic-8">Справочник методов диагностики ЗНО</a></p>' : ''}</div><div class="panel"><h2>4. Онкомаркеры${c.markers.includes('продукция:')? ' и гормональная продукция':''}</h2><p>${esc(c.markers)}</p>${cardMarkerLinks(c.id)}</div>${c.id === 'c038' ? `<div class="panel"><h2>Стадирование · AJCC 9</h2><p>Версия 9 действует с 1 января 2025 года. При использовании AJCC 8 указывайте версию рядом со стадией. IVA по AJCC 8 означала T4 или N3 при M0. В AJCC 9 при M0 эти категории входят в стадию III, а IVA и IVB относятся только к M1.</p><p>${treatmentSource('https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/staging.html', 'Группы стадий AJCC 9 · ACS')} · ${treatmentSource('https://www.facs.org/quality-programs/cancer-programs/education/ajcc-protocol-webinar-on-version-9-staging-system-for-nasopharynx-cancer/', 'Версия и дата вступления в силу · ACS/AJCC')}</p></div>` : ''}${c.id === 'c005' ? `<p class="fine"><a href="#card/c044">Отдельная карточка аденокарциномы прямой кишки</a></p>` : ''}${renderStagingOverview(c.stageOverview)}${NON_TNM_CARD_INFO[c.id] ? renderNonTnmTreatment(c) : `<div class="panel"><h2>5. ${esc(c.treatmentHeading ?? 'Лечение по стадиям')}${stagingData.other[c.id] === 'Lugano' ? ' · Lugano' : c.id === 'c041' ? ' · FIGO' : ''}</h2><div class="tabs">${(CARD_STAGES[c.id] ?? STAGES).map(s=>`<button class="tab ${state.stage===s?'selected':''}" data-stage="${s}" aria-pressed="${state.stage===s}" onclick="setStage('${s}')">${s}</button>`).join('')}</div>${c.stageTreatmentNote ? `<p class="fine"${stagingData.other[c.id] && !c.stageOverview ? ' id="card-staging" tabindex="-1"' : ''}>${esc(c.stageTreatmentNote)}</p>` : ''}
-${stagingData.other[c.id] === 'Lugano' ? `<p class="fine"${c.stageOverview ? '' : ' id="card-staging" tabindex="-1"'}>Распространённость определяют по Lugano. При выборе терапии дополнительно учитывают гистотип, объём поражения и факторы риска. ${treatmentSource('https://www.ncbi.nlm.nih.gov/books/NBK66038/table/CDR0000062675__176/', 'Критерии Lugano')}</p>` : ''}<p id="stageContent" aria-live="polite"><b>${state.stage}:</b> ${esc(c[state.stage])}</p>${renderStageSituations(c.stageSituations?.[state.stage])}${cardTakeaway(c, state.stage)}${stageExtras(c)}<p class="fine">${c.treatmentHeading ? 'Категории лечения приведены укрупнённо.' : 'Стадии приведены укрупнённо.'} Реальная тактика определяется гистотипом, подстадией, биомаркерами, резектабельностью, функциональным статусом и линией терапии.</p></div>`}${relatedCardLinks(c)}<div class="notice"><b>Статус:</b> редакционный черновик. Независимая медицинская проверка не проведена.</div>${c.references?.length ? `<div class="sources">Источники по нозологии: ${c.references.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</div>` : ''}<div class="sources">Источники для проверки: ${sources.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</div>`,'catalog')}
+${stagingData.other[c.id] === 'Lugano' ? `<p class="fine"${c.stageOverview ? '' : ' id="card-staging" tabindex="-1"'}>Распространённость определяют по Lugano. При выборе терапии дополнительно учитывают гистотип, объём поражения и факторы риска. ${treatmentSource('https://www.ncbi.nlm.nih.gov/books/NBK66038/table/CDR0000062675__176/', 'Критерии Lugano')}</p>` : ''}<p id="stageContent" aria-live="polite"><b>${state.stage}:</b> ${esc(c[state.stage])}</p>${renderStageCriteria(c, state.stage)}${renderStageSituations(c.stageSituations?.[state.stage])}${cardTakeaway(c, state.stage)}${stageExtras(c)}</div>`}${relatedCardLinks(c)}<div class="notice"><b>Статус:</b> редакционный черновик. Независимая медицинская проверка не проведена.</div>${c.references?.length ? `<div class="sources">Источники по нозологии: ${c.references.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</div>` : ''}<div class="sources">Источники для проверки: ${sources.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</div>`,'catalog')}
 
 // Редакционные примеры режимов. Не использовать как индивидуальные назначения.
 const STAGES = ['I', 'II', 'III', 'IV'];
@@ -559,6 +560,14 @@ function stageLabel(card, stage) {
 }
 const CARD_STAGES = {c014: ['I', 'II', 'III'],
   ...Object.fromEntries(DATA.filter(card => card.stages).map(card => [card.id, card.stages]))};
+const CARD_STAGE_ALIASES = {
+  c067: {IVA: 'IV', IVB: 'IV', IVC: 'IV'},
+  c099: {
+    'T4a или T3 N1 при M0': 'T4a N0–1 M0 или T3 N1 M0',
+    'T4b или нерезектабельная M0': 'T4b N0–1 M0',
+    'M1 или нерезектабельный рецидив': 'M1',
+  },
+};
 const STAGE_PROTOCOLS={
  c016:{
  I:{regimen:"Пример адъювантной терапии эпителиального рака яичников I стадии высокого риска: паклитаксел + карбоплатин.",drugs:["Паклитаксел — 175 мг/м², в/в, день 1","Карбоплатин — AUC 5, в/в, день 1 (доза по Calvert)"],cycle:"Каждые 21 день; 4–6 циклов; при серозном гистотипе протокол eviQ рекомендует 6 циклов.",notes:"Не для всех опухолей I стадии: решение зависит от подстадии, гистотипа, степени злокачественности и полноты стадирования. Необходимы премедикация таксана и контроль функции почек.",url:"https://www.eviq.org.au/medical-oncology/gynaecological/ovarian/251-ovarian-high-risk-stage-1-adjuvant-carboplatin"},
@@ -668,9 +677,9 @@ const REMAINING_MNEMONICS={
   },
   "c099": {
     "T3 N0 M0": "Локальный контроль начинается с резекции. Показания к ЛТ определяют края и риск местного рецидива.",
-    "T4a или T3 N1 при M0": "При достижимой R0 обсудите операцию, лечение поражённых узлов и послеоперационную ЛТ.",
-    "T4b или нерезектабельная M0": "Оценить возможность радикальной ЛТ и системной терапии. Биопсия и вмешательства для контроля осложнений — по показаниям.",
-    "M1 или нерезектабельный рецидив": "При M1 выбрать иммунотерапию по пригодности и предлеченности. Локальное вмешательство оценивают для отдельных очагов или симптомов."
+    "T4a N0–1 M0 или T3 N1 M0": "При достижимой R0 обсудите операцию, лечение поражённых узлов и послеоперационную ЛТ.",
+    "T4b N0–1 M0": "Оценить возможность радикальной ЛТ и системной терапии. Биопсия и вмешательства для контроля осложнений — по показаниям.",
+    "M1": "При M1 выбрать иммунотерапию по пригодности и предлеченности. Локальное вмешательство оценивают для отдельных очагов или симптомов."
   },
   "c045": {
     "I": "Локализованная базалиома: иссечение с контролем краёв, при высоком риске — микрографическая хирургия. При нерезектабельности обсудить облучение или системное лечение."
@@ -2762,7 +2771,7 @@ const STAGE_DRUG_NOTES = {
       "Рутинной системной схемы для всех пациентов после R0 нет. Адъювантную иммунотерапию оценивают индивидуально с учётом ограниченности данных для слизистой меланомы.",
       "https://repository.icr.ac.uk/bitstreams/e749e97f-4f95-4f73-97a6-6c334282bcdc/download"
     ],
-    "T4a или T3 N1 при M0": [
+    "T4a N0–1 M0 или T3 N1 M0": [
       "Результаты адъювантных исследований меланомы кожи применимы ограниченно. Решение о системной терапии принимает профильный консилиум, включая рассмотрение клинического исследования.",
       "https://repository.icr.ac.uk/bitstreams/e749e97f-4f95-4f73-97a6-6c334282bcdc/download"
     ]
@@ -3396,17 +3405,17 @@ const STAGE_SURGERY = {
       "limits": "Учитывать функциональную цену расширения операции. Не использовать толщину Бреслоу для выбора отступа по аналогии с меланомой кожи.",
       "url": "https://repository.icr.ac.uk/bitstreams/e749e97f-4f95-4f73-97a6-6c334282bcdc/download"
     },
-    "T4a или T3 N1 при M0": {
+    "T4a N0–1 M0 или T3 N1 M0": {
       "procedure": "Обсудить объём резекции первичного очага и терапевтическую шейную диссекцию при подтверждённом регионарном поражении. Проспективно оценить необходимость реконструкции.",
       "limits": "Для T4a оценить структуру инвазии. При T4b использовать вкладку местной нерезектабельности и экспертную оценку.",
       "url": "https://repository.icr.ac.uk/bitstreams/e749e97f-4f95-4f73-97a6-6c334282bcdc/download"
     },
-    "T4b или нерезектабельная M0": {
+    "T4b N0–1 M0": {
       "procedure": "Экспертно оценить резектабельность при вовлечении основания черепа, внутричерепных структур или магистральных сосудов. При невозможности радикальной операции рассмотреть биопсию или симптоматическое вмешательство.",
       "limits": "Выраженная функциональная потеря или невозможность отрицательных краёв ограничивает объём вмешательства.",
       "url": "https://repository.icr.ac.uk/bitstreams/e749e97f-4f95-4f73-97a6-6c334282bcdc/download"
     },
-    "M1 или нерезектабельный рецидив": {
+    "M1": {
       "procedure": "При изолированном или малочисленном распространении оценить резекцию или облучение отдельных очагов на консилиуме. При диссеминации операция преимущественно симптоматическая.",
       "limits": "До спасительной операции оценить предшествующее лечение, риск повторного вмешательства и возможность полного контроля очагов.",
       "url": "https://repository.icr.ac.uk/bitstreams/e749e97f-4f95-4f73-97a6-6c334282bcdc/download"
@@ -4276,7 +4285,7 @@ const STAGE_SURGERY = {
 
 function surgeryForStage(c, stage, treatment = treatmentFor(c.id, stage)) {
   const legacySurgery = stage !== 'IV' || ['c005', 'c022', 'c024'].includes(c.id);
-  return STAGE_SURGERY[c.id]?.[stage] ?? treatment?.surgery ?? (REMAINING_SURGERY[c.id] && (stage !== 'IV' || ['c022','c024','c032','c033','c034','c037'].includes(c.id)) ? REMAINING_SURGERY[c.id] : undefined) ?? (legacySurgery ? SURGERY_DETAILS[c.id] : undefined);
+  return c.stageDetails?.[stage]?.surgery ?? STAGE_SURGERY[c.id]?.[stage] ?? treatment?.surgery ?? (REMAINING_SURGERY[c.id] && (stage !== 'IV' || ['c022','c024','c032','c033','c034','c037'].includes(c.id)) ? REMAINING_SURGERY[c.id] : undefined) ?? (legacySurgery ? SURGERY_DETAILS[c.id] : undefined);
 }
 
 function stageExtras(c, stage = state.stage) {
@@ -4301,13 +4310,13 @@ function stageExtras(c, stage = state.stage) {
     'FDA отозвало одобрение таземетостата в июне 2026 года после выявления повышенного риска вторичных гематологических злокачественных опухолей. Регуляторный статус вне США уточняется отдельно.',
     'https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals'
   ] : treatment?.intro;
-  return renderTreatmentTabs(renderDrugContent(c.id, stage, intro), renderSurgeryContent(surgery));
+  return renderTreatmentTabs(renderDrugContent(c.id, stage, intro, c.stageDetails?.[stage]?.drugNote), renderSurgeryContent(surgery));
 }
 
-function renderDrugContent(id, stage, intro) {
+function renderDrugContent(id, stage, intro, drugNote = STAGE_DRUG_NOTES[id]?.[stage]) {
   const regimens = regimensFor(id, stage);
-  const drugNote = STAGE_DRUG_NOTES[id]?.[stage];
   return `${intro ? `<p>${esc(intro[0])} ${treatmentSource(intro[1], 'Источник')}</p>` : ''}
+    ${regimens.length && drugNote ? `<p>${esc(drugNote[0])} ${treatmentSource(drugNote[1], 'Источник')}</p>` : ''}
     ${regimens.length
       ? `<p class="fine">Опубликованные режимы для клинической сверки. Применимость и регистрация зависят от показания и страны.</p>${regimens.map(renderRegimen).join('')}`
       : `<div class="notice" style="margin:10px 0">${drugNote ? `${esc(drugNote[0])} ${treatmentSource(drugNote[1], 'Источник')}` : 'Дозовый протокол для этой ситуации в карточке отсутствует. См. описание лечебной тактики и источники.'}</div>`}`;
