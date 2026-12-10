@@ -10,6 +10,32 @@ execFileSync(process.execPath, [file('scripts/build.mjs').pathname, '--check']);
 const cards = JSON.parse(read('cards.json'));
 const additionalRegimens = JSON.parse(read('regimens.json'));
 const staging = JSON.parse(read('staging.json'));
+function checkSourceAddresses(value, location) {
+  if (typeof value === 'string' && /^(?:[a-z][a-z\d+.-]*:\/\/|javascript:|vbscript:|data:)/i.test(value.trim())) {
+    assertHttpsSource(value, location);
+  } else if (value && typeof value === 'object') {
+    for (const [key, child] of Object.entries(value)) {
+      const path = location + '.' + key;
+      if (key === 'url') assertHttpsSource(child, path);
+      else if (key === 'reference' || (key === 'source' && Array.isArray(child))) {
+        assertHttpsSource(child[1], path);
+      } else if (key === 'references' || key === 'reviewSources') {
+        child.forEach((reference, index) => assertHttpsSource(reference[1], path + '.' + index));
+      } else checkSourceAddresses(child, path);
+    }
+  }
+}
+
+function assertHttpsSource(value, location) {
+  assert.equal(typeof value, 'string', location);
+  const url = new URL(value);
+  assert.ok(url.protocol === 'https:' && !url.username && !url.password, location);
+}
+
+for (const name of ['cards.json', 'regimens.json', 'staging.json', 'markers.json']) {
+  checkSourceAddresses(JSON.parse(read(name)), name);
+}
+
 const stagingIds = new Set(staging.entries.map(entry => entry.id));
 assert.equal(stagingIds.size, staging.entries.length);
 const stagedCards = new Set();
@@ -101,7 +127,7 @@ const data = runInNewContext(app.replace(/\nstart\(\);\n$/, '\n') + `
       id: c.id, stage, protocols: regimensFor(c.id, stage), drugNote: c.stageDetails?.[stage]?.drugNote ?? STAGE_DRUG_NOTES[c.id]?.[stage]
     })))
   })
-`, {document:{querySelectorAll() { return []; }}, window:{ONCO_CARDS:cards, ONCO_REGIMENS:additionalRegimens, ONCO_STAGING:staging, addEventListener() {}}});
+`, {document:{addEventListener() {}, querySelectorAll() { return []; }}, window:{ONCO_CARDS:cards, ONCO_REGIMENS:additionalRegimens, ONCO_STAGING:staging, addEventListener() {}}});
 assert.deepEqual([...data.nonTnm].sort(), contextualCards);
 for (const {id, title, code, global} of data.catalogSearch) {
   assert.ok(title && code && global, id + ' missing from search');
