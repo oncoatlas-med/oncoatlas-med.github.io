@@ -66,7 +66,7 @@ for (const card of cards) {
   }
   assert.ok(Array.isArray(card.icd10) && card.icd10.length, card.id + ' missing ICD-10 codes');
   assert.equal(new Set(card.icd10).size, card.icd10.length, card.id + ' duplicate ICD-10 code');
-  for (const code of card.icd10) assert.match(code, /^C\d{2}(?:\.\d)?$/, card.id + ' invalid ICD-10 code');
+  for (const code of card.icd10) assert.match(code, /^(?:C\d{2}(?:\.\d)?|D45|D46(?:\.\d)?|D47\.[34])$/, card.id + ' invalid ICD-10 code');
 
   for (const field of ['title', 'group', 'origin', 'location', 'molecular', 'diagnostics', 'markers', ...(contextualCards.includes(card.id) ? [] : card.stages ?? (card.id === 'c014' ? stages.slice(0, 3) : stages))]) {
     assert.ok(typeof card[field] === 'string' && card[field].trim(), card.id + ' missing ' + field);
