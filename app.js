@@ -501,10 +501,11 @@ const CONTEXTUAL_SURGERY = {
   c056: 'Удаление поражённого узла может быть необходимо для диагностики. Роль локальной терапии при ограниченной болезни обсуждают на консилиуме.',
 };
 
-function renderStagingOverview(overview) {
+function renderStagingOverview(overview, {label, currentCriteria} = {}) {
   if (!overview) return '';
   const criteria = items => items.map(([label, detail]) => `<p><b>${esc(label)}.</b> ${esc(detail)}</p>`).join('');
-  return `<section class="panel" id="card-staging" tabindex="-1"><h2>${esc(overview.title)}</h2>
+  const content = `
+    ${currentCriteria ? `<p><b>Критерии выбранной стадии.</b> ${esc(currentCriteria)}</p>` : ''}
     ${overview.note ? `<p>${esc(overview.note)}</p>` : ''}
     ${criteria(overview.items)}
     ${overview.links?.length ? `<ul>${overview.links.map(id => {
@@ -515,11 +516,19 @@ function renderStagingOverview(overview) {
       <summary>${esc(section.title)}</summary><div class="marker-detail">${criteria(section.items)}
       ${section.source ? `<p class="fine">${treatmentSource(section.source[1], section.source[0])}</p>` : ''}
       </div></details>`).join('')}
-    <p class="fine">${treatmentSource(overview.source[1], overview.source[0])}</p></section>`;
+    <p class="fine">${treatmentSource(overview.source[1], overview.source[0])}</p>`;
+  if (label) return `<details class="fine" id="card-staging" tabindex="-1"><summary>${esc(label)}</summary>${content}</details>`;
+  return `<section class="panel" id="card-staging" tabindex="-1"><h2>${esc(overview.title)}</h2>${content}</section>`;
 }
 
 function renderStageCriteria(card, stage) {
   const detail = card.stageDetails?.[stage];
+  if (card.stageOverview?.inTreatment) {
+    const label = stagingByCard.get(card.id)?.length
+      ? 'Критерии стадирования и редакция TNM'
+      : 'Критерии классификации · ' + card.stageOverview.title;
+    return renderStagingOverview(card.stageOverview, {label, currentCriteria: detail?.criteria});
+  }
   if (detail?.criteria) return `<p class="fine"><b>Критерии стадии.</b> ${esc(detail.criteria)}</p>`;
   if (!STAGES.includes(stage)) return '';
   const entries = stagingByCard.get(card.id);
@@ -577,8 +586,19 @@ function relatedCardLinks(card) {
   return `<section class="panel"><h2>Связанные карточки</h2><ul>${links.join('')}</ul></section>`;
 }
 
-function card(){const c=DATA.find(x=>x.id===state.card);if(!c)return shell('Карточка не найдена','<p>Выберите нозологию в каталоге.</p>','catalog');const f=favs().includes(c.id);return shell(esc(c.title),`<div class="eyebrow">Карточка №${String(c.number).padStart(3,'0')} · ${esc(c.group)}</div><div class="actions">${btn(f?'★ В избранном':'☆ В избранное','toggleFav','',c.id)}${btn('Сохранить PDF','print','secondary')}${stagingCardLink(c.id)}${c.id === 'c029' ? '<a class="btn secondary" href="#scales/r2iss">Рассчитать R2-ISS</a>' : ''}${c.id === 'c009' ? '<a class="btn secondary" href="#calculators/albi">Рассчитать ALBI</a>' : ''}${['c026','c027','c028','c056','c081','c100','c101','c102'].includes(c.id) ? '<a class="btn secondary" href="#scales/deauville">Deauville / Lugano</a>' : ''}</div><div class="panel"><h2>1. Гистотип и локализация</h2><p><b>МКБ‑10:</b> ${esc((c.icd10 ?? []).join(', '))}</p>${c.icd10Note ? `<p class="fine">${esc(c.icd10Note)}</p>` : ''}<p><b>Происхождение:</b> ${esc(c.origin)}</p><p><b>Локализация:</b> ${esc(c.location)}</p></div><div class="panel"><h2 id="molecular" tabindex="-1">2. Молекулярные паттерны</h2><p>${esc(c.molecular).split('; ').join(' · ')}</p>${c.id === 'c090' ? '<p class="fine"><a href="./carcinogenesis.html#knudson">Гипотеза двух ударов Кнудсона</a></p>' : ''}${c.id === 'c001' ? '<p class="fine"><a href="./carcinogenesis.html#clonal-resistance">Клональная эволюция и резистентность</a></p>' : ''}</div><div class="panel"><h2>3. Диагностика</h2><p>${esc(c.diagnostics)}</p>${cardImagingLinks(c.id)}${cardLearningLinks(c)}${['c085','c086','c087','c088','c089','c090','c091','c092','c093','c094'].includes(c.id) ? '<p class="fine"><a href="./learning-library.html#topic-8">Справочник методов диагностики ЗНО</a></p>' : ''}</div><div class="panel"><h2>4. Онкомаркеры${c.markers.includes('продукция:')? ' и гормональная продукция':''}</h2><p>${esc(c.markers)}</p>${cardMarkerLinks(c)}</div>${c.id === 'c038' ? `<div class="panel"><h2>Стадирование · AJCC 9</h2><p>Версия 9 действует с 1 января 2025 года. При использовании AJCC 8 указывайте версию рядом со стадией. IVA по AJCC 8 означала T4 или N3 при M0. В AJCC 9 при M0 эти категории входят в стадию III, а IVA и IVB относятся только к M1.</p><p>${treatmentSource('https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/staging.html', 'Группы стадий AJCC 9 · ACS')} · ${treatmentSource('https://www.facs.org/quality-programs/cancer-programs/education/ajcc-protocol-webinar-on-version-9-staging-system-for-nasopharynx-cancer/', 'Версия и дата вступления в силу · ACS/AJCC')}</p></div>` : ''}${c.id === 'c005' ? `<p class="fine"><a href="#card/c044">Отдельная карточка аденокарциномы прямой кишки</a></p>` : ''}${renderStagingOverview(c.stageOverview)}${NON_TNM_CARD_INFO[c.id] ? renderNonTnmTreatment(c) : `<div class="panel"><h2>5. ${esc(c.treatmentHeading ?? 'Лечение по стадиям')}${stagingData.other[c.id] === 'Lugano' ? ' · Lugano' : c.id === 'c041' ? ' · FIGO' : ''}</h2><div class="tabs">${(CARD_STAGES[c.id] ?? STAGES).map(s=>`<button class="tab ${state.stage===s?'selected':''}" data-stage="${s}" aria-pressed="${state.stage===s}" data-action="setStage" data-value="${esc(s)}">${s}</button>`).join('')}</div>${c.stageTreatmentNote ? `<p class="fine"${stagingData.other[c.id] && !c.stageOverview ? ' id="card-staging" tabindex="-1"' : ''}>${esc(c.stageTreatmentNote)}</p>` : ''}
-${stagingData.other[c.id] === 'Lugano' ? `<p class="fine"${c.stageOverview ? '' : ' id="card-staging" tabindex="-1"'}>Распространённость определяют по Lugano. При выборе терапии дополнительно учитывают гистотип, объём поражения и факторы риска. ${treatmentSource('https://www.ncbi.nlm.nih.gov/books/NBK66038/table/CDR0000062675__176/', 'Критерии Lugano')}</p>` : ''}<p id="stageContent" aria-live="polite"><b>${state.stage}:</b> ${esc(c[state.stage])}</p>${renderStageCriteria(c, state.stage)}${renderStageSituations(c.stageSituations?.[state.stage])}${cardTakeaway(c, state.stage)}${stageExtras(c)}</div>`}${relatedCardLinks(c)}<div class="notice"><b>Статус:</b> редакционный черновик. Независимая медицинская проверка не проведена.</div>${c.references?.length ? `<div class="sources">Источники по нозологии: ${c.references.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</div>` : ''}<div class="sources">Источники для проверки: ${sources.map(([n,u])=>`<a href="${externalHref(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</div>`,'catalog')}
+function treatmentStageButton(stage) {
+  const selected = state.stage === stage;
+  return `<button class="tab ${selected ? 'selected' : ''}" data-stage="${esc(stage)}" aria-pressed="${selected}" data-action="setStage" data-value="${esc(stage)}">${esc(stage)}</button>`;
+}
+
+function treatmentStageTabs(card) {
+  const stages = CARD_STAGES[card.id] ?? STAGES;
+  const primaryStages = card.separateRelapse ? stages.filter(stage => stage !== 'Рецидив') : stages;
+  return `<div class="tabs">${primaryStages.map(treatmentStageButton).join('')}</div>`;
+}
+
+function card(){const c=DATA.find(x=>x.id===state.card);if(!c)return shell('Карточка не найдена','<p>Выберите нозологию в каталоге.</p>','catalog');const f=favs().includes(c.id);return shell(esc(c.title),`<div class="eyebrow">Карточка №${String(c.number).padStart(3,'0')} · ${esc(c.group)}</div><div class="actions">${btn(f?'★ В избранном':'☆ В избранное','toggleFav','',c.id)}${btn('Сохранить PDF','print','secondary')}${stagingCardLink(c.id)}${c.id === 'c029' ? '<a class="btn secondary" href="#scales/r2iss">Рассчитать R2-ISS</a>' : ''}${c.id === 'c009' ? '<a class="btn secondary" href="#calculators/albi">Рассчитать ALBI</a>' : ''}${['c026','c027','c028','c056','c081','c100','c101','c102'].includes(c.id) ? '<a class="btn secondary" href="#scales/deauville">Deauville / Lugano</a>' : ''}</div><div class="panel"><h2>1. Гистотип и локализация</h2><p><b>МКБ‑10:</b> ${esc((c.icd10 ?? []).join(', '))}</p>${c.icd10Note ? `<p class="fine">${esc(c.icd10Note)}</p>` : ''}<p><b>Происхождение:</b> ${esc(c.origin)}</p><p><b>Локализация:</b> ${esc(c.location)}</p></div><div class="panel"><h2 id="molecular" tabindex="-1">2. Молекулярные паттерны</h2><p>${esc(c.molecular).split('; ').join(' · ')}</p>${c.id === 'c090' ? '<p class="fine"><a href="./carcinogenesis.html#knudson">Гипотеза двух ударов Кнудсона</a></p>' : ''}${c.id === 'c001' ? '<p class="fine"><a href="./carcinogenesis.html#clonal-resistance">Клональная эволюция и резистентность</a></p>' : ''}</div><div class="panel"><h2>3. Диагностика</h2><p>${esc(c.diagnostics)}</p>${cardImagingLinks(c.id)}${cardLearningLinks(c)}${['c085','c086','c087','c088','c089','c090','c091','c092','c093','c094'].includes(c.id) ? '<p class="fine"><a href="./learning-library.html#topic-8">Справочник методов диагностики ЗНО</a></p>' : ''}</div><div class="panel"><h2>4. Онкомаркеры${c.markers.includes('продукция:')? ' и гормональная продукция':''}</h2><p>${esc(c.markers)}</p>${cardMarkerLinks(c)}</div>${c.id === 'c038' ? `<div class="panel"><h2>Стадирование · AJCC 9</h2><p>Версия 9 действует с 1 января 2025 года. При использовании AJCC 8 указывайте версию рядом со стадией. IVA по AJCC 8 означала T4 или N3 при M0. В AJCC 9 при M0 эти категории входят в стадию III, а IVA и IVB относятся только к M1.</p><p>${treatmentSource('https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/staging.html', 'Группы стадий AJCC 9 · ACS')} · ${treatmentSource('https://www.facs.org/quality-programs/cancer-programs/education/ajcc-protocol-webinar-on-version-9-staging-system-for-nasopharynx-cancer/', 'Версия и дата вступления в силу · ACS/AJCC')}</p></div>` : ''}${c.id === 'c005' ? `<p class="fine"><a href="#card/c044">Отдельная карточка аденокарциномы прямой кишки</a></p>` : ''}${c.stageOverview?.inTreatment ? '' : renderStagingOverview(c.stageOverview)}${NON_TNM_CARD_INFO[c.id] ? renderNonTnmTreatment(c) : `<div class="panel"><h2>5. ${esc(c.treatmentHeading ?? 'Лечение по стадиям')}${stagingData.other[c.id] === 'Lugano' ? ' · Lugano' : c.id === 'c041' ? ' · FIGO' : ''}</h2>${treatmentStageTabs(c)}${c.stageTreatmentNote && !c.stageOverview?.inTreatment ? `<p class="fine"${stagingData.other[c.id] && !c.stageOverview ? ' id="card-staging" tabindex="-1"' : ''}>${esc(c.stageTreatmentNote)}</p>` : ''}
+${stagingData.other[c.id] === 'Lugano' && !c.stageOverview?.inTreatment ? `<p class="fine"${c.stageOverview ? '' : ' id="card-staging" tabindex="-1"'}>Распространённость определяют по Lugano. При выборе терапии дополнительно учитывают гистотип, объём поражения и факторы риска. ${treatmentSource('https://www.ncbi.nlm.nih.gov/books/NBK66038/table/CDR0000062675__176/', 'Критерии Lugano')}</p>` : ''}<p id="stageContent" tabindex="-1" aria-live="polite"><b>${state.stage}:</b> ${esc(c[state.stage])}</p>${renderStageCriteria(c, state.stage)}${renderStageSituations(c.stageSituations?.[state.stage])}${cardTakeaway(c, state.stage)}${stageExtras(c)}${c.separateRelapse ? `<div class="tabs" style="margin-top:14px">${treatmentStageButton('Рецидив')}</div>` : ''}</div>`}${relatedCardLinks(c)}<div class="notice"><b>Статус:</b> редакционный черновик. Независимая медицинская проверка не проведена.</div>${c.references?.length ? `<div class="sources">Источники по нозологии: ${c.references.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</div>` : ''}<div class="sources">Источники для проверки: ${sources.map(([n,u])=>`<a href="${externalHref(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</div>`,'catalog')}
 
 // Редакционные примеры режимов. Не использовать как индивидуальные назначения.
 const STAGES = ['I', 'II', 'III', 'IV'];
@@ -4406,6 +4426,12 @@ function setStage(s) {
   state.stage = s;
   updateTreatmentLink();
   render();
+  if (s === 'Рецидив' && DATA.find(card => card.id === state.card)?.separateRelapse) {
+    const content = $('#stageContent');
+    content.focus({preventScroll: true});
+    content.scrollIntoView({block: 'center'});
+    return;
+  }
   $(`[data-stage="${s}"]`)?.focus({preventScroll: true});
 }
 function updateTreatmentLink() {
