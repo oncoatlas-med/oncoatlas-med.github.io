@@ -3,7 +3,9 @@
 .treatment-regimen li{margin:.35em 0}
 button:focus-visible,a:focus-visible{outline:2px solid #555;outline-offset:3px}
 @media(max-width:380px){.top{flex-wrap:wrap}.top .badge{display:none}.tab{padding:9px 12px}}
+.print-treatment-title{display:none}
 @media print{
+  .print-treatment-title{display:block}
   header,.mobile-nav,.back,.actions,.footer,.tabs,.learning-link{display:none!important}
   body{background:white}
   .shell{padding:0;max-width:none}

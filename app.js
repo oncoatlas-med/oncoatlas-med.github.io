@@ -323,10 +323,10 @@ const SEARCH_TOOLS = [
 const CARD_SEARCH_ALIASES = {
   "c098": "DMPM PeM CRS HIPEC ПЦИ мезотелиома перитонеальная",
   "c099": "mucosal melanoma синоназальная меланома полости носа меланома слизистой",
-  c100: "PTCL-NOS ПТКЛ БДУ периферическая T клеточная лимфома",
+  c100: "C84.5 C845 PTCL-NOS ПТКЛ БДУ периферическая T клеточная лимфома",
   c101: "TFHL nTFHL AITL ангиоиммунобластная ТФХ нодальная",
   c102: "sALCL АККЛ ALCL АЛК анапластическая брентуксимаб",
-  c103: "Kaposi HHV8 HHV-8 KSHV LANA ACTG Капоши ВИЧ",
+  c103: "B21.0 B210 Kaposi HHV8 HHV-8 KSHV LANA ACTG Капоши ВИЧ",
   c104: "анапластическая менингиома CNS WHO 3 grade III",
   c105: "parathyroid паратиреоидная паращитовидная ПТГ парафибромин",
   c106: "tracheal cancer рак трахеи аденоидно кистозная аденокистозная",
@@ -550,26 +550,34 @@ function cardTakeaway(card, stage) {
 
 const CARD_MARKERS = {c085: ['PML::RARA'], c087: ['АФП', 'β-ХГЧ', 'ЛДГ'], c089: ['АФП', 'β-ХГЧ', 'ПСА'], c092: ['ВМК и ГВК']};
 
-function cardMarkerLinks(id) {
-  const names = CARD_MARKERS[id];
+function cardMarkerLinks(card) {
+  const names = card.markerLinks ?? CARD_MARKERS[card.id];
   if (!names) return '';
-  const links = names.map(name => {
+  const links = names.flatMap(name => {
     const index = MARKERS.findIndex(marker => marker.name === name);
+    if (index < 0) return [];
     return '<a href="#markers/' + index + '">' + esc(name) + '</a>';
   });
   return '<p class="fine">' + links.join(' · ') + '</p>';
+}
+
+function cardLearningLinks(card) {
+  if (!card.learningLinks?.length) return '';
+  return '<p class="fine">' + card.learningLinks.map(([label, href]) =>
+    `<a href="${navigationHref(href)}">${esc(label)}</a>`).join(' · ') + '</p>';
 }
 
 function relatedCardLinks(card) {
   if (!card.relatedCards?.length) return '';
   const links = card.relatedCards.map(id => {
     const related = DATA.find(item => item.id === id);
-    return related ? `<li><a href="#card/${esc(id)}">${esc(related.title)}</a></li>` : '';
+    const note = card.relatedCardNotes?.[id];
+    return related ? `<li><a href="#card/${esc(id)}">${esc(related.title)}</a>${note ? `<p class="fine">${esc(note)}</p>` : ''}</li>` : '';
   });
   return `<section class="panel"><h2>Связанные карточки</h2><ul>${links.join('')}</ul></section>`;
 }
 
-function card(){const c=DATA.find(x=>x.id===state.card);if(!c)return shell('Карточка не найдена','<p>Выберите нозологию в каталоге.</p>','catalog');const f=favs().includes(c.id);return shell(esc(c.title),`<div class="eyebrow">Карточка №${String(c.number).padStart(3,'0')} · ${esc(c.group)}</div><div class="actions">${btn(f?'★ В избранном':'☆ В избранное','toggleFav','',c.id)}${btn('Сохранить PDF','print','secondary')}${stagingCardLink(c.id)}${c.id === 'c029' ? '<a class="btn secondary" href="#scales/r2iss">Рассчитать R2-ISS</a>' : ''}${c.id === 'c009' ? '<a class="btn secondary" href="#calculators/albi">Рассчитать ALBI</a>' : ''}${['c026','c027','c028','c056','c081'].includes(c.id) ? '<a class="btn secondary" href="#scales/deauville">Deauville / Lugano</a>' : ''}</div><div class="panel"><h2>1. Гистотип и локализация</h2><p><b>МКБ‑10:</b> ${esc((c.icd10 ?? []).join(', '))}</p>${c.icd10Note ? `<p class="fine">${esc(c.icd10Note)}</p>` : ''}<p><b>Происхождение:</b> ${esc(c.origin)}</p><p><b>Локализация:</b> ${esc(c.location)}</p></div><div class="panel"><h2 id="molecular" tabindex="-1">2. Молекулярные паттерны</h2><p>${esc(c.molecular).split('; ').join(' · ')}</p>${c.id === 'c090' ? '<p class="fine"><a href="./carcinogenesis.html#knudson">Гипотеза двух ударов Кнудсона</a></p>' : ''}${c.id === 'c001' ? '<p class="fine"><a href="./carcinogenesis.html#clonal-resistance">Клональная эволюция и резистентность</a></p>' : ''}</div><div class="panel"><h2>3. Диагностика</h2><p>${esc(c.diagnostics)}</p>${cardImagingLinks(c.id)}${['c085','c086','c087','c088','c089','c090','c091','c092','c093','c094'].includes(c.id) ? '<p class="fine"><a href="./learning-library.html#topic-8">Справочник методов диагностики ЗНО</a></p>' : ''}</div><div class="panel"><h2>4. Онкомаркеры${c.markers.includes('продукция:')? ' и гормональная продукция':''}</h2><p>${esc(c.markers)}</p>${cardMarkerLinks(c.id)}</div>${c.id === 'c038' ? `<div class="panel"><h2>Стадирование · AJCC 9</h2><p>Версия 9 действует с 1 января 2025 года. При использовании AJCC 8 указывайте версию рядом со стадией. IVA по AJCC 8 означала T4 или N3 при M0. В AJCC 9 при M0 эти категории входят в стадию III, а IVA и IVB относятся только к M1.</p><p>${treatmentSource('https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/staging.html', 'Группы стадий AJCC 9 · ACS')} · ${treatmentSource('https://www.facs.org/quality-programs/cancer-programs/education/ajcc-protocol-webinar-on-version-9-staging-system-for-nasopharynx-cancer/', 'Версия и дата вступления в силу · ACS/AJCC')}</p></div>` : ''}${c.id === 'c005' ? `<p class="fine"><a href="#card/c044">Отдельная карточка аденокарциномы прямой кишки</a></p>` : ''}${renderStagingOverview(c.stageOverview)}${NON_TNM_CARD_INFO[c.id] ? renderNonTnmTreatment(c) : `<div class="panel"><h2>5. ${esc(c.treatmentHeading ?? 'Лечение по стадиям')}${stagingData.other[c.id] === 'Lugano' ? ' · Lugano' : c.id === 'c041' ? ' · FIGO' : ''}</h2><div class="tabs">${(CARD_STAGES[c.id] ?? STAGES).map(s=>`<button class="tab ${state.stage===s?'selected':''}" data-stage="${s}" aria-pressed="${state.stage===s}" data-action="setStage" data-value="${esc(s)}">${s}</button>`).join('')}</div>${c.stageTreatmentNote ? `<p class="fine"${stagingData.other[c.id] && !c.stageOverview ? ' id="card-staging" tabindex="-1"' : ''}>${esc(c.stageTreatmentNote)}</p>` : ''}
+function card(){const c=DATA.find(x=>x.id===state.card);if(!c)return shell('Карточка не найдена','<p>Выберите нозологию в каталоге.</p>','catalog');const f=favs().includes(c.id);return shell(esc(c.title),`<div class="eyebrow">Карточка №${String(c.number).padStart(3,'0')} · ${esc(c.group)}</div><div class="actions">${btn(f?'★ В избранном':'☆ В избранное','toggleFav','',c.id)}${btn('Сохранить PDF','print','secondary')}${stagingCardLink(c.id)}${c.id === 'c029' ? '<a class="btn secondary" href="#scales/r2iss">Рассчитать R2-ISS</a>' : ''}${c.id === 'c009' ? '<a class="btn secondary" href="#calculators/albi">Рассчитать ALBI</a>' : ''}${['c026','c027','c028','c056','c081','c100','c101','c102'].includes(c.id) ? '<a class="btn secondary" href="#scales/deauville">Deauville / Lugano</a>' : ''}</div><div class="panel"><h2>1. Гистотип и локализация</h2><p><b>МКБ‑10:</b> ${esc((c.icd10 ?? []).join(', '))}</p>${c.icd10Note ? `<p class="fine">${esc(c.icd10Note)}</p>` : ''}<p><b>Происхождение:</b> ${esc(c.origin)}</p><p><b>Локализация:</b> ${esc(c.location)}</p></div><div class="panel"><h2 id="molecular" tabindex="-1">2. Молекулярные паттерны</h2><p>${esc(c.molecular).split('; ').join(' · ')}</p>${c.id === 'c090' ? '<p class="fine"><a href="./carcinogenesis.html#knudson">Гипотеза двух ударов Кнудсона</a></p>' : ''}${c.id === 'c001' ? '<p class="fine"><a href="./carcinogenesis.html#clonal-resistance">Клональная эволюция и резистентность</a></p>' : ''}</div><div class="panel"><h2>3. Диагностика</h2><p>${esc(c.diagnostics)}</p>${cardImagingLinks(c.id)}${cardLearningLinks(c)}${['c085','c086','c087','c088','c089','c090','c091','c092','c093','c094'].includes(c.id) ? '<p class="fine"><a href="./learning-library.html#topic-8">Справочник методов диагностики ЗНО</a></p>' : ''}</div><div class="panel"><h2>4. Онкомаркеры${c.markers.includes('продукция:')? ' и гормональная продукция':''}</h2><p>${esc(c.markers)}</p>${cardMarkerLinks(c)}</div>${c.id === 'c038' ? `<div class="panel"><h2>Стадирование · AJCC 9</h2><p>Версия 9 действует с 1 января 2025 года. При использовании AJCC 8 указывайте версию рядом со стадией. IVA по AJCC 8 означала T4 или N3 при M0. В AJCC 9 при M0 эти категории входят в стадию III, а IVA и IVB относятся только к M1.</p><p>${treatmentSource('https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/staging.html', 'Группы стадий AJCC 9 · ACS')} · ${treatmentSource('https://www.facs.org/quality-programs/cancer-programs/education/ajcc-protocol-webinar-on-version-9-staging-system-for-nasopharynx-cancer/', 'Версия и дата вступления в силу · ACS/AJCC')}</p></div>` : ''}${c.id === 'c005' ? `<p class="fine"><a href="#card/c044">Отдельная карточка аденокарциномы прямой кишки</a></p>` : ''}${renderStagingOverview(c.stageOverview)}${NON_TNM_CARD_INFO[c.id] ? renderNonTnmTreatment(c) : `<div class="panel"><h2>5. ${esc(c.treatmentHeading ?? 'Лечение по стадиям')}${stagingData.other[c.id] === 'Lugano' ? ' · Lugano' : c.id === 'c041' ? ' · FIGO' : ''}</h2><div class="tabs">${(CARD_STAGES[c.id] ?? STAGES).map(s=>`<button class="tab ${state.stage===s?'selected':''}" data-stage="${s}" aria-pressed="${state.stage===s}" data-action="setStage" data-value="${esc(s)}">${s}</button>`).join('')}</div>${c.stageTreatmentNote ? `<p class="fine"${stagingData.other[c.id] && !c.stageOverview ? ' id="card-staging" tabindex="-1"' : ''}>${esc(c.stageTreatmentNote)}</p>` : ''}
 ${stagingData.other[c.id] === 'Lugano' ? `<p class="fine"${c.stageOverview ? '' : ' id="card-staging" tabindex="-1"'}>Распространённость определяют по Lugano. При выборе терапии дополнительно учитывают гистотип, объём поражения и факторы риска. ${treatmentSource('https://www.ncbi.nlm.nih.gov/books/NBK66038/table/CDR0000062675__176/', 'Критерии Lugano')}</p>` : ''}<p id="stageContent" aria-live="polite"><b>${state.stage}:</b> ${esc(c[state.stage])}</p>${renderStageCriteria(c, state.stage)}${renderStageSituations(c.stageSituations?.[state.stage])}${cardTakeaway(c, state.stage)}${stageExtras(c)}</div>`}${relatedCardLinks(c)}<div class="notice"><b>Статус:</b> редакционный черновик. Независимая медицинская проверка не проведена.</div>${c.references?.length ? `<div class="sources">Источники по нозологии: ${c.references.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</div>` : ''}<div class="sources">Источники для проверки: ${sources.map(([n,u])=>`<a href="${externalHref(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</div>`,'catalog')}
 
 // Редакционные примеры режимов. Не использовать как индивидуальные назначения.
@@ -2646,6 +2654,19 @@ function regimenOptionList(rules) {
 
 const THERAPY_COMPLICATIONS = [
   {
+    id: 'hypercalcemia',
+    aliases: 'гиперкальциемия кальций ПТГ карцинома паращитовидной железы',
+    title: 'Опухолевая гиперкальциемия',
+    signs: 'Слабость, запор, полиурия, обезвоживание, спутанность сознания или аритмия. При клиническом несоответствии, выраженной гипоальбуминемии или нарушении кислотно-основного состояния измерить ионизированный кальций.',
+    urgent: 'Тяжёлая гиперкальциемия (>3,5 ммоль/л) или неврологические, сердечные симптомы и выраженное обезвоживание требуют неотложной очной оценки.',
+    steps: [
+      'Оценить ЭКГ, объёмный статус, функцию почек, кальций, фосфат, магний и ПТГ. Начать внутривенную регидратацию изотоническим раствором по состоянию; следить за перегрузкой объёмом.',
+      'При тяжёлой гиперкальциемии Endocrine Society предлагает кальцитонин вместе с внутривенным бисфосфонатом или деносумабом. Кальцитонин ограничивают 48–72 часами. Выбор антирезорбтивной терапии зависит от функции почек и клинического контекста.',
+      'При карциноме паращитовидной железы согласовать добавление цинакальцета и возможность локального лечения с профильной командой.',
+    ],
+    sources: [['Endocrine Society · опухолевая гиперкальциемия', 'https://www.endocrine.org/clinical-practice-guidelines/hypercalcemia']],
+  },
+  {
     id: 'febrile-neutropenia',
     aliases: 'ФН лихорадка при нейтропении нейтропеническая лихорадка',
     title: 'Фебрильная нейтропения',
@@ -2711,7 +2732,7 @@ const THERAPY_COMPLICATIONS = [
 function therapyComplicationsPage() {
   return shell('Осложнения лекарственной терапии', `
     <p><a class="back" href="#regimens">← Указатель лекарственных схем</a></p>
-    <p class="muted">Первичная оценка осложнений противоопухолевой терапии у взрослых. Для лечения используйте полный протокол учреждения.</p>
+    <p class="muted">Первичная оценка осложнений опухолевого процесса и противоопухолевой терапии у взрослых. Для лечения используйте полный протокол учреждения.</p>
     <p><a class="btn secondary" href="#scales/ctcae">Степени токсичности · CTCAE v6.0</a></p>
     ${THERAPY_COMPLICATIONS.map(topic => `<details class="marker-entry"${state.complication === topic.id ? ' open' : ''}>
       <summary>${esc(topic.title)}</summary>
@@ -4330,7 +4351,12 @@ function stageExtras(c, stage = state.stage) {
     'FDA отозвало одобрение таземетостата в июне 2026 года после выявления повышенного риска вторичных гематологических злокачественных опухолей. Регуляторный статус вне США уточняется отдельно.',
     'https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals'
   ] : treatment?.intro;
-  return renderTreatmentTabs(renderDrugContent(c.id, stage, intro, c.stageDetails?.[stage]?.drugNote), renderSurgeryContent(surgery));
+  const radiotherapy = c.stageDetails?.[stage]?.radiotherapy;
+  const radiotherapyBlock = radiotherapy ? `<section class="notice">
+    <h3>Лучевая терапия</h3><p>${esc(radiotherapy[0])}</p>
+    <p class="fine">${treatmentSource(radiotherapy[1], 'Источник лучевой тактики')}</p>
+  </section>` : '';
+  return radiotherapyBlock + renderTreatmentTabs(renderDrugContent(c.id, stage, intro, c.stageDetails?.[stage]?.drugNote), renderSurgeryContent(surgery));
 }
 
 function renderDrugContent(id, stage, intro, drugNote = STAGE_DRUG_NOTES[id]?.[stage]) {
@@ -4344,13 +4370,14 @@ function renderDrugContent(id, stage, intro, drugNote = STAGE_DRUG_NOTES[id]?.[s
 
 function renderSurgeryContent(surgery) {
   const algorithm = SURGICAL_ALGORITHMS.find(item => item.cards.includes(state.card));
+  const algorithmLabel = ['c100', 'c101', 'c102'].includes(state.card) ? 'Алгоритм диагностической биопсии' : 'Подробный хирургический алгоритм';
   const algorithmLink = algorithm ? '#surgery/' + algorithm.id + '/' + state.card + '/' + encodeURIComponent(state.stage) : null;
   return `<div class="notice" style="margin:10px 0">
     ${surgery?.procedure ? `<p>${esc(surgery.procedure)}</p>
       ${surgery.limits ? `<p><b>Ограничения и противопоказания.</b> ${esc(surgery.limits)}</p>` : ''}`
       : '<p>Для этой стадии в карточке нет отдельного хирургического алгоритма. Решение зависит от нозологии, резектабельности и цели лечения.</p>'}
     ${surgery?.url ? `<p class="fine">${treatmentSource(surgery.url, 'Источник хирургической тактики')}</p>` : ''}
-    ${algorithmLink ? `<p><a class="btn secondary" href="${esc(algorithmLink)}">Подробный хирургический алгоритм</a></p>` : ''}
+    ${algorithmLink ? `<p><a class="btn secondary" href="${esc(algorithmLink)}">${algorithmLabel}</a></p>` : ''}
   </div>`;
 }
 
@@ -4361,8 +4388,8 @@ function renderTreatmentTabs(drugContent, surgeryContent) {
       <button class="tab ${drugsSelected ? 'selected' : ''}" data-treatment="drugs" aria-pressed="${drugsSelected}" data-action="setTreatmentTab" data-value="drugs">Препараты · дозировки · курсы</button>
       <button class="tab ${drugsSelected ? '' : 'selected'}" data-treatment="surgery" aria-pressed="${!drugsSelected}" data-action="setTreatmentTab" data-value="surgery">Хирургическое лечение</button>
     </div>
-    <div class="treatment-content ${drugsSelected ? '' : 'print-only'}">${drugContent}</div>
-    <div class="treatment-content ${drugsSelected ? 'print-only' : ''}">${surgeryContent}</div>
+    <div class="treatment-content ${drugsSelected ? '' : 'print-only'}"><h3 class="print-treatment-title">Лекарственная тактика</h3>${drugContent}</div>
+    <div class="treatment-content ${drugsSelected ? 'print-only' : ''}"><h3 class="print-treatment-title">Хирургическая тактика</h3>${surgeryContent}</div>
   </div>`;
 }
 
@@ -4401,6 +4428,7 @@ const stagingNames = new Map(stagingCards.map(card => [card.id, normalizeSearch(
 function stagingCardLink(id) {
   const card = DATA.find(item => item.id === id);
   if (card?.stageOverview?.sections) return `<a class="btn secondary" href="#card/${esc(id)}/staging">Критерии стадирования</a>`;
+  if (id === 'c104') return '<a class="btn secondary" href="#card/c104/staging">Критерии градации</a>';
   const entries = stagingByCard.get(id);
   if (entries?.length) return `<a class="btn secondary" href="#tnm/${esc(entries.length === 1 ? entries[0].id : id)}">Открыть стадирование</a>`;
   return stagingData.other[id] ? `<a class="btn secondary" href="#card/${esc(id)}/staging">Открыть стадирование</a>` : '';
@@ -5394,7 +5422,7 @@ const SURGICAL_CARD_NOTES = [
   ['c102', 'Подтвердить подтип на репрезентативной ткани и уточнить клиническую первичную локализацию.', 'Описать CD30 и ALK; исключить первичную кожную и имплант-ассоциированную формы.', '2026-12-10'],
   ['c103', 'Биопсия доступного очага. Локальную процедуру выбирать по симптомам и риску осложнений.', 'Оценить сосудистую морфологию и ядерную экспрессию HHV-8 LANA-1.', '2026-12-10'],
   ['c104', 'Оценить вовлечение сосудов, синусов и функционально значимых структур. Планировать максимально безопасную резекцию.', 'Указать CNS WHO grade, основание для grade 3 и макроскопический объём удаления.', '2026-12-10'],
-  ['c105', 'Оценить распространение и контролировать гиперкальциемию до операции. При подозрении на карциному планировать удаление en bloc.', 'Указать инвазию, края, состояние капсулы, поражение узлов и категории TNM.', '2026-12-10'],
+  ['c105', 'Оценить распространение, контролировать гиперкальциемию и спланировать удаление en bloc с ипсилатеральной лобоистмэктомией. Объём лимфодиссекции определить до операции; после резекции организовать серийный контроль кальция, фосфата, магния и ПТГ.', 'Указать инвазию, края, состояние капсулы, поражение узлов и категории TNM.', '2026-12-10'],
   ['c106', 'Сопоставить бронхоскопию и КТ, определить длину резекции и возможность безопасной реконструкции. При угрозе обструкции сформировать срочный план контроля дыхательных путей.', 'Указать гистотип, подслизистое или периневральное распространение, проксимальный и дистальный края и статус узлов.', '2026-12-10'],
   ['c098', 'По КТ и/или стадирующей лапароскопии оценить внутрибрюшную нагрузку, поражение тонкой кишки и шанс полной циторедукции. Объём CRS и возможность HIPEC определяет специализированный центр.', 'Указать гистотип, распределение болезни и зоны забора материала. В операционном протоколе зафиксировать PCI и полноту циторедукции (CC).', '2026-12-07'],
   ['c099', 'Спланировать локальный контроль с профильной командой. Сопоставить анатомические границы, функцию, статус шейных узлов и возможность резекции с отрицательными краями.', 'Указать первичную локализацию, глубоко вовлечённые структуры, края, поражение узлов и pTNM по CAP.', '2026-12-07'],
