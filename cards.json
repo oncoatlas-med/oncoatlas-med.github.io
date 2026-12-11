@@ -1428,6 +1428,12 @@
     "diagnostics": "Рентгенография, МРТ и/или КТ первичного очага и КТ грудной клетки. Биопсию направляют на наиболее подозрительный компонент по данным визуализации. Патоморфологический grade сопоставляют с изображениями.",
     "markers": "Сывороточного маркера для диагностики нет.",
     "id": "c059",
+    "references": [
+      [
+        "ESMO–EURACAN–GENTURIS–ERN PaedCan · саркомы костей",
+        "https://pubmed.ncbi.nlm.nih.gov/34500044/"
+      ]
+    ],
     "number": 59,
     "icd10": [
       "C40",
@@ -1450,6 +1456,12 @@
     "diagnostics": "МРТ первичной области, КТ для оценки костных границ и КТ грудной клетки. Морфологию и ИГХ оценивают в профильном центре, доступ к биопсии планируют с учётом будущего лечения.",
     "markers": "Валидированного сывороточного онкомаркера нет.",
     "id": "c060",
+    "references": [
+      [
+        "ESMO–EURACAN–GENTURIS–ERN PaedCan · саркомы костей",
+        "https://pubmed.ncbi.nlm.nih.gov/34500044/"
+      ]
+    ],
     "number": 60,
     "icd10": [
       "C41.0",
@@ -4488,7 +4500,7 @@
       ],
       [
         "NRG/RTOG 0539 · высокий риск",
-        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5693166/"
+        "https://pubmed.ncbi.nlm.nih.gov/31786276/"
       ]
     ],
     "relatedCards": [
@@ -4514,7 +4526,7 @@
         "takeaway": "Резекция, затем фракционированная ЛТ.",
         "radiotherapy": [
           "После максимально безопасной резекции показана фракционированная ЛТ, в том числе после полного удаления. Референсный режим NRG/RTOG 0539 для высокого риска: 60 Гр за 30 фракций для объёма высокого риска. Объёмы, методику и дозовые ограничения определяет радиотерапевт по локализации и состоянию пациента.",
-          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5693166/"
+          "https://pubmed.ncbi.nlm.nih.gov/31786276/"
         ]
       },
       "Рецидив": {
@@ -5804,7 +5816,7 @@
       ],
       [
         "EANO · эпендимальные опухоли",
-        "https://www.eano.eu/publications/eano-guidelines/eano-guidelines-for-the-diagnosis-and-treatment/"
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5909649/"
       ]
     ],
     "stages": [
@@ -5845,7 +5857,7 @@
         "takeaway": "Максимально безопасная резекция и решение о фокальной ЛТ.",
         "radiotherapy": [
           "Фокальную послеоперационную ЛТ планируют по остаточной опухоли, возрасту и протоколу. У взрослых обычно показана при grade 3 или после неполной резекции grade 2.",
-          "https://www.eano.eu/publications/eano-guidelines/eano-guidelines-for-the-diagnosis-and-treatment/"
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5909649/"
         ]
       },
       "Локализованная спинальная": {
@@ -5860,7 +5872,7 @@
         "takeaway": "Полнота резекции и биология определяют роль ЛТ.",
         "radiotherapy": [
           "При показаниях — фокальное облучение. Учитывают состояние спинного мозга, объём остатка, степень и молекулярную группу.",
-          "https://www.eano.eu/publications/eano-guidelines/eano-guidelines-for-the-diagnosis-and-treatment/"
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5909649/"
         ]
       },
       "Диссеминация ЦНС": {
@@ -5875,7 +5887,7 @@
         "takeaway": "Диссеминация меняет поле облучения.",
         "radiotherapy": [
           "При подтверждённой диссеминации и подходящем профиле обсуждают краниоспинальную ЛТ с локальным усилением дозы на очаги.",
-          "https://www.eano.eu/publications/eano-guidelines/eano-guidelines-for-the-diagnosis-and-treatment/"
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5909649/"
         ]
       },
       "Рецидив": {
@@ -5890,7 +5902,7 @@
         "takeaway": "При рецидиве сначала оценить локальные варианты.",
         "radiotherapy": [
           "При реоблучении оценивают прежние планы, интервал и суммарную дозу на критические структуры.",
-          "https://www.eano.eu/publications/eano-guidelines/eano-guidelines-for-the-diagnosis-and-treatment/"
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5909649/"
         ]
       }
     },
