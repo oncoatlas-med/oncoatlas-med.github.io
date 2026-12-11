@@ -1,0 +1,116 @@
+id	Нозология	Представлений	С дозовым протоколом	С хирургической тактикой	С отдельной памяткой	Хирургические алгоритмы	Ссылки на видео
+c001	Аденокарцинома лёгкого	4	4	4	4	lung	https://www.ctsnet.org/article-video/uniportal-vats-right-lower-lobectomy-and-lymphadenectomy-step-step/
+c002	Плоскоклеточный рак лёгкого	4	4	4	4	lung	https://www.ctsnet.org/article-video/uniportal-vats-right-lower-lobectomy-and-lymphadenectomy-step-step/
+c003	Мелкоклеточный рак лёгкого	4	4	4	4	c003	https://www.ctsnet.org/article-video/uniportal-vats-right-lower-lobectomy-and-lymphadenectomy-step-step/
+c004	Рак молочной железы	4	4	4	4	breast	https://jomi.com/article/227/lumpectomy-and-sentinel-lymph-node-biopsy-using-lumicell-system-for-intraoperative-detection-of-residual-cancer/video
+c005	Колоректальная аденокарцинома	4	3	4	4	colon	https://jomi.com/article/29/open-left-colectomy-for-colon-cancer%3A-left-colon-and-sigmoid-resection-with-colostomy-formation/video | https://www.youtube.com/watch?v=M3AMiFKFcpE
+c006	Рак желудка	4	4	4	4	stomach	https://www.youtube.com/watch?v=Bl91Mc4cuAY
+c007	Рак пищевода	4	3	4	4	esophagus	https://www.ctsnet.org/article-video/standardized-operative-approach-total-minimally-invasive-ivor-lewis-esophagectomy-hostile/
+c008	Аденокарцинома поджелудочной железы	4	4	4	4	pancreas	https://jomi.com/article/15/whipple-procedure-for-carcinoma-of-the-pancreas/video
+c009	Гепатоцеллюлярная карцинома	4	2	4	4	c009	https://jomi.com/article/485/robotic-hepatectomy-for-a-segment-vvi-suspected-hcc-lesion-with-cholecystectomy-and-evaluation-by-ultrasound-and-excisional-biopsy-of-a-segment-ivb-lesion/video
+c010	Холангиокарцинома	4	4	4	4	c010	https://www.sciencedirect.com/science/article/pii/S2666676623000078
+c011	Рак почки (светлоклеточный)	4	3	4	4	kidney	https://www.youtube.com/watch?v=gdg7EhsKki8
+c012	Уротелиальный рак мочевого пузыря	4	4	4	4	bladder	https://www.sciencedirect.com/science/article/pii/S2590089725000490
+c013	Рак предстательной железы	4	3	4	4	prostate	https://www.youtube.com/watch?v=toDWThY48Z0 | https://www.youtube.com/watch?v=uLixCk2_Syg
+c014	Герминогенные опухоли яичка	3	3	3	3	c014	https://www.youtube.com/watch?v=-UgvcRIuXmk
+c015	Рак эндометрия	4	3	4	4	endometrium	https://www.youtube.com/watch?v=yQXH2oxADS0
+c016	Эпителиальный рак яичника, маточной трубы и первичная перитонеальная карцинома	4	4	4	4	ovary	https://edu360.igcs.org/AssetListing/Surgical-Film-Library-12733/Radical-Upper-Abdominal-Debulking-Surgery-For-High-Grade-Ovarian-Carcinoma-25753
+c017	Рак шейки матки	4	4	4	4	c017	https://www.sciencedirect.com/science/article/pii/S1553465024001730
+c018	Рак вульвы	4	2	4	4	c018	https://ijgc.bmj.com/content/ijgc/31/2/300
+c019	Плоскоклеточный рак головы и шеи	4	2	4	4	c019	https://doi.org/10.1002/hed.28105
+c020	Дифференцированный рак щитовидной железы	4	2	4	4	thyroid	https://jomi.com/article/462/open-total-thyroidectomy-and-central-neck-dissection-for-papillary-thyroid-cancer-in-the-setting-of-hashimotos-thyroiditis/video
+c021	Медуллярный рак щитовидной железы	4	2	4	4	c021	https://www.youtube.com/watch?v=M4UDc2jUYmE
+c022	Меланома кожи	4	3	4	4	melanoma	https://jomi.com/article/337/wide-local-excision-of-an-intermediate-thickness-back-melanoma-with-a-sentinel-lymph-node-biopsy-of-left-axillary-lymph-nodes/video
+c023	Мягкотканная саркома	4	2	4	4	c023	https://www.aaos.org/videos/video-detail-page/?id=26965__Videos
+c024	Гастроинтестинальная стромальная опухоль (GIST)	4	4	4	4	c024	https://www.sages.org/video/v276-laparoscopic-gastric-wedge-resection-for-a-massive-gist/
+c025	Глиобластома	1	1	1	1	c025	https://www.youtube.com/watch?v=xDCB7v9xC9Q
+c026	Классическая лимфома Ходжкина	4	4	4	4		
+c027	Диффузная B-крупноклеточная лимфома	4	4	4	4		
+c028	Фолликулярная лимфома	4	3	4	4		
+c029	Множественная миелома	1	1	1	1	c029	
+c030	Острый миелоидный лейкоз	1	1	1	1		
+c031	Хронический миелоидный лейкоз	1	1	1	1		
+c032	Нейроэндокринная опухоль тонкой кишки	4	2	4	4	c032	https://www.youtube.com/watch?v=d5UtlD2UMC4
+c033	Нейроэндокринная опухоль поджелудочной железы	4	2	4	4	c033	https://pubmed.ncbi.nlm.nih.gov/38017126/
+c034	Рак анального канала	4	4	4	4	c034	https://pmc.ncbi.nlm.nih.gov/articles/PMC11701453/
+c035	Рак полового члена	4	2	4	4	c035	https://www.youtube.com/watch?v=rm6bSkNR9Gw
+c036	Мезотелиома плевры	4	3	4	4	c036	https://www.ctsnet.org/article-video/laser-assisted-extended-pleurectomy-decortication-malignant-pleural-mesothelioma/
+c037	Рак кожи (плоскоклеточный)	4	2	4	4	c037	https://jomi.com/article/290.16/squamous-cell-carcinoma-excision-from-right-forearm-with-split-thickness-skin-graft-from-the-thigh/video
+c038	Рак носоглотки	4	4	4	4	c038	https://vcm.edpsciences.org/10.1051/vcm/2021001#V1
+c039	Первичный рак влагалища	4	3	4	4	c039	https://pubmed.ncbi.nlm.nih.gov/26825828/
+c040	Саркомы матки	4	2	4	4	c040	https://ejgo.org/src/sm/jgo-34-e21-s001.mp4
+c041	Гестационная трофобластическая неоплазия	4	4	4	4	c041	
+c042	Злокачественные герминогенные опухоли яичников	4	4	4	4	c042	https://www.youtube.com/watch?v=pOkLjdgNXdQ
+c043	Опухоли стромы полового тяжа яичников	4	3	4	4	c043	https://pubmed.ncbi.nlm.nih.gov/40212140/
+c044	Аденокарцинома прямой кишки	4	3	4	4	rectum	https://jomi.com/article/343/robotic-low-anterior-resection-with-diverting-loop-ileostomy-for-locally-advanced-rectal-cancer/video
+c045	Базальноклеточный рак кожи (базалиома)	4	2	4	4	c045	https://jomi.com/article/513/lower-eyelid-full-thickness-lid-margin-repair-for-8-mm-defect-following-mohs-surgery-for-basal-cell-carcinoma/video
+c046	Хронический лимфолейкоз / лимфома из малых лимфоцитов (ХЛЛ/ЛМЛ)	1	1	1	1		
+c047	Плоскоклеточный рак полости рта	4	2	4	4	c047	https://pubmed.ncbi.nlm.nih.gov/34148818/
+c048	Плоскоклеточный рак ротоглотки	4	3	4	4	c048	https://pie.med.utoronto.ca/TVASurg/project/tors-radical-tonsillectomy/
+c049	Плоскоклеточный рак гортани	4	2	4	4	c049	https://www.youtube.com/watch?v=NsXqkJOKnpQ
+c050	Острый лимфобластный лейкоз у взрослых (ОЛЛ)	1	1	1	1		
+c051	Уротелиальный рак верхних мочевых путей (лоханки и мочеточника)	4	3	4	4	c051	https://www.youtube.com/watch?v=67szTirQvf4
+c052	Плоскоклеточный рак гортаноглотки	4	2	4	4	c052	https://www.youtube.com/watch?v=cSN-rSLgbps
+c053	Рак желчного пузыря	4	4	4	4	c053	https://www.youtube.com/watch?v=ZHQ96SCR1fw
+c054	Аденокарцинома тонкой кишки	4	3	4	4	c054	https://ls.amegroups.org/article/view/7294/html
+c055	Папиллярный почечно-клеточный рак	4	1	4	4	kidney	https://www.youtube.com/watch?v=gdg7EhsKki8
+c056	Мантийноклеточная лимфома	1	1	1	1		
+c057	Остеосаркома	4	3	4	4	c057	https://www.youtube.com/watch?v=fFL4k8kCAf8
+c058	Саркома Юинга	3	3	3	3	c058	https://www.aaos.org/videos/video-detail-page/?cc=OVT&id=25464__Videos
+c059	Хондросаркома кости	4	0	4	4	c059	https://www.youtube.com/watch?v=SYVRGXWcB7A
+c060	Хордома	4	0	4	4	c060	https://pubmed.ncbi.nlm.nih.gov/36284779/
+c061	Липосаркома	4	1	4	4	c061	https://www.sages.org/video/v267-robot-assisted-resection-of-a-retroperitoneal-lipomatous-mass/
+c062	Внеутробная лейомиосаркома	4	1	4	4	c062	https://pubmed.ncbi.nlm.nih.gov/27618703/
+c063	Синовиальная саркома	4	1	4	4	c063	https://pmc.ncbi.nlm.nih.gov/articles/PMC9735421/
+c064	Тимома	4	2	4	4	c064	https://www.ctsnet.org/article-video/vessel-sealer-assisted-robotic-thymectomy/
+c065	Карцинома тимуса	4	2	4	4	c065	https://www.ctsnet.org/article-video/robotic-excision-thymic-carcinoma-along-thymectomy-and-excision-pericardium/
+c066	Злокачественные опухоли слюнных желёз	4	1	4	4	c066	https://jomi.com/article/516/subtotal-parotidectomy-and-unilateral-lateral-neck-dissection-levels-ii-iii-and-iv-for-right-parotid-mucoepidermoid-carcinoma-involving-the-deep-and-superficial-lobes-and-extending-into-parapharyngeal-space/video
+c067	Анапластический рак щитовидной железы	1	1	1	1	c067	
+c068	Карцинома Меркеля	4	2	4	4	c068	
+c069	Астроцитома, IDH-мутантная	3	3	3	3	c069	https://pubmed.ncbi.nlm.nih.gov/38953629/
+c070	Олигодендроглиома, IDH-мутантная, с коделецией 1p/19q	2	2	2	2	c070	https://www.youtube.com/watch?v=Mq8c55Xum8k
+c071	Карциноиды лёгкого — типичный и атипичный	4	1	4	4	c071	https://www.ctsnet.org/article-video/right-main-bronchus-sleeve-resection/
+c072	Адренокортикальный рак	4	3	4	4	c072	https://www.youtube.com/watch?v=8CYBoqGm5z4
+c073	Плоскоклеточный рак полости носа и околоносовых пазух	4	2	4	4	c073	https://pmc.ncbi.nlm.nih.gov/articles/PMC9440979/
+c074	Хромофобный почечно-клеточный рак	4	1	4	4	c074	https://www.youtube.com/watch?v=pawYxbKgfdQ
+c075	Ангиосаркома	4	2	4	4	c075	https://www.youtube.com/watch?v=C0mxheI0VmE
+c076	Волосатоклеточный лейкоз	1	1	1	1		
+c077	Увеальная меланома	4	1	4	4	c077	https://pmc.ncbi.nlm.nih.gov/articles/PMC11232867/
+c078	Аденокарцинома ампулы большого дуоденального сосочка	4	3	4	4	c078	https://www.youtube.com/watch?v=DHhTFR9iOls
+c079	Аденокарцинома аппендикса	4	2	4	4	c079	https://www.youtube.com/watch?v=M3AMiFKFcpE
+c080	Первичная лимфома ЦНС	1	1	1	1		
+c081	Лимфома Беркитта у взрослых	1	1	1	1		
+c082	MALT-лимфома желудка	1	1	1	1		
+c083	Крупноклеточная нейроэндокринная карцинома лёгкого	4	3	4	4	c083	https://www.ctsnet.org/article-video/uniportal-vats-right-lower-lobectomy-and-lymphadenectomy-step-step/
+c084	Злокачественная опухоль оболочек периферических нервов (MPNST)	4	2	4	4	c084	https://www.aaos.org/videos/video-detail-page/?id=25568__Videos
+c085	Острый промиелоцитарный лейкоз с PML::RARA	3	2	3	3		
+c086	Первичная карцинома уретры	4	2	4	4	c086	https://www.vjsm.info/videos/all/distal-urethrectomy-with-neourethra-reconstruction-for-localized-disease-a-step-by-step-surgical-technique
+c087	Внегонадные герминогенные опухоли у взрослых	3	2	3	3	c087	https://www.ctsnet.org/article-video/robotic-resection-residual-mediastinal-germ-cell-tumor-pulmonary-and-pericardial-involvement/
+c088	Обонятельная нейробластома (эстезионейробластома)	3	1	3	3	c088	https://pmc.ncbi.nlm.nih.gov/articles/PMC13431726/
+c089	Метастатическое ЗНО с невыявленным первичным очагом (CUP)	2	1	2	2	c089	
+c090	Ретинобластома	4	1	4	4	c090	https://cehjournal.org/articles/10.56920/cehj.330
+c091	Нефробластома (опухоль Вильмса)	3	1	3	3	c091	
+c092	Нейробластома	4	1	4	4	c092	https://pmc.ncbi.nlm.nih.gov/articles/PMC11354942/
+c093	Рабдомиосаркома у детей и подростков	4	2	4	4	c093	
+c094	Медуллобластома у детей и подростков	4	1	4	4	c094	https://pmc.ncbi.nlm.nih.gov/articles/PMC13726826/
+c095	Нейроэндокринная опухоль прямой кишки	4	1	4	4	c095	https://pmc.ncbi.nlm.nih.gov/articles/PMC11998635/
+c096	Нейроэндокринная опухоль аппендикса	4	1	4	4	c096	
+c097	Низкодифференцированная нейроэндокринная карцинома ЖКТ и поджелудочной железы	4	1	4	4	c097	
+c098	Диффузная злокачественная мезотелиома брюшины	3	1	3	3	c098	https://www.youtube.com/watch?v=x1ahir9CSBs
+c099	Меланома слизистых оболочек головы и шеи	4	2	4	4	c099	https://pmc.ncbi.nlm.nih.gov/articles/PMC13067213/
+c100	Периферическая Т-клеточная лимфома, БДУ	5	4	5	5	c100	
+c101	Нодулярная лимфома из Т-фолликулярных хелперов	5	4	5	5	c101	
+c102	Системная анапластическая крупноклеточная лимфома	5	4	5	5	c102	
+c103	Саркома Капоши	4	1	4	4	c103	
+c104	Менингиома CNS WHO grade 3	2	0	2	2	c104	
+c105	Карцинома паращитовидной железы	3	2	3	3	c105	
+c106	Первичные карциномы трахеи	3	0	3	3	c106	https://www.ctsnet.org/article-video/uniportal-non-intubated-thoracoscopic-distal-tracheal-resection-and-primary-anastomosis-for-adenoid-cystic-carcinoma/
+c107	Острый лимфобластный лейкоз у детей	4	0	4	4	c107	
+c108	Миелодиспластические новообразования (МДС)	3	1	3	3	c108	
+c109	Истинная полицитемия	3	0	3	3	c109	
+c110	Эссенциальная тромбоцитемия	3	0	3	3	c110	
+c111	Первичный миелофиброз	3	0	3	3	c111	
+c112	Селезёночная лимфома маргинальной зоны	3	1	3	3	c112	
+c113	Нодальная лимфома маргинальной зоны	5	2	5	5	c113	
+c114	Внежелудочная MALT-лимфома	5	2	5	5	c114	
+c115	Эпендимома ЦНС	4	0	4	4	c115	https://www.youtube.com/watch?v=lcHhymSvSqU
