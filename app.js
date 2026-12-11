@@ -4576,11 +4576,11 @@ function recistInterpretation(base, nadir, current, newLesion, format) {
   if (nadir === 0 && current > 0) {
     return 'Повторное появление измеряемого очага после нулевой суммы. Для классификации уточните предшествующий общий ответ и характер очага.' + change;
   }
-  if (nadir > 0 && current >= 1.2 * nadir && changeFromNadir >= 5) {
+  if (nadir > 0 && 5 * current >= 6 * nadir && changeFromNadir >= 5) {
     return `PD по таргетным очагам — рост от надира на ${format(100 * changeFromNadir / nadir, 1)}% и ${format(changeFromNadir, 1)} мм.` + change;
   }
   if (current === 0) return 'Возможен CR — текущая сумма равна нулю. Подтвердите полный ответ по очагам и лимфоузлам.' + change;
-  if (current <= 0.7 * base) return 'Критерий PR по размерам выполнен — снижение от исходной суммы на 30% или более. Проверьте также критерии CR.' + change;
+  if (10 * current <= 7 * base) return 'Критерий PR по размерам выполнен — снижение от исходной суммы на 30% или более. Проверьте также критерии CR.' + change;
   return 'Размеры соответствуют критерию SD — пороги PR и PD по сумме диаметров не достигнуты.' + change;
 }
 

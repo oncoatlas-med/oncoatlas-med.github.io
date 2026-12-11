@@ -77,6 +77,7 @@ const app = read('app.js');
 new Script(app, {filename: 'app.js'});
 const data = runInNewContext(app.replace(/\nstart\(\);\n$/, '\n') + `
   ({
+    recistBoundary: recistInterpretation(90, 90, 63, false, String),
     groups: [STAGE_PROTOCOLS, SURGERY_DETAILS, BREAST_TREATMENT, NEXT_TREATMENT, LUNG_TREATMENT,
       VERIFIED_TREATMENT_2026, AUDITED_10_REGIMENS, SECOND_PASS_REGIMENS, THIRD_PASS_REGIMENS,
       FOURTH_PASS_REGIMENS, FIFTH_PASS_REGIMENS, SIXTH_PASS_HEMATOLOGY, SEVENTH_PASS_REGIMENS,
@@ -128,6 +129,7 @@ const data = runInNewContext(app.replace(/\nstart\(\);\n$/, '\n') + `
     })))
   })
 `, {document:{addEventListener() {}, querySelectorAll() { return []; }}, window:{ONCO_CARDS:cards, ONCO_REGIMENS:additionalRegimens, ONCO_STAGING:staging, addEventListener() {}}});
+assert.match(data.recistBoundary, /Критерий PR/);
 assert.deepEqual([...data.nonTnm].sort(), contextualCards);
 for (const {id, title, code, global} of data.catalogSearch) {
   assert.ok(title && code && global, id + ' missing from search');
