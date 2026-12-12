@@ -4564,7 +4564,7 @@ function calculate(id){const v=k=>{let s=$(`#${id}_${k}`)?.value;return s===''||
     const grade = score <= -2.60 ? 1 : score <= -1.39 ? 2 : 3;
     out = f(score, 3) + ' · ALBI ' + grade;
   }
-}if(id==='bsa'&&valid(v('h'),v('w'))&&v('h')>0&&v('w')>0)out=f(Math.sqrt(v('h')*v('w')/3600),3)+' м²';if(id==='cal'&&valid(v('auc'),v('gfr'))&&v('auc')>0&&v('gfr')>0&&v('gfr')<=250)out=f(v('auc')*(v('gfr')+25),0)+' мг (расчёт, не назначение)';if(id==='ckdepi'&&valid(v('age'),v('scr'))&&v('age')>=18&&v('age')<=120&&v('scr')>0){const female=v('sex')===1,creat=v('scr')/88.4,k=female?0.7:0.9,alpha=female?-0.241:-0.302,ratio=creat/k;const egfr=142*Math.pow(Math.min(ratio,1),alpha)*Math.pow(Math.max(ratio,1),-1.2)*Math.pow(0.9938,v('age'))*(female?1.012:1);out=f(egfr,1)+' мл/мин/1,73 м²';if(valid(v('height'),v('weight'))&&v('height')>0&&v('weight')>0){const bsa=Math.sqrt(v('height')*v('weight')/3600);out+=' · абсолютная рСКФ '+f(egfr*bsa/1.73,1)+' мл/мин'}}if(id==='bmi'&&valid(v('bh'),v('bw'))&&v('bh')>0&&v('bw')>0)out=f(v('bw')/((v('bh')/100)**2),1)+' кг/м²';if(id==='anc'&&valid(v('wbc'),v('neu'),bands())&&v('neu')+bands()<=100)out=f(v('wbc')*(v('neu')+bands())/100,2)+' ×10⁹/л';if(id==='ca'&&valid(v('cat'),v('alb')))out=f(v('cat')+.02*(40-v('alb')),2)+' ммоль/л';if(id==='qtc'&&valid(v('qt'),v('rr'))&&v('rr')>0)out=f(v('qt')/Math.cbrt(v('rr')/1000),0)+' мс';if (id === 'recist') out = recistInterpretation(v('base'), v('nadir'), v('current'), v('newlesion') === 1, f);$(`#res_${id}`).textContent=out}
+}if(id==='bsa'&&valid(v('h'),v('w'))&&v('h')>0&&v('w')>0)out=f(Math.sqrt(v('h')*v('w')/3600),3)+' м²';if(id==='cal'&&valid(v('auc'),v('gfr'))&&v('auc')>0&&v('gfr')>0&&v('gfr')<=250)out=f(v('auc')*(v('gfr')+25),0)+' мг (расчёт, не назначение)';if(id==='ckdepi'&&valid(v('age'),v('scr'))&&v('age')>=18&&v('age')<=120&&v('scr')>0){const female=v('sex')===1,creat=v('scr')/88.4,k=female?0.7:0.9,alpha=female?-0.241:-0.302,ratio=creat/k;const egfr=142*Math.pow(Math.min(ratio,1),alpha)*Math.pow(Math.max(ratio,1),-1.2)*Math.pow(0.9938,v('age'))*(female?1.012:1);out=f(egfr,1)+' мл/мин/1,73 м²';if(valid(v('height'),v('weight'))&&v('height')>0&&v('weight')>0){const bsa=Math.sqrt(v('height')*v('weight')/3600);out+=' · абсолютная рСКФ '+f(egfr*bsa/1.73,1)+' мл/мин'}}if(id==='bmi'&&valid(v('bh'),v('bw'))&&v('bh')>0&&v('bw')>0)out=f(v('bw')/((v('bh')/100)**2),1)+' кг/м²';if(id==='anc'&&valid(v('wbc'),v('neu'),bands())&&v('neu')+bands()<=100)out=f(v('wbc')*(v('neu')+bands())/100,2)+' ×10⁹/л';if(id==='ca'&&valid(v('cat'),v('alb'))&&v('cat')>0&&v('alb')>0)out=f(v('cat')+.02*(40-v('alb')),2)+' ммоль/л';if(id==='qtc'&&valid(v('qt'),v('rr'))&&v('rr')>0&&v('qt')>0)out=f(v('qt')/Math.cbrt(v('rr')/1000),0)+' мс';if (id === 'recist') out = recistInterpretation(v('base'), v('nadir'), v('current'), v('newlesion') === 1, f);$(`#res_${id}`).textContent=out}
 function recistInterpretation(base, nadir, current, newLesion, format) {
   if (newLesion) return 'PD — прогрессирование по RECIST 1.1. Подтверждён новый опухолевый очаг.';
   if (![base, nadir, current].every(Number.isFinite) || base <= 0 || nadir < 0 || current < 0 || nadir > base) {
@@ -4884,22 +4884,75 @@ function updateR2iss() {
   result.textContent = 'ISS ' + iss + ' · R2-ISS ' + group + ' · ' + score.toLocaleString('ru-RU') + ' балла · ' + risk + ' риск.';
 }
 
+const KHORANA_FACTORS = [['pl','Тромбоциты ≥350 ×10⁹/л', 1],
+  ['hb','Hb <100 г/л или ЭПО', 1],
+  ['wbc','Лейкоциты >11 ×10⁹/л', 1],
+  ['bmi','ИМТ ≥35 кг/м²', 1]];
+
+const IMDC_FACTORS = [['time','Время от диагноза до системной терапии <1 года', 1],
+  ['kps','Karnofsky <80%', 1],
+  ['hb','Hb ниже нижней границы нормы', 1],
+  ['ca','Скорректированный Ca выше верхней границы нормы', 1],
+  ['neu','Нейтрофилы выше верхней границы нормы', 1],
+  ['pl','Тромбоциты выше верхней границы нормы', 1]];
+
+const CHILD_PUGH_FIELDS = [['cp_bili','Билирубин, мкмоль/л',['<34','34–50','>50']],
+  ['cp_alb','Альбумин, г/л',['>35','28–35','<28']],
+  ['cp_inr','INR',['<1,7','1,7–2,3','>2,3']],
+  ['cp_asc','Асцит',['Нет','Лёгкий/контролируемый','Выраженный/рефрактерный']],
+  ['cp_enc','Энцефалопатия',['Нет','I–II','III–IV']]];
+
 function scales(){return shell('Клинические шкалы',`<p><a class="btn secondary" href="#scales/rads">Инструментальная диагностика · RADS</a></p><div class="panel" id="scales-ecog" tabindex="-1"><h2>ECOG Performance Status</h2>${['0 — Полностью активен','1 — Ограничена тяжёлая активность; лёгкая работа сохранена','2 — Самообслуживание сохранено, не способен работать; активен >50% дня','3 — Ограниченное самообслуживание; в постели/кресле >50% дня','4 — Полностью обездвижен, самообслуживание невозможно','5 — Смерть'].map(s=>`<p class="scale-row">${s}</p>`).join('')}</div>
 <div class="panel" id="scales-kps" tabindex="-1"><h2>Karnofsky (KPS)</h2><p>100 — без жалоб; 90 — обычная активность, минимальные симптомы; 80 — обычная активность с усилием; 70 — обслуживает себя, не способен к обычной работе; 60 — нужна периодическая помощь; 50 — значительная помощь; 40 — инвалидизирован; 30 — госпитализация показана; 20 — тяжёлое состояние; 10 — терминальное состояние; 0 — смерть.</p></div>
-<div class="panel" id="scales-khorana" tabindex="-1"><h2>Khorana — риск ВТЭО при ХТ</h2><label class="field">Локализация<select id="kh_site" data-change="khorana"><option value="0">Другие</option><option value="1">Лёгкое, лимфома, гинекологическая, мочевой пузырь, яичко</option><option value="2">Желудок или поджелудочная железа</option></select></label>${[['kh_pl','Тромбоциты ≥350 ×10⁹/л'],['kh_hb','Hb <100 г/л или ЭПО'],['kh_wbc','Лейкоциты >11 ×10⁹/л'],['kh_bmi','ИМТ ≥35 кг/м²']].map(([id,label])=>`<label class="check"><input id="${id}" type="checkbox" data-change="khorana"> ${label}</label>`).join('')}<div class="result" id="kh_result">0 баллов — низкий риск</div><p class="fine">Шкала не заменяет оценку риска кровотечения и показаний к тромбопрофилактике.</p></div>
-<div class="panel" id="scales-child-pugh" tabindex="-1"><h2>Child–Pugh</h2>${[['cp_bili','Билирубин, мкмоль/л',['<34','34–50','>50']],['cp_alb','Альбумин, г/л',['>35','28–35','<28']],['cp_inr','INR',['<1,7','1,7–2,3','>2,3']],['cp_asc','Асцит',['Нет','Лёгкий/контролируемый','Выраженный/рефрактерный']],['cp_enc','Энцефалопатия',['Нет','I–II','III–IV']]].map(([id,label,opts])=>`<label class="field">${label}<select id="${id}" data-change="child">${opts.map((o,i)=>`<option value="${i+1}">${o}</option>`).join('')}</select></label>`).join('')}<div class="result" id="cp_result">5 баллов — класс A</div><p class="fine">Клинические категории асцита и энцефалопатии требуют врачебной оценки. Для оценки резерва печени при ГЦР также доступен <a href="#calculators/albi">калькулятор ALBI</a>.</p></div>
-<div class="panel" id="scales-imdc" tabindex="-1"><h2>IMDC — метастатический рак почки</h2>${[['im_time','Время от диагноза до системной терапии <1 года'],['im_kps','Karnofsky <80%'],['im_hb','Hb ниже нижней границы нормы'],['im_ca','Скорректированный Ca выше верхней границы нормы'],['im_neu','Нейтрофилы выше верхней границы нормы'],['im_pl','Тромбоциты выше верхней границы нормы']].map(([id,label])=>`<label class="check"><input id="${id}" type="checkbox" data-change="imdc"> ${label}</label>`).join('')}<div class="result" id="im_result">0 факторов — благоприятный риск</div></div>
+<div class="panel" id="scales-khorana" tabindex="-1"><h2>Khorana — риск ВТЭО при ХТ</h2>
+${scoreField('kh_site', 'Локализация', [[0, 'Другие'], [1, 'Лёгкое, лимфома, гинекологическая, мочевой пузырь, яичко'], [2, 'Желудок или поджелудочная железа']], 'khorana')}
+${scoreBinaryFields('kh', KHORANA_FACTORS, 'khorana')}
+<div class="result" id="kh_result" role="status">Недостаточно данных. Заполните все поля.</div>
+<p class="fine">Шкала не заменяет оценку риска кровотечения и показаний к тромбопрофилактике.</p></div>
+<div class="panel" id="scales-child-pugh" tabindex="-1"><h2>Child–Pugh</h2>
+${CHILD_PUGH_FIELDS.map(([id, label, options]) => scoreField(id, label, options.map((text, i) => [i + 1, text]), 'child')).join('')}
+<div class="result" id="cp_result" role="status">Недостаточно данных. Заполните все поля.</div>
+<p class="fine">Клинические категории асцита и энцефалопатии требуют врачебной оценки. Для оценки резерва печени при ГЦР также доступен <a href="#calculators/albi">калькулятор ALBI</a>.</p></div>
+<div class="panel" id="scales-imdc" tabindex="-1"><h2>IMDC — метастатический рак почки</h2>
+${scoreBinaryFields('im', IMDC_FACTORS, 'imdc')}
+<div class="result" id="im_result" role="status">Недостаточно данных. Заполните все поля.</div>
+</div>
 ${deauvillePanel()}
 ${ctcaePanel()}
 ${febrileNeutropeniaPanels()}
 ${r2issPanel()}
 ${imagingRadsPanel()}
 <div class="panel" id="scales-other" tabindex="-1"><h2>Другие шкалы</h2><p><b>R-ISS:</b> необходимы β2-микроглобулин, альбумин, ЛДГ и FISH; применяйте оригинальные критерии.</p></div>`)}
-function khorana(){let n=Number($('#kh_site').value)+['kh_pl','kh_hb','kh_wbc','kh_bmi'].filter(x=>$('#'+x).checked).length;$('#kh_result').textContent=n+' балл(ов) — '+(n===0?'низкий':n<=2?'промежуточный':'высокий')+' риск (исходная классификация)'}
-function child(){let n=['cp_bili','cp_alb','cp_inr','cp_asc','cp_enc'].reduce((a,x)=>a+Number($('#'+x).value),0);$('#cp_result').textContent=n+' баллов — Child–Pugh '+(n<=6?'A':n<=9?'B':'C')}
-function imdc(){let n=['im_time','im_kps','im_hb','im_ca','im_neu','im_pl'].filter(x=>$('#'+x).checked).length;$('#im_result').textContent=n+' факторов — '+(n===0?'благоприятный':n<=2?'промежуточный':'неблагоприятный')+' риск'}
-const MARKERS = window.ONCO_MARKERS ?? [];
+function showCompleteScore(selector, values, describe) {
+  $(selector).textContent = values.includes('')
+    ? 'Недостаточно данных. Заполните все поля.'
+    : describe(sumScores(values));
+}
 
+function khorana() {
+  const values = [$('#kh_site').value, ...selectedScores('kh', KHORANA_FACTORS)];
+  showCompleteScore('#kh_result', values, score => {
+    const risk = score === 0 ? 'низкий' : score <= 2 ? 'промежуточный' : 'высокий';
+    return score + ' балл(ов) — ' + risk + ' риск (исходная классификация)';
+  });
+}
+
+function child() {
+  const values = CHILD_PUGH_FIELDS.map(([id]) => $('#' + id).value);
+  showCompleteScore('#cp_result', values, score => {
+    const grade = score <= 6 ? 'A' : score <= 9 ? 'B' : 'C';
+    return score + ' баллов — Child–Pugh ' + grade;
+  });
+}
+
+function imdc() {
+  showCompleteScore('#im_result', selectedScores('im', IMDC_FACTORS), score => {
+    const risk = score === 0 ? 'благоприятный' : score <= 2 ? 'промежуточный' : 'неблагоприятный';
+    return score + ' факторов — ' + risk + ' риск';
+  });
+}
+
+const MARKERS = window.ONCO_MARKERS ?? [];
 function markers() {
   return shell('Онкомаркеры', `<p class="muted">Лабораторные онкомаркеры и показатели мониторинга. Примеры референсов относятся к указанным методам и лабораториям. Клинические пороги применимы в описанной ситуации.</p>
     <input class="search" type="search" aria-label="Поиск онкомаркера" placeholder="Найти маркер или опухоль…" data-input="filterMarkers">

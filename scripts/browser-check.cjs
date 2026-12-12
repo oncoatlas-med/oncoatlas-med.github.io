@@ -239,6 +239,23 @@ async function main() {
 
     await page.goto(home + '#regimens/complications/febrile-neutropenia');
     await page.getByRole('link', {name:'MASCC', exact:true}).click();
+    await page.locator('#mascc-burden').waitFor();
+    for (const [panel, result, low, high] of [
+      ['khorana', 'kh_result', /низкий риск/, /высокий риск/],
+      ['imdc', 'im_result', /благоприятный риск/, /неблагоприятный риск/],
+      ['child-pugh', 'cp_result', /Child–Pugh A/, /Child–Pugh C/],
+    ]) {
+      const fields = await page.locator('#scales-' + panel + ' select').all();
+      const output = page.locator('#' + result);
+      assert.match(await output.innerText(), /Недостаточно данных/);
+      for (const field of fields) await field.selectOption({index: 1});
+      assert.match(await output.innerText(), low);
+      for (const field of fields) await field.selectOption({index: 2});
+      assert.match(await output.innerText(), high);
+      await fields[0].selectOption('');
+      assert.match(await output.innerText(), /Недостаточно данных/);
+    }
+
     await page.locator('#mascc-burden').selectOption('5');
     assert.match(await page.locator('#mascc-result').innerText(), /Недостаточно данных/);
     for (const [field, value] of [['bp','5'], ['copd','4'], ['tumor','4'], ['dehydration','3'], ['outpatient','3'], ['age','2']]) {
