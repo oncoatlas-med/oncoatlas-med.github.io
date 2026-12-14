@@ -2816,6 +2816,7 @@ function buildDrugIndex() {
   for (const row of REGIMEN_INDEX) {
     const ingredients = row.protocol.drugs.map(line => normalizeSearch(line)
       .replaceAll('лейковорин', 'кальция фолинат')
+      .replaceAll('nab паклитаксел', 'наб паклитаксел')
       .replaceAll('лейпрорелина ацетат', 'лейпрорелин')
       .replaceAll('бендамустина гидрохлорид', 'бендамустин')
       .replaceAll('трастузумаб дерукстекан', 'трастузумаб_дерукстекан'));
@@ -2832,21 +2833,28 @@ function buildDrugIndex() {
 }
 
 const DRUG_INDEX = buildDrugIndex();
+const DRUG_ROWS_BY_NAME = new Map(DRUG_INDEX);
+const DRUG_LINKS_BY_PROTOCOL = new Map();
+for (const drug of DRUG_PROFILES) {
+  for (const {protocol} of DRUG_ROWS_BY_NAME.get(drug.name) ?? []) {
+    if (!DRUG_LINKS_BY_PROTOCOL.has(protocol)) DRUG_LINKS_BY_PROTOCOL.set(protocol, new Set());
+    DRUG_LINKS_BY_PROTOCOL.get(protocol).add(drug);
+  }
+}
 
 function drugLink(drug) {
   return `<a href="#regimens/drugs/${esc(drug.id)}">Карточка · ${esc(drug.name)}</a>`;
 }
 
 function protocolDrugLinks(protocol) {
-  return DRUG_PROFILES.filter(drug => DRUG_INDEX.some(([name, rows]) =>
-    name === drug.name && rows.some(row => row.protocol === protocol))).map(drugLink).join(' · ');
+  return [...(DRUG_LINKS_BY_PROTOCOL.get(protocol) ?? [])].map(drugLink).join(' · ');
 }
 
 function drugPage() {
   const drug = DRUG_PROFILES.find(item => item.id === state.drugId);
   const back = '<a class="back" href="#regimens/drugs">← Отдельные препараты</a>';
   if (!drug) return back + '<h1>Карточка не найдена</h1>';
-  const rows = DRUG_INDEX.find(([name]) => name === drug.name)?.[1] ?? [];
+  const rows = DRUG_ROWS_BY_NAME.get(drug.name) ?? [];
   const sections = [
     ['Показания и стадии ЗНО', drug.indication],
     ['Дозирование', drug.dose], ['Курс и длительность', drug.duration],
@@ -2854,16 +2862,19 @@ function drugPage() {
     ['Коррекция дозы', drug.adjust], ['Взаимодействия', drug.interactions],
     ['Безопасность и мониторинг', drug.safety],
   ];
+  const links = rows.flatMap(row => row.contexts.map(context =>
+    [context.href, `${row.card.title} · ${context.label} — ${row.protocol.regimen}`]));
+  for (const [href, label] of drug.related ?? []) links.push([href, label]);
   return `${back}<h1>${esc(drug.name)}</h1>
     <p class="muted">МНН · ${esc(drug.group)}</p>
     <section class="panel"><h2>Механизм действия</h2><p>${esc(drug.mechanism)}</p></section>
-    <p class="fine">Выбранные показания у взрослых по инструкции Великобритании. Для применения в РФ сверьте инструкцию конкретного препарата в <a href="https://grls.rosminzdrav.ru/">ГРЛС</a>.</p>
+    <p class="fine">Приведены отдельные клинические ситуации и режимы. Регистрационные показания и условия применения зависят от инструкции и страны. Для применения в РФ сверьте инструкцию конкретного препарата в <a href="https://grls.rosminzdrav.ru/">ГРЛС</a>.</p>
     ${sections.map(([title, body]) => `<section class="panel"><h2>${title}</h2><p>${esc(body)}</p></section>`).join('')}
-    <p>Источник · ${treatmentSource(drug.url, drug.product + ' · SmPC §§ 4.1–4.5, 5.1')} · Сверено ${esc(drug.checkedOn.split('-').reverse().join('.'))}</p>
-    <h2>Схемы лечения</h2>
-    <ul class="drug-schemes">${rows.flatMap(row => row.contexts.map(context =>
-      `<li><a href="${esc(context.href)}">${esc(row.card.title)} · ${esc(context.label)} — ${esc(row.protocol.regimen)}</a></li>`
-    )).join('')}</ul>`;
+    <p>Источник · ${treatmentSource(drug.url, drug.product)} · Сверено ${esc(drug.checkedOn.split('-').reverse().join('.'))}</p>
+    ${links.length ? `<h2>${rows.length ? 'Схемы лечения' : 'Связанные разделы'}</h2>
+    <ul class="drug-schemes">${links.map(([href, label]) =>
+      `<li><a href="${esc(href)}">${esc(label)}</a></li>`
+    ).join('')}</ul>` : ''}`;
 }
 
 function regimenIndexPage() {
@@ -2906,10 +2917,11 @@ function filterRegimenIndex() {
   if (state.regimenSection === 'drugs') {
     const terms = normalizeRegimenSearch(query).split(' ').filter(Boolean);
     const matches = DRUG_PROFILES.filter(drug => {
-      const key = normalizeSearch([drug.name, drug.group, drug.id, drug.product, drug.mechanism].join(' '));
+      const key = normalizeSearch([drug.name, drug.group, drug.id, drug.product, drug.mechanism].join(' '))
+        .replaceAll('наб паклитаксел', 'наб паклитаксел nab паклитаксел');
       const remaining = terms.filter(term => !key.includes(term));
       if (!remaining.length) return true;
-      const rows = DRUG_INDEX.find(([name]) => name === drug.name)?.[1] ?? [];
+      const rows = DRUG_ROWS_BY_NAME.get(drug.name) ?? [];
       return rows.some(row => {
         const context = normalizeRegimenSearch([row.protocol.regimen, row.card.title, row.card.id,
           ...row.card.icd10, CARD_SEARCH_ALIASES[row.card.id], ...row.contexts.map(c => c.label)].join(' '));

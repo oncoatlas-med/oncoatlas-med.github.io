@@ -199,9 +199,21 @@ for (const {id, stage, protocols, drugNote} of data.rows.flat()) {
   }
 }
 assert.equal(new Set(drugs.map(drug => drug.id)).size, drugs.length);
+const profileNames = new Set(drugs.map(drug => drug.name));
+assert.equal(profileNames.size, drugs.length);
+for (const name of data.drugNames) {
+  assert.ok(profileNames.has(name), name + ' missing drug card');
+}
 for (const drug of drugs) {
   assert.match(drug.id, /^[a-z0-9-]+$/);
-  assert.ok(data.drugNames.includes(drug.name), drug.id + ' missing regimen');
+  assert.ok(data.drugNames.includes(drug.name) || drug.related?.length, drug.id + ' missing clinical context');
+  for (const [href, title] of drug.related ?? []) {
+    const card = href.match(/^#card\/(c\d+)(?:\/[^\s]+)?$/);
+    const topic = /^\.\/learning-library\.html#topic-[245]$/.test(href);
+    assert.ok((topic || card && cards.some(item => item.id === card[1])) && title.trim(),
+      drug.id + ' invalid clinical context');
+  }
+  assert.equal(new URL(drug.url).protocol, 'https:', drug.id + ' missing secure source');
   for (const key of ['name', 'group', 'mechanism', 'indication', 'dose', 'duration', 'contra', 'limits',
     'adjust', 'interactions', 'safety', 'url', 'product', 'checkedOn']) {
     assert.ok(drug[key]?.trim(), drug.id + ' missing ' + key);

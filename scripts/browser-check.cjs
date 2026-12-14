@@ -175,8 +175,12 @@ async function main() {
       await page.getByRole('heading', {name:drug.name, exact:true}).waitFor();
       assert.equal(await page.locator('#app h2').first().innerText(), 'Механизм действия');
       assert.equal(await page.locator('#app .panel p').first().innerText(), drug.mechanism);
-      await page.locator('.drug-schemes a').first().click();
-      await page.locator('.treatment-regimen:focus a[href="#regimens/drugs/' + drug.id + '"]').waitFor();
+      const clinicalLink = page.locator('.drug-schemes a').first();
+      const href = await clinicalLink.getAttribute('href');
+      await clinicalLink.click();
+      if (!drug.related?.some(([relatedHref]) => relatedHref === href)) {
+        await page.locator('.treatment-regimen:focus a[href="#regimens/drugs/' + drug.id + '"]').waitFor();
+      }
       await page.goto(home + '#regimens/drugs');
     }
     await page.locator('#regimenQuery').fill('несуществующийпрепарат');
