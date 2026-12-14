@@ -8,6 +8,7 @@ const read = name => readFileSync(file(name), 'utf8');
 execFileSync(process.execPath, [file('scripts/build.mjs').pathname, '--check']);
 
 const cards = JSON.parse(read('cards.json'));
+const drugs = JSON.parse(read('drugs.json'));
 const additionalRegimens = JSON.parse(read('regimens.json'));
 const staging = JSON.parse(read('staging.json'));
 function checkSourceAddresses(value, location) {
@@ -32,7 +33,7 @@ function assertHttpsSource(value, location) {
   assert.ok(url.protocol === 'https:' && !url.username && !url.password, location);
 }
 
-for (const name of ['cards.json', 'regimens.json', 'staging.json', 'markers.json']) {
+for (const name of ['cards.json', 'drugs.json', 'regimens.json', 'staging.json', 'markers.json']) {
   checkSourceAddresses(JSON.parse(read(name)), name);
 }
 
@@ -77,6 +78,7 @@ const app = read('app.js');
 new Script(app, {filename: 'app.js'});
 const data = runInNewContext(app.replace(/\nstart\(\);\n$/, '\n') + `
   ({
+    drugNames: DRUG_INDEX.map(([name]) => name),
     recistBoundary: recistInterpretation(90, 90, 63, false, String),
     groups: [STAGE_PROTOCOLS, SURGERY_DETAILS, BREAST_TREATMENT, NEXT_TREATMENT, LUNG_TREATMENT,
       VERIFIED_TREATMENT_2026, AUDITED_10_REGIMENS, SECOND_PASS_REGIMENS, THIRD_PASS_REGIMENS,
@@ -128,7 +130,7 @@ const data = runInNewContext(app.replace(/\nstart\(\);\n$/, '\n') + `
       id: c.id, stage, protocols: regimensFor(c.id, stage), drugNote: c.stageDetails?.[stage]?.drugNote ?? STAGE_DRUG_NOTES[c.id]?.[stage]
     })))
   })
-`, {document:{addEventListener() {}, querySelectorAll() { return []; }}, window:{ONCO_CARDS:cards, ONCO_REGIMENS:additionalRegimens, ONCO_STAGING:staging, addEventListener() {}}});
+`, {document:{addEventListener() {}, querySelectorAll() { return []; }}, window:{ONCO_CARDS:cards, ONCO_DRUGS:drugs, ONCO_REGIMENS:additionalRegimens, ONCO_STAGING:staging, addEventListener() {}}});
 assert.match(data.recistBoundary, /Критерий PR/);
 assert.deepEqual([...data.nonTnm].sort(), contextualCards);
 for (const {id, title, code, global} of data.catalogSearch) {
@@ -194,6 +196,15 @@ for (const {id, stage, protocols, drugNote} of data.rows.flat()) {
   if (!protocols.length) {
     assert.ok(drugNote?.[0]?.trim(), id + ' missing drug treatment guidance at ' + stage);
     assert.equal(new URL(drugNote[1]).protocol, 'https:', id + ' missing drug guidance source');
+  }
+}
+assert.equal(new Set(drugs.map(drug => drug.id)).size, drugs.length);
+for (const drug of drugs) {
+  assert.match(drug.id, /^[a-z0-9-]+$/);
+  assert.ok(data.drugNames.includes(drug.name), drug.id + ' missing regimen');
+  for (const key of ['name', 'group', 'mechanism', 'indication', 'dose', 'duration', 'contra', 'limits',
+    'adjust', 'interactions', 'safety', 'url', 'product', 'checkedOn']) {
+    assert.ok(drug[key]?.trim(), drug.id + ' missing ' + key);
   }
 }
 const protocols = new Set();

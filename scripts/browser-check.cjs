@@ -168,6 +168,17 @@ async function main() {
     assert.equal(await page.locator('#regimenResults summary').count(), 1);
     await page.locator('#regimenResults summary').click();
     await page.locator('#regimenResults a[href^="#card/c001/III/"]').first().waitFor();
+    await page.locator('#regimenQuery').fill('');
+    await page.locator('#profilesOnly').check();
+    const profiles = require('../drugs.json');
+    assert.equal(await page.locator('#regimenResults summary').count(), profiles.length);
+    for (const drug of profiles) {
+      await page.locator('#regimenResults a[href="#regimens/drugs/' + drug.id + '"]').click();
+      await page.getByRole('heading', {name:drug.name, exact:true}).waitFor();
+      await page.locator('.regimen-result a').first().click();
+      await page.locator('.treatment-regimen:focus a[href="#regimens/drugs/' + drug.id + '"]').waitFor();
+      await page.goto(home + '#regimens/drugs');
+    }
     await page.locator('#regimenQuery').fill('несуществующийпрепарат');
     assert.match(await page.locator('#regimenResults').innerText(), /Препараты не найдены/);
     await page.getByRole('link', {name:'Схемы лечения', exact:true}).click();

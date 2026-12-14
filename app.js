@@ -39,6 +39,7 @@ function start() {
   state.surgeryOrigin = state.page === 'surgery' ? section : undefined;
   state.surgeryStage = state.page === 'surgery' ? key : undefined;
   if (state.page !== 'regimens') state.regimenQuery = '';
+  state.drugId = id === 'drugs' ? section : undefined;
   state.regimenSection = state.page === 'regimens' ? id : undefined;
   state.staging = state.page === 'tnm' ? id : undefined;
   state.marker = state.page === 'markers' && /^\d+$/.test(id ?? '') ? Number(id) : -1;
@@ -394,6 +395,8 @@ function globalSearch(query) {
   };
   const compactQuery = markerSearchText(query);
   const sections = [
+    ['Карточки препаратов', DRUG_PROFILES.filter(drug => matches([drug.name, drug.group, drug.product, drug.id].join(' ')))
+      .map(drug => [drug.name, '#regimens/drugs/' + drug.id, drug.group])],
     ['Хирургические алгоритмы', [
       ...(['Хирургические алгоритмы', 'Основы онкохирургии'].filter(title => matches(title))
         .map(title => [title, '#surgery', 'Хирургия'])),
@@ -2574,6 +2577,7 @@ function renderRegimen(protocol) {
     <p><strong>${esc(protocol.regimen)}</strong></p>
     <p><b>Препараты и дозы</b></p>
     <ul>${protocol.drugs.map(drug => `<li>${esc(drug)}</li>`).join('')}</ul>
+    ${protocolDrugLinks(protocol)}
     <p><b>Интервал и длительность.</b> ${esc(protocol.cycle)}</p>
     <p><b>Условия применения.</b> ${esc(protocol.notes)}</p>
     ${protocol.contraindications ? `<p><b>Абсолютные противопоказания по указанной инструкции.</b> ${esc(protocol.contraindications)}</p>` : ''}
@@ -2780,6 +2784,7 @@ function therapyComplicationsPage() {
 }
 
 // Названия для навигации по составу схем. Лекарственные формы указаны в самих режимах.
+const DRUG_PROFILES = window.ONCO_DRUGS || [];
 const DRUG_NAMES = [
   "Абиратерона ацетат", "Авелумаб", "Азацитидин", "Акалабрутиниб", "Акситиниб",
   "Алектиниб", "Амивантамаб", "Асциминиб", "Атезолизумаб", "БЦЖ",
@@ -2806,7 +2811,8 @@ const DRUG_NAMES = [
 ];
 
 function buildDrugIndex() {
-  const index = new Map(DRUG_NAMES.map(name => [name, []]));
+  const names = new Set([...DRUG_NAMES, ...DRUG_PROFILES.map(drug => drug.name)]);
+  const index = new Map([...names].sort((a, b) => a.localeCompare(b, 'ru')).map(name => [name, []]));
   for (const row of REGIMEN_INDEX) {
     const ingredients = row.protocol.drugs.map(line => normalizeSearch(line)
       .replaceAll('лейковорин', 'кальция фолинат')
@@ -2815,6 +2821,7 @@ function buildDrugIndex() {
       .replaceAll('трастузумаб дерукстекан', 'трастузумаб_дерукстекан'));
     // В этой схеме название есть только в заголовке.
     if (row.protocol.regimen.startsWith('Тебентафусп ')) ingredients.push('тебентафусп');
+    if (row.protocol.regimen.includes('ниволумаб + релатлимаб')) ingredients.push('ниволумаб релатлимаб');
     const composition = ' ' + ingredients.join(' ') + ' ';
     for (const [name, rows] of index) {
       const key = normalizeSearch(name).replace('трастузумаб дерукстекан', 'трастузумаб_дерукстекан');
@@ -2826,7 +2833,39 @@ function buildDrugIndex() {
 
 const DRUG_INDEX = buildDrugIndex();
 
+function drugLink(drug) {
+  return `<a href="#regimens/drugs/${esc(drug.id)}">Карточка · ${esc(drug.name)}</a>`;
+}
+
+function protocolDrugLinks(protocol) {
+  return DRUG_PROFILES.filter(drug => DRUG_INDEX.some(([name, rows]) =>
+    name === drug.name && rows.some(row => row.protocol === protocol))).map(drugLink).join(' · ');
+}
+
+function drugPage() {
+  const drug = DRUG_PROFILES.find(item => item.id === state.drugId);
+  const back = '<a class="back" href="#regimens/drugs">← Отдельные препараты</a>';
+  if (!drug) return back + '<h1>Карточка не найдена</h1>';
+  const rows = DRUG_INDEX.find(([name]) => name === drug.name)?.[1] ?? [];
+  const sections = [
+    ['Показания и стадии ЗНО', drug.indication],
+    ['Дозирование', drug.dose], ['Курс и длительность', drug.duration],
+    ['Противопоказания', drug.contra], ['Ограничения и отсрочка', drug.limits],
+    ['Коррекция дозы', drug.adjust], ['Взаимодействия', drug.interactions],
+    ['Безопасность и мониторинг', drug.safety],
+  ];
+  return `${back}<h1>${esc(drug.name)}</h1>
+    <p class="muted">МНН · ${esc(drug.group)}</p><p>${esc(drug.mechanism)}</p>
+    <p class="fine">Выбранные показания у взрослых по инструкции Великобритании. Для применения в РФ сверьте инструкцию конкретного препарата в <a href="https://grls.rosminzdrav.ru/">ГРЛС</a>.</p>
+    ${sections.map(([title, body]) => `<section class="panel"><h2>${title}</h2><p>${esc(body)}</p></section>`).join('')}
+    <p>Источник · ${treatmentSource(drug.url, drug.product + ' · SmPC §§ 4.1–4.5')} · Сверено ${esc(drug.checkedOn.split('-').reverse().join('.'))}</p>
+    <h2>Схемы с препаратом в атласе</h2>
+    <p class="fine">Для каждой комбинации и нозологии действуют собственные дозы и ограничения.</p>
+    ${rows.map(regimenResult).join('')}`;
+}
+
 function regimenIndexPage() {
+  if (state.drugId) return drugPage();
   if (state.regimenSection === 'complications') return therapyComplicationsPage();
   const drugs = state.regimenSection === 'drugs';
   const cards = [...new Map(REGIMEN_INDEX.map(({card}) => [card.id, card])).values()]
@@ -2838,7 +2877,7 @@ function regimenIndexPage() {
       <a class="tab" href="#regimens/drugs" ${drugs ? 'aria-current="page"' : ''}>Отдельные препараты</a>
     </nav>
     <p><a href="#regimens/complications">Справочник по осложнениям →</a></p>
-    ${drugs ? '<p class="fine">Раскройте название препарата и выберите стадию или клиническую ситуацию, чтобы открыть дозировки в карточке ЗНО.</p>' : `
+    ${drugs ? '<p class="fine">Выберите карточку препарата или раскройте список схем по стадиям ЗНО.</p><label class="check"><input type="checkbox" id="profilesOnly" data-change="filterRegimenIndex"> Только с карточкой препарата</label>' : `
     <div class="regimen-filters">
       <label class="field">Нозология<select id="regimenCard" data-change="filterRegimenIndex"><option value="">Все нозологии</option>${cards.map(card => `<option value="${esc(card.id)}">${esc(card.title)}</option>`).join('')}</select></label>
       <label class="field">Линия<select id="regimenLine" data-change="filterRegimenIndex"><option value="">Все линии</option>${regimenOptionList(REGIMEN_LINES)}</select></label>
@@ -2867,18 +2906,21 @@ function filterRegimenIndex() {
     const matches = [];
     const drugTerms = terms.filter(term => term.length >= 3 && DRUG_INDEX.some(([name]) => normalizeSearch(name).includes(term)));
     for (const [name, rows] of DRUG_INDEX) {
-      const nameKey = normalizeSearch(name);
+      const profile = DRUG_PROFILES.find(drug => drug.name === name);
+      if (!profile && $('#profilesOnly').checked) continue;
+      const nameKey = normalizeSearch([name, profile?.group, profile?.id, profile?.product].join(' '));
       if (!drugTerms.every(term => nameKey.includes(term))) continue;
       const remaining = terms.filter(term => !nameKey.includes(term));
       const selected = rows.filter(row => remaining.every(term =>
         normalizeRegimenSearch([row.protocol.regimen, row.card.title, row.card.id,
           ...row.card.icd10, CARD_SEARCH_ALIASES[row.card.id], ...row.contexts.map(c => c.label)].join(' ')).includes(term)));
-      if (selected.length) matches.push([name, selected]);
+      if (selected.length) matches.push([name, selected, profile]);
     }
     $('#regimenCount').textContent = 'Найдено препаратов: ' + matches.length;
-    results.innerHTML = matches.map(([name, rows]) => `
+    results.innerHTML = matches.map(([name, rows, profile]) => `
+      ${profile ? `<a class="item" href="#regimens/drugs/${esc(profile.id)}"><span><strong>${esc(name)}</strong><small>${esc(profile.group)} · Карточка препарата</small></span>→</a>` : ''}
       <details class="marker-entry">
-        <summary>${esc(name)} <span class="fine">· Схемы: ${rows.length}</span></summary>
+        <summary>${profile ? 'Схемы с препаратом' : esc(name)} <span class="fine">· ${rows.length}</span></summary>
         <div class="marker-detail">${rows.map(regimenResult).join('')}</div>
       </details>`).join('') || '<p class="panel muted">Препараты не найдены.</p>';
     return;
@@ -6078,7 +6120,7 @@ function surgeryPage() {
     </section>`);
 }
 
-function render(){const pages={home,catalog,card,tnm:tnmPage,calculators:calcPage,scales,markers,regimens:regimenIndexPage,surgery:surgeryPage,sources:sourcesPage,favorites,about,admin};$('#app').innerHTML=(pages[state.page]||home)();allNodes('[data-nav]').forEach(x=>x.classList.toggle('active',x.dataset.nav===state.page));if(state.page==='catalog')listCards();if(state.page==='regimens' && state.regimenSection!=='complications')filterRegimenIndex()}
+function render(){const pages={home,catalog,card,tnm:tnmPage,calculators:calcPage,scales,markers,regimens:regimenIndexPage,surgery:surgeryPage,sources:sourcesPage,favorites,about,admin};$('#app').innerHTML=(pages[state.page]||home)();allNodes('[data-nav]').forEach(x=>x.classList.toggle('active',x.dataset.nav===state.page));if(state.page==='catalog')listCards();if(state.page==='regimens' && state.regimenSection!=='complications' && !state.drugId)filterRegimenIndex()}
 const clickActions = new Map(Object.entries({
   view: button => view(button.dataset.value, button.dataset.id),
   toggleFav: button => toggleFav(button.dataset.value),
