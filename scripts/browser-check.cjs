@@ -163,19 +163,19 @@ async function main() {
     await page.goto(home + '#regimens');
     await page.locator('#regimenQuery').fill('осимертиниб');
     await page.getByRole('link', {name:'Отдельные препараты'}).click();
-    await page.locator('#regimenResults summary').waitFor();
+    await page.locator('#regimenResults .drug-card-link').waitFor();
     assert.equal(await page.locator('#regimenQuery').inputValue(), 'осимертиниб');
-    assert.equal(await page.locator('#regimenResults summary').count(), 1);
-    await page.locator('#regimenResults summary').click();
-    await page.locator('#regimenResults a[href^="#card/c001/III/"]').first().waitFor();
+    assert.equal(await page.locator('#regimenResults .drug-card-link').count(), 1);
+    assert.equal(await page.locator('#regimenResults details, #profilesOnly, #regimenResults .regimen-result').count(), 0);
     await page.locator('#regimenQuery').fill('');
-    await page.locator('#profilesOnly').check();
     const profiles = require('../drugs.json');
-    assert.equal(await page.locator('#regimenResults summary').count(), profiles.length);
+    assert.equal(await page.locator('#regimenResults .drug-card-link').count(), profiles.length);
     for (const drug of profiles) {
       await page.locator('#regimenResults a[href="#regimens/drugs/' + drug.id + '"]').click();
       await page.getByRole('heading', {name:drug.name, exact:true}).waitFor();
-      await page.locator('.regimen-result a').first().click();
+      assert.equal(await page.locator('#app h2').first().innerText(), 'Механизм действия');
+      assert.equal(await page.locator('#app .panel p').first().innerText(), drug.mechanism);
+      await page.locator('.drug-schemes a').first().click();
       await page.locator('.treatment-regimen:focus a[href="#regimens/drugs/' + drug.id + '"]').waitFor();
       await page.goto(home + '#regimens/drugs');
     }

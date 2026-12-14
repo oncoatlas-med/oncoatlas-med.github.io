@@ -2855,13 +2855,15 @@ function drugPage() {
     ['Безопасность и мониторинг', drug.safety],
   ];
   return `${back}<h1>${esc(drug.name)}</h1>
-    <p class="muted">МНН · ${esc(drug.group)}</p><p>${esc(drug.mechanism)}</p>
+    <p class="muted">МНН · ${esc(drug.group)}</p>
+    <section class="panel"><h2>Механизм действия</h2><p>${esc(drug.mechanism)}</p></section>
     <p class="fine">Выбранные показания у взрослых по инструкции Великобритании. Для применения в РФ сверьте инструкцию конкретного препарата в <a href="https://grls.rosminzdrav.ru/">ГРЛС</a>.</p>
     ${sections.map(([title, body]) => `<section class="panel"><h2>${title}</h2><p>${esc(body)}</p></section>`).join('')}
-    <p>Источник · ${treatmentSource(drug.url, drug.product + ' · SmPC §§ 4.1–4.5')} · Сверено ${esc(drug.checkedOn.split('-').reverse().join('.'))}</p>
-    <h2>Схемы с препаратом в атласе</h2>
-    <p class="fine">Для каждой комбинации и нозологии действуют собственные дозы и ограничения.</p>
-    ${rows.map(regimenResult).join('')}`;
+    <p>Источник · ${treatmentSource(drug.url, drug.product + ' · SmPC §§ 4.1–4.5, 5.1')} · Сверено ${esc(drug.checkedOn.split('-').reverse().join('.'))}</p>
+    <h2>Схемы лечения</h2>
+    <ul class="drug-schemes">${rows.flatMap(row => row.contexts.map(context =>
+      `<li><a href="${esc(context.href)}">${esc(row.card.title)} · ${esc(context.label)} — ${esc(row.protocol.regimen)}</a></li>`
+    )).join('')}</ul>`;
 }
 
 function regimenIndexPage() {
@@ -2876,15 +2878,15 @@ function regimenIndexPage() {
       <a class="tab" href="#regimens" ${drugs ? '' : 'aria-current="page"'}>Схемы лечения</a>
       <a class="tab" href="#regimens/drugs" ${drugs ? 'aria-current="page"' : ''}>Отдельные препараты</a>
     </nav>
+    ${drugs ? '' : `
     <p><a href="#regimens/complications">Справочник по осложнениям →</a></p>
-    ${drugs ? '<p class="fine">Выберите карточку препарата или раскройте список схем по стадиям ЗНО.</p><label class="check"><input type="checkbox" id="profilesOnly" data-change="filterRegimenIndex"> Только с карточкой препарата</label>' : `
     <div class="regimen-filters">
       <label class="field">Нозология<select id="regimenCard" data-change="filterRegimenIndex"><option value="">Все нозологии</option>${cards.map(card => `<option value="${esc(card.id)}">${esc(card.title)}</option>`).join('')}</select></label>
       <label class="field">Линия<select id="regimenLine" data-change="filterRegimenIndex"><option value="">Все линии</option>${regimenOptionList(REGIMEN_LINES)}</select></label>
       <label class="field">Цель или этап<select id="regimenPurpose" data-change="filterRegimenIndex"><option value="">Все цели и этапы</option>${regimenOptionList(REGIMEN_PURPOSES)}</select></label>
     </div>
-    <p class="fine">Фильтры «Линия» и «Цель или этап» используют обозначения из названия схемы. Показания уточняйте в карточке.</p>`}
-    <p id="regimenCount" class="muted" role="status"></p>
+    <p class="fine">Фильтры «Линия» и «Цель или этап» используют обозначения из названия схемы. Показания уточняйте в карточке.</p>
+    <p id="regimenCount" class="muted" role="status"></p>`}
     <div id="regimenResults"></div>`);
 }
 
@@ -2902,27 +2904,21 @@ function filterRegimenIndex() {
   state.regimenQuery = query;
   const results = $('#regimenResults');
   if (state.regimenSection === 'drugs') {
-    const terms = normalizeRegimenSearch(query).replaceAll('лейковорин', 'кальция фолинат').split(' ').filter(Boolean);
-    const matches = [];
-    const drugTerms = terms.filter(term => term.length >= 3 && DRUG_INDEX.some(([name]) => normalizeSearch(name).includes(term)));
-    for (const [name, rows] of DRUG_INDEX) {
-      const profile = DRUG_PROFILES.find(drug => drug.name === name);
-      if (!profile && $('#profilesOnly').checked) continue;
-      const nameKey = normalizeSearch([name, profile?.group, profile?.id, profile?.product].join(' '));
-      if (!drugTerms.every(term => nameKey.includes(term))) continue;
-      const remaining = terms.filter(term => !nameKey.includes(term));
-      const selected = rows.filter(row => remaining.every(term =>
-        normalizeRegimenSearch([row.protocol.regimen, row.card.title, row.card.id,
-          ...row.card.icd10, CARD_SEARCH_ALIASES[row.card.id], ...row.contexts.map(c => c.label)].join(' ')).includes(term)));
-      if (selected.length) matches.push([name, selected, profile]);
-    }
-    $('#regimenCount').textContent = 'Найдено препаратов: ' + matches.length;
-    results.innerHTML = matches.map(([name, rows, profile]) => `
-      ${profile ? `<a class="item" href="#regimens/drugs/${esc(profile.id)}"><span><strong>${esc(name)}</strong><small>${esc(profile.group)} · Карточка препарата</small></span>→</a>` : ''}
-      <details class="marker-entry">
-        <summary>${profile ? 'Схемы с препаратом' : esc(name)} <span class="fine">· ${rows.length}</span></summary>
-        <div class="marker-detail">${rows.map(regimenResult).join('')}</div>
-      </details>`).join('') || '<p class="panel muted">Препараты не найдены.</p>';
+    const terms = normalizeRegimenSearch(query).split(' ').filter(Boolean);
+    const matches = DRUG_PROFILES.filter(drug => {
+      const key = normalizeSearch([drug.name, drug.group, drug.id, drug.product, drug.mechanism].join(' '));
+      const remaining = terms.filter(term => !key.includes(term));
+      if (!remaining.length) return true;
+      const rows = DRUG_INDEX.find(([name]) => name === drug.name)?.[1] ?? [];
+      return rows.some(row => {
+        const context = normalizeRegimenSearch([row.protocol.regimen, row.card.title, row.card.id,
+          ...row.card.icd10, CARD_SEARCH_ALIASES[row.card.id], ...row.contexts.map(c => c.label)].join(' '));
+        return remaining.every(term => context.includes(term));
+      });
+    }).sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+    results.innerHTML = matches.map(drug =>
+      `<a class="item drug-card-link" href="#regimens/drugs/${esc(drug.id)}"><strong>${esc(drug.name)}</strong><span aria-hidden="true">→</span></a>`
+    ).join('') || '<p role="status">Препараты не найдены. <a href="#regimens">Искать в схемах лечения</a></p>';
     return;
   }
   const rows = regimenResults(query, $('#regimenCard').value,

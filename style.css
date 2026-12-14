@@ -59,3 +59,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #555;outline-offset:3px}
 .treatment-nav .tab{flex:1;text-align:center;text-decoration:none;display:grid;place-items:center}
 .treatment-nav .tab[aria-current]{background:#222;color:white;border-color:#222}
 @media(max-width:480px){.treatment-nav .tab{padding:10px 5px;font-size:14px}}
+
+.drug-card-link{text-decoration:none;gap:12px;overflow-wrap:anywhere}
+.drug-schemes{padding-left:1.2em;line-height:1.5;overflow-wrap:anywhere}
+.drug-schemes li{margin:12px 0}
