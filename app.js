@@ -38,6 +38,7 @@ function start() {
   state.surgerySection = state.page === 'surgery' ? id : undefined;
   state.surgeryOrigin = state.page === 'surgery' ? section : undefined;
   state.surgeryStage = state.page === 'surgery' ? key : undefined;
+  if (state.page !== 'regimens') state.regimenQuery = '';
   state.regimenSection = state.page === 'regimens' ? id : undefined;
   state.staging = state.page === 'tnm' ? id : undefined;
   state.marker = state.page === 'markers' && /^\d+$/.test(id ?? '') ? Number(id) : -1;
@@ -80,7 +81,7 @@ function tileIcon(page) {
   return `<svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${TILE_ICONS[page]}</svg>`;
 }
 
-function home(){const tiles=[['Виды ЗНО',`${DATA.length} нозологий: гистология, диагностика, лечение`,'catalog'],['TNM-справочник','Краткие критерии и версии классификаций','tnm'],['Калькуляторы','BSA, Calvert, CKD-EPI 2021, RECIST','calculators'],['Онкомаркеры','Показания и ограничения','markers'],['Шкалы','ECOG, Khorana, Child–Pugh, IMDC','scales'],['Источники','Рекомендации, журналы и базы исследований','sources'],['Схемы лечения','Лекарственные схемы и осложнения терапии','regimens'],['Хирургические алгоритмы','Основы онкохирургии и тактика по нозологиям','surgery']];return `<div class="intro"><h1>ОнкоАтлас</h1><p class="muted">Краткий клинический справочник по онкологии. Свободный доступ, без регистрации.</p></div><input class="search" aria-label="Поиск по справочнику" placeholder="Опухоль, схема, маркер, осложнение…" data-input="searchHome"><div id="quickSearch" aria-live="polite"></div><div class="tiles">${tiles.map(([n,d,p])=>`<button class="tile" data-action="view" data-value="${esc(p)}">${tileIcon(p)}<h3>${n}</h3><p>${d}</p></button>`).join('')}</div><div class="notice">Медицинский контент — справочная редакция, <b>не прошедшая независимую клиническую экспертизу</b>. Для назначения терапии используйте актуальные руководства и инструкции. Данные пациентов на сайт не вводите.</div>`}
+function home(){const tiles=[['Виды ЗНО',`${DATA.length} нозологий: гистология, диагностика, лечение`,'catalog'],['TNM-справочник','Краткие критерии и версии классификаций','tnm'],['Калькуляторы','BSA, Calvert, CKD-EPI 2021, RECIST','calculators'],['Онкомаркеры','Показания и ограничения','markers'],['Шкалы','ECOG, Khorana, Child–Pugh, IMDC','scales'],['Источники','Рекомендации, журналы и базы исследований','sources'],['Схемы лечения','Схемы, отдельные препараты и осложнения терапии','regimens'],['Хирургические алгоритмы','Основы онкохирургии и тактика по нозологиям','surgery']];return `<div class="intro"><h1>ОнкоАтлас</h1><p class="muted">Краткий клинический справочник по онкологии. Свободный доступ, без регистрации.</p></div><input class="search" aria-label="Поиск по справочнику" placeholder="Опухоль, схема, маркер, осложнение…" data-input="searchHome"><div id="quickSearch" aria-live="polite"></div><div class="tiles">${tiles.map(([n,d,p])=>`<button class="tile" data-action="view" data-value="${esc(p)}">${tileIcon(p)}<h3>${n}</h3><p>${d}</p></button>`).join('')}</div><div class="notice">Медицинский контент — справочная редакция, <b>не прошедшая независимую клиническую экспертизу</b>. Для назначения терапии используйте актуальные руководства и инструкции. Данные пациентов на сайт не вводите.</div>`}
 const SEARCH_LIBRARY = [
   ['Фундаментальный канцерогенез · триггер и фиксация мутаций', './carcinogenesis.html#damage', 'повреждение ДНК репликация репарация кодон кодоны рамка считывания'],
   ['Фундаментальный канцерогенез · драйверы, аберрации и эпигенетика', './carcinogenesis.html#drivers', 'MSI dMMR микросателлитная нестабильность MLH1 драйвер хромосомные аберрации хромотрипсис эпигенетическая перестройка хроматин метилирование'],
@@ -2778,34 +2779,114 @@ function therapyComplicationsPage() {
     </details>`).join('')}`);
 }
 
+// Названия для навигации по составу схем. Лекарственные формы указаны в самих режимах.
+const DRUG_NAMES = [
+  "Абиратерона ацетат", "Авелумаб", "Азацитидин", "Акалабрутиниб", "Акситиниб",
+  "Алектиниб", "Амивантамаб", "Асциминиб", "Атезолизумаб", "БЦЖ",
+  "Бевацизумаб", "Бендамустин", "Бикалутамид", "Блеомицин", "Блинатумомаб",
+  "Бортезомиб", "Брентуксимаб ведотин", "Вемурафениб", "Венетоклакс", "Винбластин",
+  "Винкристин", "Винорелбин", "Висмодегиб", "Висмута субцитрат", "Ворасидениб",
+  "Гемцитабин", "Дабрафениб", "Дакарбазин", "Дактиномицин", "Даратумумаб",
+  "Даунорубицин", "Дексаметазон", "Динутуксимаб", "Доксорубицин", "Достарлимаб",
+  "Доцетаксел", "Дурвалумаб", "Золбетуксимаб", "Идарубицин", "Иматиниб",
+  "Ипилимумаб", "Иринотекан", "Ифосфамид", "Кабозантиниб", "Кальция фолинат",
+  "Капецитабин", "Капматиниб", "Карбоплатин", "Кладрибин", "Ланреотид",
+  "Лейпрорелин", "Леналидомид", "Ленватиниб", "Летрозол", "Ломустин",
+  "Лурбинектедин", "Лютеций-177 дотатат", "Месна", "Метотрексат", "Метронидазол",
+  "Митомицин", "Митотан", "Ниволумаб", "Обинутузумаб", "Оксалиплатин",
+  "Октреотид", "Омепразол", "Осимертиниб", "Паклитаксел", "Пембролизумаб",
+  "Пеметрексед", "Пертузумаб", "Полатузумаб ведотин", "Понатиниб", "Преднизолон",
+  "Преднизон", "Прокарбазин", "Пэгаспаргаза", "Пэгфилграстим", "Ретифанлимаб",
+  "Рибоциклиб", "Ритуксимаб", "Селперкатиниб", "Тарлатамаб", "Тебентафусп",
+  "Темозоломид", "Тетрациклин", "Тиотепа", "Тисотумаб ведотин", "Торипалимаб",
+  "Трабектедин", "Траметиниб", "Трастузумаб", "Трастузумаб дерукстекан", "Тремелимумаб",
+  "Третиноин", "Триоксид мышьяка", "Филграстим", "Фторурацил", "Цемиплимаб", "Цетуксимаб",
+  "Циклофосфамид", "Цинакальцет", "Цисплатин", "Цитарабин", "Эверолимус",
+  "Энкорафениб", "Энтректиниб", "Энфортумаб ведотин", "Эрибулина мезилат", "Этопозид",
+];
+
+function buildDrugIndex() {
+  const index = new Map(DRUG_NAMES.map(name => [name, []]));
+  for (const row of REGIMEN_INDEX) {
+    const ingredients = row.protocol.drugs.map(line => normalizeSearch(line)
+      .replaceAll('лейковорин', 'кальция фолинат')
+      .replaceAll('лейпрорелина ацетат', 'лейпрорелин')
+      .replaceAll('бендамустина гидрохлорид', 'бендамустин')
+      .replaceAll('трастузумаб дерукстекан', 'трастузумаб_дерукстекан'));
+    // В этой схеме название есть только в заголовке.
+    if (row.protocol.regimen.startsWith('Тебентафусп ')) ingredients.push('тебентафусп');
+    const composition = ' ' + ingredients.join(' ') + ' ';
+    for (const [name, rows] of index) {
+      const key = normalizeSearch(name).replace('трастузумаб дерукстекан', 'трастузумаб_дерукстекан');
+      if (composition.includes(' ' + key + ' ')) rows.push(row);
+    }
+  }
+  return [...index].filter(([, rows]) => rows.length);
+}
+
+const DRUG_INDEX = buildDrugIndex();
+
 function regimenIndexPage() {
   if (state.regimenSection === 'complications') return therapyComplicationsPage();
+  const drugs = state.regimenSection === 'drugs';
   const cards = [...new Map(REGIMEN_INDEX.map(({card}) => [card.id, card])).values()]
     .sort((a, b) => a.title.localeCompare(b.title, 'ru'));
-  return shell('Указатель лекарственных схем', `
-    <p class="muted">Поиск по названию схемы, препарату или опухоли. Ссылки открывают дозировки и условия применения в карточке ЗНО.</p>
-    <div class="actions"><a class="btn secondary" href="#regimens/complications">Справочник по осложнениям</a></div>
-    <input id="regimenQuery" class="search" type="search" aria-label="Поиск лекарственной схемы" placeholder="Например, FOLFOX, пембролизумаб или C64" data-input="filterRegimenIndex">
+  return shell('Схемы лечения', `
+    <input id="regimenQuery" class="search" type="search" aria-label="Поиск по схемам и препаратам" placeholder="Схема, препарат, опухоль или код МКБ-10" value="${esc(state.regimenQuery)}" data-input="filterRegimenIndex">
+    <nav class="tabs treatment-nav" aria-label="Разделы лечения">
+      <a class="tab" href="#regimens" ${drugs ? '' : 'aria-current="page"'}>Схемы лечения</a>
+      <a class="tab" href="#regimens/drugs" ${drugs ? 'aria-current="page"' : ''}>Отдельные препараты</a>
+    </nav>
+    <p><a href="#regimens/complications">Справочник по осложнениям →</a></p>
+    ${drugs ? '<p class="fine">Раскройте название препарата и выберите стадию или клиническую ситуацию, чтобы открыть дозировки в карточке ЗНО.</p>' : `
     <div class="regimen-filters">
       <label class="field">Нозология<select id="regimenCard" data-change="filterRegimenIndex"><option value="">Все нозологии</option>${cards.map(card => `<option value="${esc(card.id)}">${esc(card.title)}</option>`).join('')}</select></label>
       <label class="field">Линия<select id="regimenLine" data-change="filterRegimenIndex"><option value="">Все линии</option>${regimenOptionList(REGIMEN_LINES)}</select></label>
       <label class="field">Цель или этап<select id="regimenPurpose" data-change="filterRegimenIndex"><option value="">Все цели и этапы</option>${regimenOptionList(REGIMEN_PURPOSES)}</select></label>
     </div>
-    <p class="fine">Фильтры «Линия» и «Цель или этап» используют обозначения из названия схемы. Показания уточняйте в карточке.</p>
+    <p class="fine">Фильтры «Линия» и «Цель или этап» используют обозначения из названия схемы. Показания уточняйте в карточке.</p>`}
     <p id="regimenCount" class="muted" role="status"></p>
     <div id="regimenResults"></div>`);
 }
 
-function filterRegimenIndex() {
-  const rows = regimenResults($('#regimenQuery').value, $('#regimenCard').value,
-    $('#regimenLine').value, $('#regimenPurpose').value);
-  $('#regimenCount').textContent = 'Найдено: ' + rows.length;
-  $('#regimenResults').innerHTML = rows.map(row => `<article class="panel regimen-result">
+function regimenResult(row) {
+  return `<article class="panel regimen-result">
     <h3>${esc(row.protocol.regimen)}</h3>
     <p class="muted">${esc([row.card.title, ...row.lines, ...row.purposes].join(' · '))}</p>
     <div class="actions">${row.contexts.map(context =>
       `<a class="btn secondary" href="${esc(context.href)}">${esc(context.label)}</a>`).join('')}</div>
-  </article>`).join('') || '<p class="panel muted">Схемы не найдены.</p>';
+  </article>`;
+}
+
+function filterRegimenIndex() {
+  const query = $('#regimenQuery').value;
+  state.regimenQuery = query;
+  const results = $('#regimenResults');
+  if (state.regimenSection === 'drugs') {
+    const terms = normalizeRegimenSearch(query).replaceAll('лейковорин', 'кальция фолинат').split(' ').filter(Boolean);
+    const matches = [];
+    const drugTerms = terms.filter(term => term.length >= 3 && DRUG_INDEX.some(([name]) => normalizeSearch(name).includes(term)));
+    for (const [name, rows] of DRUG_INDEX) {
+      const nameKey = normalizeSearch(name);
+      if (!drugTerms.every(term => nameKey.includes(term))) continue;
+      const remaining = terms.filter(term => !nameKey.includes(term));
+      const selected = rows.filter(row => remaining.every(term =>
+        normalizeRegimenSearch([row.protocol.regimen, row.card.title, row.card.id,
+          ...row.card.icd10, CARD_SEARCH_ALIASES[row.card.id], ...row.contexts.map(c => c.label)].join(' ')).includes(term)));
+      if (selected.length) matches.push([name, selected]);
+    }
+    $('#regimenCount').textContent = 'Найдено препаратов: ' + matches.length;
+    results.innerHTML = matches.map(([name, rows]) => `
+      <details class="marker-entry">
+        <summary>${esc(name)} <span class="fine">· Схемы: ${rows.length}</span></summary>
+        <div class="marker-detail">${rows.map(regimenResult).join('')}</div>
+      </details>`).join('') || '<p class="panel muted">Препараты не найдены.</p>';
+    return;
+  }
+  const rows = regimenResults(query, $('#regimenCard').value,
+    $('#regimenLine').value, $('#regimenPurpose').value);
+  $('#regimenCount').textContent = 'Найдено: ' + rows.length;
+  results.innerHTML = rows.map(regimenResult).join('') || '<p class="panel muted">Схемы не найдены.</p>';
 }
 
 const searchIndex = new Map(DATA.map(c => {

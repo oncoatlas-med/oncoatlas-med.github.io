@@ -161,6 +161,16 @@ async function main() {
     await page.locator('#quickSearch a[href="#surgery/c073"]').waitFor();
 
     await page.goto(home + '#regimens');
+    await page.locator('#regimenQuery').fill('осимертиниб');
+    await page.getByRole('link', {name:'Отдельные препараты'}).click();
+    await page.locator('#regimenResults summary').waitFor();
+    assert.equal(await page.locator('#regimenQuery').inputValue(), 'осимертиниб');
+    assert.equal(await page.locator('#regimenResults summary').count(), 1);
+    await page.locator('#regimenResults summary').click();
+    await page.locator('#regimenResults a[href^="#card/c001/III/"]').first().waitFor();
+    await page.locator('#regimenQuery').fill('несуществующийпрепарат');
+    assert.match(await page.locator('#regimenResults').innerText(), /Препараты не найдены/);
+    await page.getByRole('link', {name:'Схемы лечения', exact:true}).click();
     await page.locator('#regimenQuery').fill('ВКЛ вемурафениб');
     await page.locator('#regimenCard').selectOption('c076');
     await page.locator('#regimenResults .regimen-result').getByRole('link').click();
