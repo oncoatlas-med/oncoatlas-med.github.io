@@ -78,6 +78,7 @@ const app = read('app.js');
 new Script(app, {filename: 'app.js'});
 const data = runInNewContext(app.replace(/\nstart\(\);\n$/, '\n') + `
   ({
+    complicationLinks: THERAPY_COMPLICATIONS.map(topic => '#regimens/complications/' + topic.id),
     drugNames: DRUG_INDEX.map(([name]) => name),
     recistBoundary: recistInterpretation(90, 90, 63, false, String),
     groups: [STAGE_PROTOCOLS, SURGERY_DETAILS, BREAST_TREATMENT, NEXT_TREATMENT, LUNG_TREATMENT,
@@ -210,7 +211,7 @@ for (const drug of drugs) {
   for (const [href, title] of drug.related ?? []) {
     const card = href.match(/^#card\/(c\d+)(?:\/[^\s]+)?$/);
     const topic = /^\.\/learning-library\.html#topic-[245]$/.test(href);
-    assert.ok((topic || card && cards.some(item => item.id === card[1])) && title.trim(),
+    assert.ok((topic || data.complicationLinks.includes(href) || card && cards.some(item => item.id === card[1])) && title.trim(),
       drug.id + ' invalid clinical context');
   }
   assert.equal(new URL(drug.url).protocol, 'https:', drug.id + ' missing secure source');

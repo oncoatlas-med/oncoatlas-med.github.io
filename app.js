@@ -2778,6 +2778,8 @@ function therapyComplicationsPage() {
         ${topic.id === 'febrile-neutropenia' ? `<p><a href="#scales/mascc">MASCC</a> · <a href="#scales/cisne">CISNE</a></p>` : ''}
         <h3>Первые действия</h3>
         <ol>${topic.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>
+        <p>${DRUG_PROFILES.filter(drug => drug.related?.some(([href]) =>
+          href === '#regimens/complications/' + topic.id)).map(drugLink).join(' · ')}</p>
         <p class="fine">${topic.sources.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</p>
       </div>
     </details>`).join('')}`);
@@ -2823,6 +2825,9 @@ function buildDrugIndex() {
     // В этой схеме название есть только в заголовке.
     if (row.protocol.regimen.startsWith('Тебентафусп ')) ingredients.push('тебентафусп');
     if (row.protocol.regimen.includes('ниволумаб + релатлимаб')) ingredients.push('ниволумаб релатлимаб');
+    // Сопровождение и взаимодействия описаны отдельно от доз противоопухолевых средств.
+    if (row.card.id === 'c030' && row.protocol.safety?.includes('позаконазол')) ingredients.push('позаконазол');
+    if (row.card.id === 'c068' && row.protocol.regimen.startsWith('Авелумаб')) ingredients.push('парацетамол');
     const composition = ' ' + ingredients.join(' ') + ' ';
     for (const [name, rows] of index) {
       const key = normalizeSearch(name).replace('трастузумаб дерукстекан', 'трастузумаб_дерукстекан');
@@ -2871,6 +2876,7 @@ function drugPage() {
     <p class="fine">Приведены отдельные клинические ситуации и режимы. Регистрационные показания и условия применения зависят от инструкции и страны. Для применения в РФ сверьте инструкцию конкретного препарата в <a href="https://grls.rosminzdrav.ru/">ГРЛС</a>.</p>
     ${sections.map(([title, body]) => `<section class="panel"><h2>${title}</h2><p>${esc(body)}</p></section>`).join('')}
     <p>Источник · ${treatmentSource(drug.url, drug.product)} · Сверено ${esc(drug.checkedOn.split('-').reverse().join('.'))}</p>
+    ${(drug.references ?? []).map(([label, url]) => `<p class="fine">${treatmentSource(url, label)}</p>`).join('')}
     ${links.length ? `<h2>${rows.length ? 'Схемы лечения' : 'Связанные разделы'}</h2>
     <ul class="drug-schemes">${links.map(([href, label]) =>
       `<li><a href="${esc(href)}">${esc(label)}</a></li>`
@@ -2921,6 +2927,7 @@ function filterRegimenIndex() {
         .replaceAll('наб паклитаксел', 'наб паклитаксел nab паклитаксел');
       const remaining = terms.filter(term => !key.includes(term));
       if (!remaining.length) return true;
+      if (drug.related?.some(([, label]) => remaining.every(term => normalizeRegimenSearch(label).includes(term)))) return true;
       const rows = DRUG_ROWS_BY_NAME.get(drug.name) ?? [];
       return rows.some(row => {
         const context = normalizeRegimenSearch([row.protocol.regimen, row.card.title, row.card.id,
