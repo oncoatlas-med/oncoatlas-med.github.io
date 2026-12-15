@@ -79,6 +79,10 @@ new Script(app, {filename: 'app.js'});
 const data = runInNewContext(app.replace(/\nstart\(\);\n$/, '\n') + `
   ({
     complicationLinks: THERAPY_COMPLICATIONS.map(topic => '#regimens/complications/' + topic.id),
+    linkedProfiles: REGIMEN_INDEX.filter(row => row.protocol.drugIds).map(({protocol}) => ({
+      title: protocol.regimen,
+      ids: Array.from(DRUG_LINKS_BY_PROTOCOL.get(protocol) ?? [], drug => drug.id).sort()
+    })),
     drugNames: DRUG_INDEX.map(([name]) => name),
     recistBoundary: recistInterpretation(90, 90, 63, false, String),
     groups: [STAGE_PROTOCOLS, SURGERY_DETAILS, BREAST_TREATMENT, NEXT_TREATMENT, LUNG_TREATMENT,
@@ -170,6 +174,12 @@ for (const [id, groups] of Object.entries(additionalRegimens)) {
   for (const [context, regimens] of Object.entries(groups)) {
     assert.ok(data.nonTnm.includes(id) ? context === 'all' : data.rows.find(row => row[0].id === id)?.some(row => row.stage === context), id + ' invalid context');
     for (const protocol of regimens) {
+      if (protocol.drugIds) {
+        assert.ok(Array.isArray(protocol.drugIds) && protocol.drugIds.length, id + ' missing drug IDs');
+        const links = data.linkedProfiles.find(row => row.title === protocol.regimen);
+        assert.ok(links, id + ' regimen absent from the index: ' + protocol.regimen);
+        assert.deepEqual([...links.ids], [...protocol.drugIds].sort(), id + ' incorrect drug links: ' + protocol.regimen);
+      }
       assert.match(protocol.checkedOn, /^\d{4}-\d{2}-\d{2}$/, id + ' invalid review date format');
       const reviewDate = new Date(protocol.checkedOn + 'T00:00:00Z');
       assert.ok(!Number.isNaN(reviewDate.getTime()) && reviewDate.toISOString().slice(0, 10) === protocol.checkedOn,

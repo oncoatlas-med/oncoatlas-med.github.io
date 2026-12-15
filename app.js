@@ -2599,7 +2599,7 @@ function regimensFor(id, stage) {
   const base = baseRegimensFor(id, stage);
   if (id === 'c025' || id === 'c030' || id === 'c031') return [...base, ...additional];
   if (['c047', 'c048', 'c049', 'c052'].includes(id) && stage === 'IV') return [...additional, ...baseRegimensFor('c019', 'IV')];
-  if (id === 'c038' && stage === 'IV') return [additional[0], ...base, additional[1]];
+  if (id === 'c038' && stage === 'IV') return [additional[0], ...base, ...additional.slice(1)];
   return [...additional, ...base];
 }
 
@@ -2816,6 +2816,14 @@ function buildDrugIndex() {
   const names = new Set([...DRUG_NAMES, ...DRUG_PROFILES.map(drug => drug.name)]);
   const index = new Map([...names].sort((a, b) => a.localeCompare(b, 'ru')).map(name => [name, []]));
   for (const row of REGIMEN_INDEX) {
+    // Для конъюгатов и комбинаций совпадение части названия может дать ложную связь.
+    if (row.protocol.drugIds) {
+      for (const id of row.protocol.drugIds) {
+        const drug = DRUG_PROFILES.find(item => item.id === id);
+        if (drug) index.get(drug.name).push(row);
+      }
+      continue;
+    }
     const ingredients = row.protocol.drugs.map(line => normalizeSearch(line)
       .replaceAll('лейковорин', 'кальция фолинат')
       .replaceAll('nab паклитаксел', 'наб паклитаксел')
@@ -2923,7 +2931,7 @@ function filterRegimenIndex() {
   if (state.regimenSection === 'drugs') {
     const terms = normalizeRegimenSearch(query).split(' ').filter(Boolean);
     const matches = DRUG_PROFILES.filter(drug => {
-      const key = normalizeSearch([drug.name, drug.group, drug.id, drug.product, drug.mechanism].join(' '))
+      const key = normalizeSearch([drug.name, drug.group, drug.id, drug.product, drug.mechanism, drug.indication].join(' '))
         .replaceAll('наб паклитаксел', 'наб паклитаксел nab паклитаксел');
       const remaining = terms.filter(term => !key.includes(term));
       if (!remaining.length) return true;
