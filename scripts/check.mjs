@@ -81,7 +81,7 @@ const data = runInNewContext(app.replace(/\nstart\(\);\n$/, '\n') + `
     complicationLinks: THERAPY_COMPLICATIONS.map(topic => '#regimens/complications/' + topic.id),
     linkedProfiles: REGIMEN_INDEX.filter(row => row.protocol.drugIds).map(({protocol}) => ({
       title: protocol.regimen,
-      ids: Array.from(DRUG_LINKS_BY_PROTOCOL.get(protocol) ?? [], drug => drug.id).sort()
+      ids: Array.from(DRUG_LINKS_BY_PROTOCOL.get(JSON.stringify(protocol)) ?? [], drug => drug.id).sort()
     })),
     drugNames: DRUG_INDEX.map(([name]) => name),
     recistBoundary: recistInterpretation(90, 90, 63, false, String),
@@ -132,7 +132,7 @@ const data = runInNewContext(app.replace(/\nstart\(\);\n$/, '\n') + `
       }));
     }),
     rows: DATA.map(c => (NON_TNM_CARD_INFO[c.id] ? ['I'] : CARD_STAGES[c.id] ?? STAGES).map(stage => ({
-      id: c.id, stage, protocols: regimensFor(c.id, stage), drugNote: c.stageDetails?.[stage]?.drugNote ?? STAGE_DRUG_NOTES[c.id]?.[stage]
+      id: c.id, stage, renderedLinks: regimensFor(c.id, stage).map(protocolDrugLinks), protocols: regimensFor(c.id, stage), drugNote: c.stageDetails?.[stage]?.drugNote ?? STAGE_DRUG_NOTES[c.id]?.[stage]
     })))
   })
 `, {document:{addEventListener() {}, querySelectorAll() { return []; }}, window:{ONCO_CARDS:cards, ONCO_DRUGS:drugs, ONCO_REGIMENS:additionalRegimens, ONCO_STAGING:staging, addEventListener() {}}});
@@ -203,7 +203,12 @@ for (const [id, groups] of Object.entries(additionalRegimens)) {
 for (const group of data.groups) {
   for (const id of Object.keys(group)) assert.ok(ids.includes(id), 'Unknown card in treatment data: ' + id);
 }
-for (const {id, stage, protocols, drugNote} of data.rows.flat()) {
+for (const {id, stage, protocols, drugNote, renderedLinks} of data.rows.flat()) {
+  protocols.forEach((protocol, index) => {
+    for (const drugId of protocol.drugIds ?? []) {
+      assert.ok(renderedLinks[index].includes('href="#regimens/drugs/' + drugId + '"'), id + ' ' + stage + ' missing link to ' + drugId);
+    }
+  });
   if (!protocols.length) {
     assert.ok(drugNote?.[0]?.trim(), id + ' missing drug treatment guidance at ' + stage);
     assert.equal(new URL(drugNote[1]).protocol, 'https:', id + ' missing drug guidance source');

@@ -2847,11 +2847,13 @@ function buildDrugIndex() {
 
 const DRUG_INDEX = buildDrugIndex();
 const DRUG_ROWS_BY_NAME = new Map(DRUG_INDEX);
+// Одинаковые схемы разных стадий после чтения JSON имеют разные ссылки на объекты.
 const DRUG_LINKS_BY_PROTOCOL = new Map();
 for (const drug of DRUG_PROFILES) {
   for (const {protocol} of DRUG_ROWS_BY_NAME.get(drug.name) ?? []) {
-    if (!DRUG_LINKS_BY_PROTOCOL.has(protocol)) DRUG_LINKS_BY_PROTOCOL.set(protocol, new Set());
-    DRUG_LINKS_BY_PROTOCOL.get(protocol).add(drug);
+    const key = JSON.stringify(protocol);
+    if (!DRUG_LINKS_BY_PROTOCOL.has(key)) DRUG_LINKS_BY_PROTOCOL.set(key, new Set());
+    DRUG_LINKS_BY_PROTOCOL.get(key).add(drug);
   }
 }
 
@@ -2860,7 +2862,7 @@ function drugLink(drug) {
 }
 
 function protocolDrugLinks(protocol) {
-  return [...(DRUG_LINKS_BY_PROTOCOL.get(protocol) ?? [])].map(drugLink).join(' · ');
+  return [...(DRUG_LINKS_BY_PROTOCOL.get(JSON.stringify(protocol)) ?? [])].map(drugLink).join(' · ');
 }
 
 function drugPage() {
