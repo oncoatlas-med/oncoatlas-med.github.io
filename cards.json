@@ -15,6 +15,16 @@
     "number": 1,
     "icd10": [
       "C34"
+    ],
+    "learningLinks": [
+      [
+        "KRAS G12C: от структурной мишени к лечению",
+        "./learning-library.html#prospects/kras"
+      ],
+      [
+        "Жидкостная биопсия: генотипирование опухоли по ctDNA",
+        "./learning-library.html#prospects/ctdna"
+      ]
     ]
   },
   {
@@ -57,6 +67,12 @@
     "number": 3,
     "icd10": [
       "C34"
+    ],
+    "learningLinks": [
+      [
+        "Биспецифические антитела и перенаправление T-клеток",
+        "./learning-library.html#prospects/bites"
+      ]
     ]
   },
   {
@@ -80,6 +96,16 @@
     "number": 4,
     "icd10": [
       "C50"
+    ],
+    "learningLinks": [
+      [
+        "Синтетическая летальность и BRCA",
+        "./learning-library.html#prospects/synthetic-lethality"
+      ],
+      [
+        "Конъюгаты антител: HER2-low как терапевтический контекст",
+        "./learning-library.html#prospects/adc"
+      ]
     ]
   },
   {
@@ -101,7 +127,17 @@
       "C19",
       "C20"
     ],
-    "icd10Note": "C18 — ободочная кишка, C19 — ректосигмоидный отдел, C20 — прямая кишка."
+    "icd10Note": "C18 — ободочная кишка, C19 — ректосигмоидный отдел, C20 — прямая кишка.",
+    "learningLinks": [
+      [
+        "Молекулярная остаточная болезнь по ctDNA",
+        "./learning-library.html#prospects/mrd"
+      ],
+      [
+        "Опухолевые органоиды и функциональная чувствительность",
+        "./learning-library.html#prospects/organoids"
+      ]
+    ]
   },
   {
     "title": "Рак желудка",
@@ -128,6 +164,12 @@
       [
         "FLOT4 · критерии cT2 и/или cN+",
         "https://pubmed.ncbi.nlm.nih.gov/30982686/"
+      ]
+    ],
+    "learningLinks": [
+      [
+        "CAR-T-терапия солидных опухолей",
+        "./learning-library.html#prospects/car-solid"
       ]
     ]
   },
@@ -280,6 +322,12 @@
         "EAU · лечение cN1M0 и M1",
         "https://uroweb.org/guidelines/prostate-cancer/chapter/treatment"
       ]
+    ],
+    "learningLinks": [
+      [
+        "PSMA-направленная радиолигандная терапия",
+        "./learning-library.html#prospects/radioligand"
+      ]
     ]
   },
   {
@@ -354,7 +402,13 @@
     ],
     "relatedCardNotes": {
       "c098": "Дифференциальная диагностика первичных злокачественных опухолей брюшины."
-    }
+    },
+    "learningLinks": [
+      [
+        "Прионоподобная агрегация p53 и восстановление опухоль-супрессивной функции",
+        "./learning-library.html#prospects/p53"
+      ]
+    ]
   },
   {
     "title": "Рак шейки матки",
@@ -529,6 +583,32 @@
     ],
     "relatedCards": [
       "c099"
+    ],
+    "learningLinks": [
+      [
+        "Персонализированные неоантигенные мРНК-вакцины",
+        "./learning-library.html#prospects/vaccines"
+      ],
+      [
+        "Терапия опухоль-инфильтрирующими лимфоцитами",
+        "./learning-library.html#prospects/til"
+      ],
+      [
+        "LAG-3 и новые иммунные контрольные точки",
+        "./learning-library.html#prospects/lag3"
+      ],
+      [
+        "Микробиом и ответ на иммунотерапию",
+        "./learning-library.html#prospects/microbiome"
+      ],
+      [
+        "Одноклеточное секвенирование опухолей",
+        "./learning-library.html#prospects/single-cell"
+      ],
+      [
+        "Клеточная пластичность и обратимая резистентность",
+        "./learning-library.html#prospects/plasticity"
+      ]
     ]
   },
   {
@@ -682,6 +762,12 @@
     ],
     "relatedCards": [
       "c108"
+    ],
+    "learningLinks": [
+      [
+        "Молекулярные клеи и направленная деградация белков",
+        "./learning-library.html#prospects/glue"
+      ]
     ]
   },
   {
@@ -1138,7 +1224,13 @@
       "C83.0"
     ],
     "icd10Note": "C91.1 — ХЛЛ и код, указанный в российских клинических рекомендациях для ХЛЛ/ЛМЛ. C83.0 — мелкоклеточная B-клеточная лимфома в редакции ВОЗ, применимая к ЛМЛ при соответствующих правилах кодирования.",
-    "takeaway": "Показания к лечению определяют активность болезни и симптомы. Перед терапией проверить TP53/del(17p) и учесть IGHV."
+    "takeaway": "Показания к лечению определяют активность болезни и симптомы. Перед терапией проверить TP53/del(17p) и учесть IGHV.",
+    "learningLinks": [
+      [
+        "CAR-NK-терапия",
+        "./learning-library.html#prospects/car-nk"
+      ]
+    ]
   },
   {
     "title": "Плоскоклеточный рак полости рта",
@@ -1612,6 +1704,12 @@
       [
         "NCI PDQ · FNCLCC и группы AJCC 8",
         "https://www.cancer.gov/types/soft-tissue-sarcoma/hp/adult-soft-tissue-treatment-pdq"
+      ]
+    ],
+    "learningLinks": [
+      [
+        "TCR-T-терапия солидных опухолей",
+        "./learning-library.html#prospects/tcr"
       ]
     ]
   },
@@ -5060,6 +5158,10 @@
       [
         "Цитогенетика",
         "./learning-library.html#diagnostic-fish"
+      ],
+      [
+        "Теломераза как терапевтическая мишень",
+        "./learning-library.html#prospects/telomerase"
       ]
     ],
     "icd10Note": "D46 — рубрика МКБ-10 для МДС. Морфологический код и подрубрику уточняют по заключению и правилам регистра.",

@@ -10,7 +10,7 @@ function externalHref(value) {
 }
 
 function navigationHref(value) {
-  const isLocal = /^(?:#[a-z0-9_./%-]+|\.\/[a-z0-9-]+\.html(?:#[a-z0-9_-]+)?)$/i.test(value);
+  const isLocal = /^(?:#[a-z0-9_./%-]+|\.\/[a-z0-9-]+\.html(?:#[a-z0-9_/-]+)?)$/i.test(value);
   return isLocal ? esc(value) : externalHref(value);
 }
 
@@ -96,6 +96,8 @@ const SEARCH_LIBRARY = [
   ['Антигенный камуфляж опухолевых клеток', './carcinogenesis.html#antigen-camouflage', 'антигенный комуфляж гликокаликс муцины иммунное уклонение HLA'],
   ['Клональная эволюция и резистентность', './carcinogenesis.html#clonal-resistance', 'НМРЛ TRACERx лекарственная толерантность пластичность'],
   ['Библиотека знаний', './learning-library.html', 'схемы и классификации'],
+  ['Перспективные направления', './learning-library.html#prospects', 'экспериментальная онкология клинические исследования p53 TP53 CRISPR новые технологии'],
+  ['Прионоподобная агрегация p53', './learning-library.html#prospects/p53', 'TP53 Y220C ReACp53 резатапопт'],
   ['Гистогенез и гистотипы', './learning-library.html#topic-1', 'карциномы классификация ЗНО'],
   ['Группы противоопухолевых препаратов', './learning-library.html#topic-2', 'цитотоксическая эндокринная терапия'],
   ['Молекулярные подтипы и биомаркеры', './learning-library.html#topic-3', 'биология опухоли'],
@@ -2865,6 +2867,75 @@ function protocolDrugLinks(protocol) {
   return [...(DRUG_LINKS_BY_PROTOCOL.get(JSON.stringify(protocol)) ?? [])].map(drugLink).join(' · ');
 }
 
+const DRUG_LEARNING_TOPICS = {
+  "olaparib": [
+    [
+      "Синтетическая летальность и BRCA",
+      "./learning-library.html#prospects/synthetic-lethality"
+    ]
+  ],
+  "pembrolizumab": [
+    [
+      "Персонализированные неоантигенные мРНК-вакцины",
+      "./learning-library.html#prospects/vaccines"
+    ]
+  ],
+  "lifileucel": [
+    [
+      "Терапия опухоль-инфильтрирующими лимфоцитами",
+      "./learning-library.html#prospects/til"
+    ]
+  ],
+  "afamitresgene-autoleucel": [
+    [
+      "TCR-T-терапия солидных опухолей",
+      "./learning-library.html#prospects/tcr"
+    ]
+  ],
+  "nivolumab-relatlimab": [
+    [
+      "LAG-3 и новые иммунные контрольные точки",
+      "./learning-library.html#prospects/lag3"
+    ]
+  ],
+  "tarlatamab": [
+    [
+      "Биспецифические антитела и перенаправление T-клеток",
+      "./learning-library.html#prospects/bites"
+    ]
+  ],
+  "trastuzumab-deruxtecan": [
+    [
+      "Конъюгаты антител: HER2-low как терапевтический контекст",
+      "./learning-library.html#prospects/adc"
+    ]
+  ],
+  "lutetium-177-vipivotide-tetraxetan": [
+    [
+      "PSMA-направленная радиолигандная терапия",
+      "./learning-library.html#prospects/radioligand"
+    ]
+  ],
+  "sotorasib": [
+    [
+      "KRAS G12C: от структурной мишени к лечению",
+      "./learning-library.html#prospects/kras"
+    ]
+  ],
+  "imetelstat": [
+    [
+      "Теломераза как терапевтическая мишень",
+      "./learning-library.html#prospects/telomerase"
+    ]
+  ],
+  "lenalidomide": [
+    [
+      "Молекулярные клеи и направленная деградация белков",
+      "./learning-library.html#prospects/glue"
+    ]
+  ]
+};
+
 function drugPage() {
   const drug = DRUG_PROFILES.find(item => item.id === state.drugId);
   const back = '<a class="back" href="#regimens/drugs">← Отдельные препараты</a>';
@@ -2887,6 +2958,9 @@ function drugPage() {
     ${sections.map(([title, body]) => `<section class="panel"><h2>${title}</h2><p>${esc(body)}</p></section>`).join('')}
     <p>Источник · ${treatmentSource(drug.url, drug.product)} · Сверено ${esc(drug.checkedOn.split('-').reverse().join('.'))}</p>
     ${(drug.references ?? []).map(([label, url]) => `<p class="fine">${treatmentSource(url, label)}</p>`).join('')}
+    ${(DRUG_LEARNING_TOPICS[drug.id] ?? []).map(([label, href]) =>
+      `<p class="fine">Библиотека знаний · <a href="${navigationHref(href)}">${esc(label)}</a></p>`
+    ).join('')}
     ${links.length ? `<h2>${rows.length ? 'Схемы лечения' : 'Связанные разделы'}</h2>
     <ul class="drug-schemes">${links.map(([href, label]) =>
       `<li><a href="${esc(href)}">${esc(label)}</a></li>`
