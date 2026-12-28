@@ -574,9 +574,9 @@ function renderNonTnmTreatment(c) {
   const contexts = (info.contexts ?? []).map(([title, detail]) =>
     `<div class="notice" style="margin:10px 0"><p><b>${esc(title)}.</b> ${drugText(detail)}</p></div>`).join('');
   const surgery = STAGE_SURGERY[c.id]?.I ?? {procedure: CONTEXTUAL_SURGERY[c.id], url: info.url};
-  return `<div class="panel"><h2>5. Лечение по клинической ситуации</h2>
+  return `<div class="panel treatment-panel">${planHeader(c,'Лечение по клинической ситуации')}
     <p${c.stageOverview ? '' : ' id="card-staging" tabindex="-1"'}><b>${esc(info.heading)}</b></p><p>${drugText(info.explanation)}</p><p class="fine">${reference}</p>
-    ${treatmentControls(c,'I')}${guidance?'<p role="status">'+esc(guidance)+'</p>':''}${contexts?'<details><summary>Общая тактика и клинические ситуации</summary>'+contexts+'</details>':''}${cardTakeaway(c, 'I')}${renderTreatmentTabs(renderDrugContent(c.id, 'I'), renderSurgeryContent(surgery))}</div>`;
+    ${treatmentControls(c,'I')}${renderCourse(c,'I','')}${guidance?'<p role="status">'+esc(guidance)+'</p>':''}${contexts?'<details><summary>Общая тактика и клинические ситуации</summary>'+contexts+'</details>':''}${cardTakeaway(c, 'I')}${renderTreatmentTabs(renderDrugContent(c.id, 'I'), renderSurgeryContent(surgery))}</div>`;
 }
 function cardTakeaway(card, stage) {
   const text = card.stageDetails?.[stage]?.takeaway ?? (STAGE_MNEMONICS[card.id] ?? REMAINING_MNEMONICS[card.id])?.[stage] ?? card.takeaway;
@@ -620,10 +620,10 @@ function treatmentStageButton(stage) {
 function treatmentStageTabs(card) {
   const stages = CARD_STAGES[card.id] ?? STAGES;
   const primaryStages = card.separateRelapse ? stages.filter(stage => stage !== 'Рецидив') : stages;
-  return `<div class="tabs">${primaryStages.map(treatmentStageButton).join('')}</div>`;
+  return `<div class="tabs">${(card.id==='c004'?['0','I','II','III','IV']:primaryStages).map(treatmentStageButton).join('')}</div>`;
 }
 
-function card(){const c=DATA.find(x=>x.id===state.card);if(!c)return shell('Карточка не найдена','<p>Выберите нозологию в каталоге.</p>','catalog');const f=favs().includes(c.id);return shell(esc(c.title),`<div class="eyebrow">Карточка №${String(c.number).padStart(3,'0')} · ${esc(c.group)}</div><div class="actions">${btn(f?'★ В избранном':'☆ В избранное','toggleFav','',c.id)}${btn('Сохранить PDF','print','secondary')}${stagingCardLink(c.id)}${c.id === 'c029' ? '<a class="btn secondary" href="#scales/r2iss">Рассчитать R2-ISS</a>' : ''}${c.id === 'c009' ? '<a class="btn secondary" href="#calculators/albi">Рассчитать ALBI</a>' : ''}${['c026','c027','c028','c056','c081','c100','c101','c102','c113','c114'].includes(c.id) ? '<a class="btn secondary" href="#scales/deauville">Deauville / Lugano</a>' : ''}</div><div class="panel"><h2>1. Гистотип и локализация</h2><p><b>МКБ‑10:</b> ${esc((c.icd10 ?? []).join(', '))}</p>${c.icd10Note ? `<p class="fine">${esc(c.icd10Note)}</p>` : ''}<p><b>Происхождение:</b> ${esc(c.origin)}</p><p><b>Локализация:</b> ${esc(c.location)}</p></div><div class="panel"><h2 id="molecular" tabindex="-1">2. Молекулярные паттерны</h2><p>${esc(c.molecular).split('; ').join(' · ')}</p>${c.id === 'c090' ? '<p class="fine"><a href="./carcinogenesis.html#knudson">Гипотеза двух ударов Кнудсона</a></p>' : ''}${c.id === 'c001' ? '<p class="fine"><a href="./carcinogenesis.html#clonal-resistance">Клональная эволюция и резистентность</a></p>' : ''}</div><div class="panel"><h2>3. Диагностика</h2><p>${esc(c.diagnostics)}</p>${cardImagingLinks(c.id)}${cardLearningLinks(c)}${['c085','c086','c087','c088','c089','c090','c091','c092','c093','c094'].includes(c.id) ? '<p class="fine"><a href="./learning-library.html#topic-8">Справочник методов диагностики ЗНО</a></p>' : ''}</div><div class="panel"><h2>4. Онкомаркеры${c.markers.includes('продукция:')? ' и гормональная продукция':''}</h2><p>${esc(c.markers)}</p>${cardMarkerLinks(c)}</div>${c.id === 'c038' ? `<div class="panel"><h2>Стадирование · AJCC 9</h2><p>Версия 9 действует с 1 января 2025 года. При использовании AJCC 8 указывайте версию рядом со стадией. IVA по AJCC 8 означала T4 или N3 при M0. В AJCC 9 при M0 эти категории входят в стадию III, а IVA и IVB относятся только к M1.</p><p>${treatmentSource('https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/staging.html', 'Группы стадий AJCC 9 · ACS')} · ${treatmentSource('https://www.facs.org/quality-programs/cancer-programs/education/ajcc-protocol-webinar-on-version-9-staging-system-for-nasopharynx-cancer/', 'Версия и дата вступления в силу · ACS/AJCC')}</p></div>` : ''}${c.id === 'c005' ? `<p class="fine"><a href="#card/c044">Отдельная карточка аденокарциномы прямой кишки</a></p>` : ''}${c.stageOverview?.inTreatment ? '' : renderStagingOverview(c.stageOverview)}${NON_TNM_CARD_INFO[c.id] ? renderNonTnmTreatment(c) : `<div class="panel"><h2>5. ${esc(c.treatmentHeading ?? 'Лечение по стадиям')}${stagingData.other[c.id] === 'Lugano' ? ' · Lugano' : c.id === 'c041' ? ' · FIGO' : ''}</h2>${treatmentStageTabs(c)}${treatmentControls(c,state.stage)}${c.id==='c004' && c.stageTreatmentNote ? '<details class="fine"><summary>Другие ситуации · HER2+ ранний рак</summary><p>'+drugText(c.stageTreatmentNote)+'</p></details>' : c.stageTreatmentNote && !c.stageOverview?.inTreatment ? `<p class="fine"${stagingData.other[c.id] && !c.stageOverview ? ' id="card-staging" tabindex="-1"' : ''}>${drugText(c.stageTreatmentNote)}</p>` : ''}
+function card(){const c=DATA.find(x=>x.id===state.card);if(!c)return shell('Карточка не найдена','<p>Выберите нозологию в каталоге.</p>','catalog');const f=favs().includes(c.id);return shell(esc(c.title),`<div class="eyebrow">Карточка №${String(c.number).padStart(3,'0')} · ${esc(c.group)}</div><div class="actions">${btn(f?'★ В избранном':'☆ В избранное','toggleFav','',c.id)}${btn('Сохранить PDF','print','secondary')}${stagingCardLink(c.id)}${c.id === 'c029' ? '<a class="btn secondary" href="#scales/r2iss">Рассчитать R2-ISS</a>' : ''}${c.id === 'c009' ? '<a class="btn secondary" href="#calculators/albi">Рассчитать ALBI</a>' : ''}${['c026','c027','c028','c056','c081','c100','c101','c102','c113','c114'].includes(c.id) ? '<a class="btn secondary" href="#scales/deauville">Deauville / Lugano</a>' : ''}</div><div class="panel"><h2>1. Гистотип и локализация</h2><p><b>МКБ‑10:</b> ${esc((c.icd10 ?? []).join(', '))}</p>${c.icd10Note ? `<p class="fine">${esc(c.icd10Note)}</p>` : ''}<p><b>Происхождение:</b> ${esc(c.origin)}</p><p><b>Локализация:</b> ${esc(c.location)}</p></div><div class="panel"><h2 id="molecular" tabindex="-1">2. Молекулярные паттерны</h2><p>${esc(c.molecular).split('; ').join(' · ')}</p>${c.id === 'c090' ? '<p class="fine"><a href="./carcinogenesis.html#knudson">Гипотеза двух ударов Кнудсона</a></p>' : ''}${c.id === 'c001' ? '<p class="fine"><a href="./carcinogenesis.html#clonal-resistance">Клональная эволюция и резистентность</a></p>' : ''}</div><div class="panel"><h2>3. Диагностика</h2><p>${esc(c.diagnostics)}</p>${cardImagingLinks(c.id)}${cardLearningLinks(c)}${['c085','c086','c087','c088','c089','c090','c091','c092','c093','c094'].includes(c.id) ? '<p class="fine"><a href="./learning-library.html#topic-8">Справочник методов диагностики ЗНО</a></p>' : ''}</div><div class="panel"><h2>4. Онкомаркеры${c.markers.includes('продукция:')? ' и гормональная продукция':''}</h2><p>${esc(c.markers)}</p>${cardMarkerLinks(c)}</div>${c.id === 'c038' ? `<div class="panel"><h2>Стадирование · AJCC 9</h2><p>Версия 9 действует с 1 января 2025 года. При использовании AJCC 8 указывайте версию рядом со стадией. IVA по AJCC 8 означала T4 или N3 при M0. В AJCC 9 при M0 эти категории входят в стадию III, а IVA и IVB относятся только к M1.</p><p>${treatmentSource('https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/staging.html', 'Группы стадий AJCC 9 · ACS')} · ${treatmentSource('https://www.facs.org/quality-programs/cancer-programs/education/ajcc-protocol-webinar-on-version-9-staging-system-for-nasopharynx-cancer/', 'Версия и дата вступления в силу · ACS/AJCC')}</p></div>` : ''}${c.id === 'c005' ? `<p class="fine"><a href="#card/c044">Отдельная карточка аденокарциномы прямой кишки</a></p>` : ''}${c.stageOverview?.inTreatment ? '' : renderStagingOverview(c.stageOverview)}${NON_TNM_CARD_INFO[c.id] ? renderNonTnmTreatment(c) : `<div class="panel treatment-panel">${planHeader(c,c.id==='c004'?'Лечение рака молочной железы':(c.treatmentHeading??'Лечение по стадиям')+(stagingData.other[c.id]==='Lugano'?' · Lugano':c.id==='c041'?' · FIGO':''))}<h3>Распространённость заболевания</h3>${treatmentStageTabs(c)}${treatmentControls(c,state.stage)}${c.id==='c004' && state.stage==='0' ? '' : c.id==='c004' && c.stageTreatmentNote ? '<details class="fine"><summary>Другие ситуации · HER2+ ранний рак</summary><p>'+drugText(c.stageTreatmentNote)+'</p></details>' : c.stageTreatmentNote && !c.stageOverview?.inTreatment ? `<p class="fine"${stagingData.other[c.id] && !c.stageOverview ? ' id="card-staging" tabindex="-1"' : ''}>${drugText(c.stageTreatmentNote)}</p>` : ''}
 ${stagingData.other[c.id] === 'Lugano' && !c.stageOverview?.inTreatment ? `<p class="fine"${c.stageOverview ? '' : ' id="card-staging" tabindex="-1"'}>Распространённость определяют по Lugano. При выборе терапии дополнительно учитывают гистотип, объём поражения и факторы риска. ${treatmentSource('https://www.ncbi.nlm.nih.gov/books/NBK66038/table/CDR0000062675__176/', 'Критерии Lugano')}</p>` : ''}${stagePlan(c,state.stage)}${renderStageCriteria(c,state.stage)}${cardTakeaway(c, state.stage)}${stageExtras(c)}${c.separateRelapse ? `<div class="tabs" style="margin-top:14px">${treatmentStageButton('Рецидив')}</div>` : ''}</div>`}${relatedCardLinks(c)}<div class="notice"><b>Статус:</b> редакционный черновик. Независимая медицинская проверка не проведена.</div>${c.references?.length ? `<div class="sources">Источники по нозологии: ${c.references.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</div>` : ''}<div class="sources">Источники для проверки: ${sources.map(([n,u])=>`<a href="${externalHref(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</div>`,'catalog')}
 
 // Редакционные примеры режимов. Не использовать как индивидуальные назначения.
@@ -2934,6 +2934,7 @@ const treatmentRules = {
     {"id": "grade", "label": "Степень злокачественности", "choices": {"G1": [], "G2": [], "G3": []}, "stages": ["I", "II", "III"], "when": {"hr": ["ER+ PR+", "ER+ PR−"], "her": ["1+ или 2+/ISH−", "0 с окрашиванием мембран", "0 без окрашивания"]}}
   ],
   c005: [
+    {"id":"site","label":"Локализация","stages":["III"],"choices":{"Ободочная кишка":["93n0n4","11la5iq"],"Прямая кишка":[]}},
     {"id": "mmr", "label": "MMR / MSI", "choices": {"dMMR / MSI-H": ["13m26a7"], "pMMR / MSS": ["1yoi01l", "17op4t4", "1crilwn", "1baodxy", "1gkjooa"]}, "stages": ["IV"]},
     {"id": "ras", "label": "RAS / BRAF", "choices": {"RAS mut": [], "RAS wt · BRAF V600E": ["1mpykit"], "RAS и BRAF wt": ["g1n1r", "lklihx"]}, "stages": ["IV"]},
     {"id": "her", "label": "HER2", "choices": {"Положительный": ["g1n1r"], "Отрицательный": []}, "stages": ["IV"], "when": {"ras": ["RAS и BRAF wt"]}}
@@ -3206,7 +3207,6 @@ const treatmentRules = {
 let treatmentInput = {};
 let directProtocol = '';
 const unknownTest = 'Неопределённый';
-const inactive = 'Не указано';
 function clearTreatment() {
   treatmentInput = {};
   directProtocol = '';
@@ -3235,38 +3235,77 @@ function optionsFor(c,stage,f) {
   if (c.id==='c003' && stage==='IV') names=['Распространённая'];
   return [...names,unknownTest];
 }
-function treatmentControls(c,stage) {
+function planHeader(c,title){
+  return `<div class="plan-head"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 3H3v5a5 5 0 0 0 10 0V3h-2M8 13v2a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg><div><h2>5. ${esc(title)}</h2><small>ОНКОАТЛАС · ${esc(c.icd10?.join(', ')||c.id)}</small></div><button type="button" data-action="resetPlan" class="reset-plan">↺ Сброс</button></div>`;
+}
+function resetPlan(){
+  clearTreatment();
+  state.stage=NON_TNM_CARD_INFO[state.card]?'I':(CARD_STAGES[state.card]??STAGES)[0];
+  state.treatmentTab='drugs';
+  updateTreatmentLink();
+  render();
+  $('.treatment-panel').scrollIntoView();
+}
+function choiceRow(id,label,values,selected,style='segments',disabled=[]) {
+  return '<fieldset class="plan-field '+style+'"><legend>'+esc(label)+'</legend><div>'+values.map(entry=>{
+    const [value,name,accessible]=Array.isArray(entry)?entry:[entry,entry,entry];
+    return `<button type="button" data-action="clinicalChoice" data-field="${esc(id)}" data-value="${esc(value)}" aria-pressed="${value===selected}" aria-label="${esc(accessible||name)}" ${disabled.includes(value)?'disabled':''}>${esc(name)}</button>`;
+  }).join('')+'</div></fieldset>';
+}
+const receptorSigns=[['+','+','Положительный'],['−','−','Отрицательный'],['?','?','Не определён']];
+const herScores={'0 без окрашивания':'0 без окрашивания','0 с окрашиванием мембран':'0 с окрашиванием мембран','1+':'1+ или 2+/ISH−','2+/ISH−':'1+ или 2+/ISH−','2+/ISH+':'3+ или ISH+','3+':'3+ или ISH+','2+ · ISH ожидается':'2+ · ISH ожидается','Не определён':unknownTest};
+const breastTNM={
+  I:{T0:['N1mi'],T1:['N0','N1mi']},
+  II:{T0:['N1'],T1:['N1'],T2:['N0','N1','N1mi'],T3:['N0']},
+  III:{T0:['N2','N3'],T1:['N2','N3'],T2:['N2','N3'],T3:['N1','N1mi','N2','N3'],T4:['N0','N1mi','N1','N2','N3']}
+};
+function breastControls(c,s,fields) {
+  const a=treatmentInput;
+  if(s==='0')return '<p class="plan-note">Протоковая карцинома in situ · Tis N0 M0</p>'+choiceRow('er','ER',receptorSigns,a.er);
+  const pairs=breastTNM[s],t=['T0','T1','T2','T3','T4','Tx'],n=['N0','N1mi','N1','N2','N3','Nx'];
+  const tn=pairs?'<div class="plan-tn"><small>Уточнение TNM · анатомическая стадия, M0</small>'+choiceRow('size','Первичная опухоль',t,a.size,'segments',t.filter(v=>v!=='Tx'&&!pairs[v]))+choiceRow('nodes','Регионарные лимфоузлы',n,a.nodes,'segments',n.filter(v=>v!=='Nx'&&!(pairs[a.size]??Object.values(pairs).flat()).includes(v)))+'</div>':'<p class="fine">M1 · любые T и N</p>';
+  const morphology=choiceRow('hist','Морфологический тип',[['Инвазивная NST','Инвазивный неспецифического типа'],['Инвазивная дольковая','Инвазивный дольковый'],'Другой инвазивный тип',unknownTest],a.hist,'radio-list major');
+  const receptors='<div class="plan-ihc"><h3>Иммуногистохимический профиль</h3><div class="plan-pair">'+choiceRow('er','ER',receptorSigns,a.er)+choiceRow('pr','PR',receptorSigns,a.pr)+'</div>'+choiceRow('score','HER2',Object.keys(herScores),a.score,'radio-list')+'</div>';
+  return tn+morphology+receptors+fields.filter(f=>!['hist','hr','her'].includes(f.id)).map(f=>genericField(f,c,s)).join('');
+}
+function genericField(f,c,s){
+  const values=optionsFor(c,s,f);
+  const signs=values.length===3&&values[0]==='Положительный'&&values[1]==='Отрицательный';
+  const choices=signs?values.map((v,i)=>[v,receptorSigns[i][1],v]):values;
+  return choiceRow(f.id,f.label,choices,treatmentInput[f.id],signs?'segments':values.some(v=>v.length>16&&v!==unknownTest)?'radio-list':'segments');
+}
+function treatmentControls(c,stage){
   const fields=activeFields(c,stage,treatmentInput);
-  if(!fields.length && !directProtocol) return '';
-  return '<div class="choice-set">'+fields.map(f=>{
-    const selected=treatmentInput[f.id] || inactive;
-    const options=optionsFor(c,stage,f);
-    const picked=selected!==inactive;
-    if(picked) options.push(inactive);
-    const buttons='<div class="therapy-choices">'+options.map(v=>
-      '<button type="button" data-action="clinicalChoice" data-field="'+esc(f.id)+'" data-value="'+esc(v)+'" aria-pressed="'+(selected===v)+'">'+esc(v)+'</button>').join('')+'</div>';
-    if(picked)return '<details class="picked-field"><summary data-edit="'+esc(f.id)+'">'+esc(f.label)+' · <b>'+esc(selected)+'</b></summary>'+buttons+'</details>';
-    return '<fieldset><legend>'+esc(f.label)+'</legend>'+buttons+'</fieldset>';
-  }).join('')+((directProtocol || Object.keys(treatmentInput).length)?'<button type="button" class="clear-choice" data-action="clearChoice">Сбросить выбор</button>':'')+'</div>';
+  const content=c.id==='c004'?breastControls(c,stage,fields):fields.map(f=>genericField(f,c,stage)).join('');
+  return content?'<div class="choice-set">'+content+'<button type="button" class="to-plan" data-action="jumpPlan">К тактике лечения ↓</button></div>':'';
+}
+function jumpPlan(){
+  const node=$('.course')??$('#stageContent')??$('.stage-extras');
+  node.tabIndex=-1;
+  node.focus({preventScroll:true});
+  node.scrollIntoView({block:'start'});
 }
 function changeClinicalChoice(button) {
   const c=DATA.find(c=>c.id===state.card);
   const {field,value}=button.dataset;
+  const a=treatmentInput;
   directProtocol='';
-  if(!field) clearTreatment();
-  else {
-    if(value===inactive) delete treatmentInput[field];
-    else treatmentInput[field]=value;
-    for(const key of Object.keys(treatmentInput)) {
-      if(!activeFields(c,state.stage,treatmentInput).some(f=>f.id===key)) delete treatmentInput[key];
-    }
+  if(a[field]===value)delete a[field];else a[field]=value;
+  if(c.id==='c004'){
+    if(a.size && breastTNM[state.stage]?.[a.size] && a.nodes!=='Nx' && !breastTNM[state.stage][a.size].includes(a.nodes))delete a.nodes;
+    a.hr=a.er&&a.pr&&a.er!=='?'&&a.pr!=='?'?'ER'+a.er+' PR'+a.pr:unknownTest;
+    a.her=herScores[a.score]??unknownTest;
+  }
+  for(const key of Object.keys(a)){
+    if(c.id==='c004'&&['er','pr','size','nodes','score','hr','her'].includes(key))continue;
+    if(!activeFields(c,state.stage,a).some(f=>f.id===key))delete a[key];
   }
   state.treatmentTab='drugs';
   updateTreatmentLink();
   render();
-  const focus=allNodes('[data-edit]').find(el=>el.dataset.edit===field) ?? allNodes('[data-field]').find(el=>el.dataset.field===field) ?? $('.choice-set button') ?? $('[data-treatment=drugs]');
+  const focus=allNodes('[data-field]').find(el=>el.dataset.field===field&&el.dataset.value===value)??$('.to-plan');
   focus?.focus({preventScroll:true});
-  if(focus && (focus.getBoundingClientRect().top<70 || focus.getBoundingClientRect().bottom>window.innerHeight-70))focus.scrollIntoView({block:'center'});
+  if(focus && (focus.getBoundingClientRect().top<75||focus.getBoundingClientRect().bottom>innerHeight-78))focus.scrollIntoView({block:'center'});
 }
 function eligibleProtocols(c,stage,a=treatmentInput) {
   const rows=regimensFor(c.id,stage);
@@ -3285,22 +3324,24 @@ function eligibleProtocols(c,stage,a=treatmentInput) {
   });
 }
 const treatmentEvidence={
- c025:[['MGMT и темозоломид','https://pubmed.ncbi.nlm.nih.gov/15041700/']],
+ c025:[['NCI · глиобластома','https://www.cancer.gov/types/brain/hp/adult-brain-treatment-pdq'],['MGMT и темозоломид','https://pubmed.ncbi.nlm.nih.gov/15041700/']],
  c029:[['Критерии миеломы · 2026','https://pubmed.ncbi.nlm.nih.gov/42613778/']],
  c082:[['H. pylori и MALT','https://pubmed.ncbi.nlm.nih.gov/38713887/']],
  c001:[['LAURA','https://pubmed.ncbi.nlm.nih.gov/38828946/'],['NCCN Insights · НМРЛ','https://pubmed.ncbi.nlm.nih.gov/40930154/']],
- c004:[['ESMO · ранний РМЖ','https://www.esmo.org/guidelines/esmo-clinical-practice-guideline-early-breast-cancer'],['KEYNOTE-522','https://pubmed.ncbi.nlm.nih.gov/39282906/'],['КР РФ · HER2−','https://www.consultant.ru/document/cons_doc_LAW_351986/3cfb524a73ec59b76decc3502ac04f5a2b926b43/']],
- c005:[['KEYNOTE-177','https://pubmed.ncbi.nlm.nih.gov/33264544/']],
+ c004:[['NCI · РМЖ','https://www.cancer.gov/types/breast/hp/breast-treatment-pdq'],['ESMO · ранний РМЖ','https://www.esmo.org/guidelines/esmo-clinical-practice-guideline-early-breast-cancer'],['KEYNOTE-522','https://pubmed.ncbi.nlm.nih.gov/39282906/'],['КР РФ · HER2−','https://www.consultant.ru/document/cons_doc_LAW_351986/3cfb524a73ec59b76decc3502ac04f5a2b926b43/']],
+ c005:[['NCI · ободочная кишка','https://www.cancer.gov/types/colorectal/hp/colon-treatment-pdq'],['NCI · прямая кишка','https://www.cancer.gov/types/colorectal/hp/rectal-treatment-pdq'],['KEYNOTE-177','https://pubmed.ncbi.nlm.nih.gov/33264544/']],
  c017:[['KEYNOTE-826','https://pubmed.ncbi.nlm.nih.gov/34534429/']]
 };
 function clinicalSummary(c,s) {
+  if(c.id==='c004'&&s==='0')return '';
   const a=treatmentInput;
   const text=[];
   if(c.id==='c004') {
     if(a.hist==='Только in situ')return 'Алгоритм инвазивного рака неприменим. Требуется отдельный разбор морфологии и местного лечения.';
     if(a.hr==='ER− PR+')return 'Дискордантный профиль. Уточнить качество материала и повторно оценить ER и PR до определения лечебной ветви.';
     if(a.her?.includes('ожидается'))return 'ИГХ 2+ без результата ISH не определяет HER2-статус. Завершите исследование.';
-    if(!a.her || a.her===unknownTest)return 'Для выбора системной терапии инвазивного рака уточните ER, PR и HER2. При ER 1–10% обсудите ограниченность данных об эндокриночувствительности.';
+    if(!a.hist || a.hist===unknownTest)return 'Уточните морфологический тип инвазивной опухоли и рецепторный профиль.';
+    if(!a.hr || a.hr===unknownTest || !a.her || a.her===unknownTest)return 'Для выбора системной терапии инвазивного рака уточните ER, PR и HER2. При ER 1–10% обсудите ограниченность данных об эндокриночувствительности.';
     if(a.her==='3+ или ISH+') text.push(s==='IV'?'Основа системного лечения — анти-HER2-терапия. Выбор комбинации зависит от уже полученных препаратов и сроков рецидива.':s==='I'?'При небольшой N0 опухоли обсудить операцию и необходимость адъювантной анти-HER2-терапии с учётом размера.':'При высоком риске предпочтительно начать с ХТ и анти-HER2-терапии. После операции оценить инвазивный остаток перед выбором адъювантного лечения.');
     else if(a.hr==='ER− PR−')text.push(s==='IV'?'Оценить PD-L1 CPS, герминальные BRCA1/2 и предшествующее лечение.':s==='I'?'Определить показания к ХТ по размеру и поражению узлов.':'При высоком риске оценить периоперационную схему KEYNOTE-522. Выбор не требует положительного PD-L1. После неоадъювантного этапа — операция и оценка ответа.');
     else text.push(s==='IV'?'При эндокриночувствительности без висцерального криза обычно предпочтительна эндокринотерапия с ингибитором CDK4/6. ХТ рассматривают при соответствующих показаниях.':'Эндокринотерапия входит в системное лечение. Необходимость ХТ зависит от риска рецидива. Уточнить grade, поражение узлов и пролиферацию.');
@@ -3311,6 +3352,7 @@ function clinicalSummary(c,s) {
     if(s==='IV' && (!a.driver || a.driver===unknownTest))text.push('До выбора первой линии уточнить терапевтически значимые драйверы. Высокий PD-L1 не заменяет молекулярное тестирование.');
     if(s==='IV' && a.driver && !['Не выявлена','Не выявлен',unknownTest].includes(a.driver))text.push('Для подтверждённого драйвера проверить конкретный вариант, показание и предшествующие ингибиторы. Экспрессия c-Met и METex14 — разные критерии.');
   }
+  if(c.id==='c005'&&s==='III')return a.site==='Ободочная кишка'?'При резектабельной опухоли ободочной кишки оценить возможность радикальной операции.':a.site==='Прямая кишка'?'План лечения прямой кишки зависит от локального риска и молекулярного профиля.':'Укажите локализацию опухоли для выбора тактики.';
   if(['c005','c044'].includes(c.id)&&s==='IV'&&a.mmr==='dMMR / MSI-H')text.push('При нерезектабельном процессе оценить иммунотерапию в первую очередь. Решение о локальном лечении метастазов принимает консилиум.');
   if(c.id==='c024' && a.kit==='PDGFRA D842V')text.push('Первичная резистентность к иматинибу. Не переносить стандартную последовательность ингибиторов KIT на этот вариант.');
   if(c.id==='c004' && a.grade==='G3')text.push('G3 — неблагоприятный прогностический признак. При ER+ HER2− оценить пользу ХТ вместе с T, N, уровнем экспрессии ER и пролиферацией. Одного grade для решения недостаточно.');
@@ -3322,12 +3364,165 @@ function clinicalSummary(c,s) {
   if(['c013','c017'].includes(c.id)&&s==='IV' && a.m && a.m!==unknownTest)text.push(c.stageSituations.IV[a.m.startsWith('IVA')?0:1][1]);
   return text.join(' ');
 }
+// Связи задаются явно. Порядок записи в каталоге не задаёт этап или приоритет.
+function breastCourse(s,a){
+  if(s==='0')return [
+    ['Операция','Органосохраняющее иссечение с чистыми краями. При обширном поражении обсудить мастэктомию.'],
+    ['По окончательной гистологии','При чистой DCIS после органосохраняющей операции обычно показана лучевая терапия. После мастэктомии обычно не требуется.'+
+      (a.er==='+'?' При ER+ после сохранения железы обсудить эндокринотерапию для снижения риска новых опухолевых событий.':a.er==='−'?' При ER− эндокринотерапию по поводу DCIS не назначают.':' Для обсуждения эндокринотерапии уточните ER.')]
+  ];
+  if(!a.hist||!a.her||!a.hr||[a.hist,a.her,a.hr].includes(unknownTest)||a.hr==='ER− PR+'||a.her.includes('ожидается'))return [];
+  const positive=a.her==='3+ или ISH+', er=a.er==='+';
+  if(s==='IV'){
+    const systemic=positive?['Анти-HER2-терапия','Примеры вариантов первой линии. Сверьте показания, доступность и интервал после адъювантной терапии.',['jvydca','qqvji2']]:
+      er?['При эндокриночувствительности','Без висцерального криза обсудить эндокринотерапию с ингибитором CDK4/6. При сохранённой функции яичников нужна овариальная супрессия для комбинации с ингибитором ароматазы.',['xrp9hv','1wgswo7']]:
+      a.cps==='≥10'?['При PD-L1 CPS ≥10','В первой линии при отсутствии противопоказаний обсудить пембролизумаб с одним из вариантов ХТ.',['1f48muk','1bedssm']]:
+      ['Выбор системной терапии',a.cps==='<10'?'Оценить варианты ХТ и статус gBRCA1/2.':'До выбора иммунотерапии уточнить PD-L1 CPS.'];
+    return [systemic,['Контроль ответа','При прогрессировании пересмотреть биомаркеры, полученные препараты и доступные следующие линии.']];
+  }
+  if(a.size==='T0'||a.nodes==='N1mi')return [['Отдельная клиническая ситуация','Уточните исходный cTNM, способ выявления поражения узлов и объём уже выполненной операции. Для этого сочетания порядок этапов не задан.']];
+  const hormones='При ER+ обсудить эндокринотерапию после ХТ, если она проводилась. В пременопаузе оценить показания к овариальной супрессии. Ингибитор ароматазы в пременопаузе требует подавления функции яичников.';
+  const endo=['e122je','qgo00n'];
+  const surgery=['Операция и оценка ответа','При резектабельности определить объём операции на железе и узлах. Оценить края резекции и остаточную инвазивную опухоль (ypTNM).'];
+  if(s!=='I'&&(positive||!er)){
+    const start=positive?
+      [['До операции · при высоком риске','Химиотерапия с двойной блокадой HER2. Один из вариантов — TCHP.',['1xlch53']]]:
+      [['До операции · при соответствии KEYNOTE-522','Пембролизумаб с паклитакселом и карбоплатином. Проверить критерии cT и cN, противопоказания к иммунотерапии.',['15p1a4a']],
+       ['Продолжение до операции','Пембролизумаб с антрациклином и циклофосфамидом в рамках того же режима.',['1hp4ehk']]];
+    return [...start,surgery,positive?
+      ['После операции · по ответу','При полном патоморфологическом ответе обычно продолжают анти-HER2-терапию до года суммарно. При инвазивном остатке обсудить смену терапии, в том числе T-DM1 при соответствии показаниям.',['rsa24']]:
+      ['После операции · при продолжении KEYNOTE-522','При переносимости продолжить пембролизумаб. При инвазивном остатке дополнительно оценить риск и gBRCA1/2.',['1u5dx21']]];
+  }
+  if(s==='III')return [
+    ['До операции','На консилиуме оценить резектабельность и необходимость уменьшения опухоли. При местно-распространённом процессе рассмотреть предоперационную системную терапию.',['15hiig8']],
+    surgery,['Адъювантное лечение',hormones,endo]
+  ];
+  const route=[['При первичной операбельности','Если нет показаний к предоперационной терапии, выполнить операцию с оценкой регионарных узлов. Уточнить pTNM и края резекции.']];
+  if(positive)route.push(['Оценить показания к анти-HER2-терапии','При небольшой N0 опухоли обсудить паклитаксел с трастузумабом с учётом размера и риска.',['xntr0e']]);
+  else route.push(['Решение о химиотерапии','Выбор зависит от размера, поражения узлов и морфологии.'+(er?' При низком риске ХТ может не потребоваться.':' Уточнить подкатегорию T1 и исходные показания к предоперационной ХТ.'),['1lhiols','15hiig8']]);
+  if(er)route.push(['Эндокринотерапия',hormones,endo]);
+  return route;
+}
+// Только проверенные границы этапов исходного текста. При изменении формулировки
+// сохраняем весь обзор без стрелок, если разделитель больше не найден.
+const courseBoundaries={
+  'c001:I':['Местное лечение','После резекции'],
+  'c001:II':['Планирование операции','После первичной резекции'],
+  'c002:I':['Местное лечение','После резекции'],
+  'c003:IV':['Индукция','Поддерживающая терапия'],
+  'c011:III':['Операция','Оценка показаний к адъювантной терапии'],
+  'c015:I':['Операция','Оценка риска'],
+  'c016:I':['Стадирование','Решение о химиотерапии',['nnb886']],
+  'c022:III':['Планирование лечения','После резекции'],
+  'c044:III':['Первичное лечение','Контроль ответа'],
+  'c053:II':['Операция','Адъювантная терапия'],
+  'c071:II':['Операция','После резекции'],
+  'c072:I':['Операция','Оценка риска'],
+  'c072:III':['Оценка резектабельности','После резекции'],
+  'c074:I':['Операция','Наблюдение'],
+  'c074:III':['Операция','Наблюдение'],
+  'c078:I':['Операция','После резекции'],
+  'c085:Рецидив':['Подтверждение рецидива и лечение','При достижении ответа'],
+  'c090:II':['Системная терапия','Локальный контроль'],
+  'c091:Односторонняя M0':['Выбор протокола','После операции'],
+  'c092:Высокий риск':['Индукция и консолидация','После консолидации'],
+  'c093:III':['Первичная терапия','Оценка показаний к поддержке'],
+  'c095:I':['Локальное лечение','При неполном удалении'],
+  'c105:Резектабельная M0':['Операция','Контроль показателей']
+};
+function sourceCourse(c,s){
+  const entry=courseBoundaries[c.id+':'+s];
+  if(!entry||clinicalSummary(c,s))return [];
+  const parts=c[s].split(/(?<=\.) (?=После )/);
+  return parts.length===2?[[entry[0],parts[0]],[entry[1],parts[1],entry[2]]]:[];
+}
+function courseSteps(c,s,a){
+  if(c.id==='c025')return [
+    ['При первичной глиобластоме','Максимально безопасная резекция, при невозможности — биопсия. Уточнить интегрированный диагноз и MGMT.'],
+    ['При выборе стандартной ХЛТ','Лучевая терапия одновременно с темозоломидом. Для пожилых и ослабленных пациентов отдельно оценивают переносимость и возможность короткого курса.',['hcmfns']],
+    ['После ХЛТ','При переносимости и отсутствии прогрессирования — адъювантный темозоломид.',['10pnluf']]
+  ];
+  if(c.id==='c029'&&a.active==='Подтверждены')return [
+    ['При впервые выявленной активной миеломе','Оценить возможность аутотрансплантации до выбора индукционной терапии.'],
+    ['Для кандидатов на трансплантацию','После индукции — сбор стволовых клеток и обсуждение высокодозной терапии с аутотрансплантацией.'],
+    ['После трансплантации','Выбрать поддерживающее лечение с учётом риска и ответа.']
+  ];
+  if(c.id==='c008'&&s==='I')return [
+    ['При резектабельном M0','Резекция с оценкой узлов. При пограничной резектабельности сначала обсудить индукционное лечение.'],
+    ['После R0/R1 и восстановления','При переносимости оценить показания к адъювантной химиотерапии.',['139tot0']]
+  ];
+  if(c.id==='c058'&&['II','III'].includes(s))return [
+    ['Индукция','Химиотерапия VDC/IE.'],
+    ['Локальный контроль','Операция и/или лучевая терапия с учётом исходного объёма поражения.'],
+    ['После локального этапа','Продолжение системной терапии по протоколу.']
+  ];
+  if(c.id==='c104'&&s==='Первичное лечение')return [
+    ['Операция','Максимально безопасная резекция.'],
+    ['Лучевая терапия','Фракционированное облучение с последующим МРТ-контролем.']
+  ];
+
+  if(c.id==='c004')return breastCourse(s,a);
+  if(['c001','c002'].includes(c.id)&&s==='III'){
+    if(a.op==='Нерезектабельна')return [
+      ['Радикальная ХЛТ, если выполнима','По возможности ХТ и ЛТ проводят одновременно. При невозможности — последовательно.',['by9qda']],
+      ['Оценка ответа','Исключить прогрессирование и оценить токсичность ХЛТ.'],
+      ['Без прогрессирования',a.driver==='EGFR del19 / L858R'?'После платиносодержащей ХЛТ рассмотреть осимертиниб при подтверждённой EGFR del19 или L858R.':'Выбор консолидации зависит от молекулярного профиля и критериев конкретного режима.',['sk5hbv','qbcvaj']]
+    ];
+    if(a.op==='Резектабельна')return [['Консилиум','Согласовать необходимость предоперационного лечения с учётом молекулярного профиля.',['1p2tj31','1xdgest']],['Резекция при сохранении операбельности','Оценить края резекции, узлы и патоморфологический ответ.'],['После операции','Уточнить показания к адъювантному лечению с учётом уже проведённой терапии.',['1fvd5s4','k6faso','14w6c1l']]];
+  }
+  if(c.id==='c005'&&s==='III'&&a.site==='Прямая кишка')return [
+    ['До начала лечения','По МРТ малого таза, локализации и MMR/MSI определить показания к предоперационной терапии.'],
+    ['Если выбрана тотальная неоадъювантная терапия','Согласовать порядок системной ХТ и лучевого компонента по риску и цели лечения.'],
+    ['После оценки ответа','Планировать операцию. При полном клиническом ответе обсуждать наблюдение без операции только при строгом контроле в опытном центре.']
+  ];
+  if(c.id==='c005'&&s==='III'&&a.site==='Ободочная кишка')return [
+    ['При резектабельности','Радикальная резекция с регионарной лимфодиссекцией.'],
+    ['После R0-резекции при pN+, M0','При переносимости обсудить один из режимов адъювантной ХТ. Длительность зависит от pT, pN, режима и риска нейропатии.',['93n0n4','11la5iq']]
+  ];
+  if(c.id==='c006'&&['II','III'].includes(s)&&a.op==='Резектабельна')return [
+    ['При выборе периоперационной терапии','До операции оценить переносимость и выбрать один режим с учётом биомаркеров.',['eon9np','3r67ht']],
+    ['После повторного стадирования','При сохранении резектабельности — резекция желудка или гастрэктомия с D2-лимфодиссекцией.'],
+    ['После восстановления','Оценить возможность завершения выбранного периоперационного режима.']
+  ];
+  return sourceCourse(c,s);
+}
+function openStep(button){
+  const key=button.dataset.value;
+  if(state.treatmentTab!=='drugs')setTreatmentTab('drugs');
+  const detail=document.getElementById('regimen-'+key)?.querySelector('details');
+  if(!detail)return;
+  detail.open=true;
+  detail.querySelector('summary').focus({preventScroll:true});
+  detail.scrollIntoView({block:'start'});
+}
+function renderCourse(c,s,base){
+  const a=treatmentInput;
+  const steps=directProtocol?[]:courseSteps(c,s,a);
+  if(!base&&!steps.length)return '';
+  if(steps.length&&base){
+    const context=c.id==='c004'?[a.size,a.nodes,a.score&&'HER2 '+a.score,a.hr!==unknownTest&&a.hr,a.grade].filter(Boolean):[];
+    base='<p class="course-label" id="stageContent" tabindex="-1" aria-live="polite">'+esc(s)+': '+esc(context.join(' · ')||c.title)+'</p>';
+  }
+  const rows=eligibleProtocols(c,s);
+  const items=steps.map(([title,description,keys=[]])=>{
+    const buttons=keys.map(k=>rows.find(p=>regimenKey(p)===k)).filter(Boolean).map(p=>
+      '<button type="button" class="step-link" data-action="openStep" data-value="'+regimenKey(p)+'">'+drugText(p.regimen.split(' · ')[0])+' ↗</button>').join('');
+    return '<li><strong>'+esc(title)+'</strong><p>'+drugText(description)+'</p>'+buttons+'</li>';
+  }).join('');
+  const breast=c.id==='c004'&&['I','II','III'].includes(s)&&steps.length>1;
+  const parallel=breast?'<aside><b>Согласовать с адъювантным лечением</b><p>После органосохраняющей операции обычно требуется ЛТ. После мастэктомии показания зависят от исходной стадии и поражения узлов.</p>'+
+    (a.er==='+'&&a.her==='3+ или ISH+'&&s!=='I'?'<p>При ER+ после ХТ добавить эндокринотерапию. Она может сочетаться с продолжающейся анти-HER2-терапией.</p>':'')+'</aside>':'';
+  return '<div class="course"><h3>'+(items?'Последовательность лечения':'Тактика лечения')+'</h3>'+base+(items?'<ol>'+items+'</ol>':'')+parallel+'</div>';
+}
+
 function stagePlan(c,s){
   const specific=clinicalSummary(c,s);
   const all=c[s]??'';
   const base='<p id="stageContent" tabindex="-1" aria-live="polite"><b>'+esc(s)+':</b> '+drugText(specific||all)+'</p>';
   const extra=renderStageSituations(c.stageSituations?.[s]);
-  return '<h3>Общая лечебная тактика</h3>'+base+(specific?'<details class="fine"><summary>Общий обзор стадии без отбора</summary><p>'+drugText(all)+'</p>'+extra+'</details>':extra);
+  const course=renderCourse(c,s,base);
+  const detail=!course.includes(base)&&!courseBoundaries[c.id+':'+s]?'<details class="fine"><summary>Обоснование тактики</summary><p>'+drugText(specific||all)+'</p></details>':'';
+  return course+detail+(specific?'<details class="fine"><summary>Общий обзор стадии без отбора</summary><p>'+drugText(all)+'</p>'+extra+'</details>':extra);
 }
 function methodFor(p) {
   const names=[...(DRUG_LINKS_BY_PROTOCOL.get(JSON.stringify(p))??[])];
@@ -3362,7 +3557,7 @@ function careSections(c,s,protocols) {
   if(protocols.length)parts.push('<details><summary>Сопроводительная терапия</summary><p>Премедикацию, профилактику осложнений и мониторинг сверяйте в выбранном протоколе. Учитывайте функцию органов и взаимодействия.</p><a href="#regimens/complications">Осложнения и их коррекция</a></details>');
   const relapse=(CARD_STAGES[c.id]??[]).find(st=>/Рецидив|Прогрессирование/.test(st));
   if(relapse && s!==relapse)parts.push('<details><summary>Рецидив и прогрессирование</summary><p>'+drugText(c[relapse])+'</p></details>');
-  const refs=[...(treatmentEvidence[c.id]??[])];
+  const refs=c.id==='c004'&&s==='0'?[['NCI · DCIS','https://www.cancer.gov/types/breast/breast-cancer-types/dcis']]:[...(treatmentEvidence[c.id]??[])];
   if(c.therapyGuide)refs.unshift(['RUSSCO 2026',c.therapyGuide]);
   if(refs.length)parts.push('<p class="fine">'+refs.map(([l,url])=>treatmentSource(url,l)).join(' · ')+'</p>');
   return parts.join('');
@@ -5129,7 +5324,7 @@ function renderDrugContent(id, stage, intro, drugNote = STAGE_DRUG_NOTES[id]?.[s
   }
   const notes=[intro,drugNote].filter(Boolean).map(([text,url])=>'<p>'+drugText(text)+' '+treatmentSource(url,'Источник')+'</p>').join('');
   const filtered=activeFields(c,stage,treatmentInput).length>0;
-  const heading=linked?'Открыта прямая ссылка. Профиль опухоли не проверен.':rows.length?'Условные варианты для сверки. Очерёдность списка не определяет приоритет. Уточните линию, предшествующую терапию и ограничения внутри схемы.':all.length?'Нет схем с подтверждёнными условиями. Уточните доступные параметры. Отсутствие совпадения не исключает другие методы лечения.':'Для этой ситуации отдельная дозовая схема не приведена.';
+  const heading=linked?'Открыта прямая ссылка. Профиль опухоли не проверен.':rows.length?'Справочник схем по методам лечения. Варианты могут относиться к разным этапам. Уточните линию, предшествующую терапию и ограничения внутри схемы.':all.length?'Нет схем с подтверждёнными условиями. Уточните доступные параметры. Отсутствие совпадения не исключает другие методы лечения.':'Для этой ситуации отдельная дозовая схема не приведена.';
   const sections=[...groups].map(([category,ps])=>'<section class="plan-method"><h3>'+esc(category)+'</h3>'+ps.map(p=>renderRegimen(p,p===linked)).join('')+'</section>').join('');
   const pending=all.length-rows.length;
   const warning=!linked && pending>0 && rows.length?'<p class="fine">Скрыто по критериям отбора или до уточнения результатов — '+pending+'.</p>':'';
@@ -5141,7 +5336,7 @@ function renderDrugContent(id, stage, intro, drugNote = STAGE_DRUG_NOTES[id]?.[s
 function renderSurgeryContent(surgery) {
   if(state.card==='c004' && treatmentInput.hist==='Только in situ')return '<p>Уточните вариант in situ. Объём операции по алгоритму инвазивной опухоли не определяется.</p>';
   if(treatmentInput.op==='Нерезектабельна')return '<p>При установленной нерезектабельности радикальная операция не входит в текущий план. При изменении распространённости повторно оценить возможность локального контроля на консилиуме.</p>';
-  const algorithm = SURGICAL_ALGORITHMS.find(item => item.cards.includes(state.card));
+  const algorithm = state.card==='c004'&&state.stage==='0'?null:SURGICAL_ALGORITHMS.find(item => item.cards.includes(state.card));
   const algorithmLabel = ['c100', 'c101', 'c102'].includes(state.card) ? 'Алгоритм диагностической биопсии' : 'Подробный хирургический алгоритм';
   const algorithmLink = algorithm ? '#surgery/' + algorithm.id + '/' + state.card + '/' + encodeURIComponent(state.stage) : null;
   return `<div class="notice" style="margin:10px 0">
@@ -6750,7 +6945,7 @@ const clickActions = new Map(Object.entries({
   view: button => view(button.dataset.value, button.dataset.id),
   toggleFav: button => toggleFav(button.dataset.value),
   print: () => window.print(),
-  clinicalChoice: changeClinicalChoice, clearChoice: changeClinicalChoice,
+  clinicalChoice: changeClinicalChoice, resetPlan, jumpPlan, openStep,
   setStage: button => setStage(button.dataset.value),
   setTreatmentTab: button => setTreatmentTab(button.dataset.value),
   dismissDisclaimer: button => button.closest('.entry-disclaimer')?.remove(),

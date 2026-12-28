@@ -139,7 +139,6 @@ async function main() {
     await page.locator('[data-field=m]').filter({hasText:'IVA ·'}).click();
     assert.equal(await page.locator('.dose-detail').filter({hasText:'Тисотумаб'}).count(),0);
     await page.locator('.treatment-content:visible').getByText(/KEYNOTE-A18 — пембролизумаб/).waitFor();
-    await page.locator('[data-edit=m]').click();
     await page.locator('[data-field=m]').filter({hasText:'IVB ·'}).click();
     assert.equal(await page.locator('.dose-detail').filter({hasText:'KEYNOTE-A18'}).count(),0);
     await page.locator('.treatment-content:visible').getByText(/Тисотумаб ведотин — рецидивный/).waitFor();

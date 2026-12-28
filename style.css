@@ -83,3 +83,45 @@ button:focus-visible,a:focus-visible{outline:2px solid #555;outline-offset:3px}
 .choice-set .picked-field summary{padding:10px 0;cursor:pointer;scroll-margin-top:90px}
 .choice-set .picked-field[open]{padding-bottom:10px}
 @media print{.choice-set fieldset,.choice-set .therapy-choices{display:none}.choice-set .picked-field summary{padding:3px 0}}
+
+/* Подбор тактики внутри карточки ЗНО */
+.treatment-panel,.course,.treatment-panel details{scroll-margin-top:100px}
+.treatment-panel{--accent:#196641;overflow-wrap:anywhere}
+.plan-head{display:flex;align-items:center;gap:10px;padding-bottom:20px;border-bottom:1px solid #e6e6e6}
+.plan-head svg{color:var(--accent);flex:none}
+.plan-head h2{font-size:1.23rem;line-height:1.28;margin:0 0 4px}
+.plan-head small,.plan-tn small{color:#626765}
+.reset-plan,.to-plan,.step-link,.plan-field button,.treatment-panel>.tabs .tab{background:transparent;border:0;min-height:42px;color:#595e5c;padding:7px 10px;line-height:1.4}
+.reset-plan{margin-left:auto;white-space:nowrap;font-size:.89rem;padding:5px}
+.treatment-panel>h3,.plan-ihc h3,.course h3,.plan-field.major legend{font-size:1.06rem;font-weight:700;line-height:1.35;color:#171717;margin:20px 0 12px}
+.treatment-panel>.tabs,.plan-field>div{display:flex;flex-wrap:wrap;gap:3px}
+.plan-field button,.treatment-panel>.tabs .tab{max-width:100%;min-width:42px;font-size:.93rem;border-radius:22px;overflow-wrap:anywhere}
+.segments button[aria-pressed=true],.treatment-panel>.tabs .tab.selected{background:#eeefef;color:#111;font-weight:700}
+.plan-field button:disabled{cursor:default;color:#b7baba;text-decoration:line-through}
+.plan-tn{margin-top:14px}
+.plan-tn .segments button{padding:6px;min-width:39px}
+.plan-field legend{color:#515653}
+.plan-ihc,.choice-set .major,.course{border-top:1px solid #e6e6e6;margin-top:18px}
+.choice-set .major{border:0}
+.choice-set .major legend{width:100%;padding-top:20px;border-top:1px solid #e6e6e6}
+.plan-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.plan-pair .plan-field{margin:0}
+.radio-list>div{display:grid;gap:0}
+.radio-list button{display:flex;text-align:left;align-items:baseline;gap:11px;color:#181a19;border-radius:8px;padding:7px 3px;font-size:1rem}
+.radio-list button:before{content:"";box-sizing:border-box;flex:none;width:20px;height:20px;border:1px solid #ccc;border-radius:50%;transform:translateY(4px)}
+.radio-list button[aria-pressed=true]:before{border:6px solid #141514}
+.to-plan,.step-link{color:var(--accent);font-weight:600;text-align:left;padding-left:0}
+.to-plan{width:100%;background:#eef6f1;border-radius:12px;text-align:center}
+.course ol{list-style:none;counter-reset:step;padding:0;margin:20px 0 12px}
+.course li{position:relative;counter-increment:step;padding:1px 0 0 38px;margin:0;line-height:1.5;break-inside:avoid}
+.course li:before{content:counter(step);display:grid;place-items:center;position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:var(--accent);color:white;font-size:.9rem;font-weight:650}
+.course li:not(:last-child){padding-bottom:29px}
+.course li:not(:last-child):after{content:"↓";position:absolute;bottom:4px;left:4px;font-size:21px;color:var(--accent)}
+.course li p,.course aside p{margin:5px 0;line-height:1.5}
+.step-link{display:block;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
+.course aside{background:#f4f6f5;padding:13px;border-radius:12px;font-size:.94rem}
+@media(hover:hover){.plan-field button:not(:disabled):hover,.treatment-panel>.tabs button:hover,.reset-plan:hover{background:#f2f4f3}}
+@media(max-width:410px){.plan-head{gap:6px}.plan-head h2{font-size:1.07rem}.plan-head svg{width:20px}.plan-pair button{min-width:34px;padding:6px}.treatment-panel{padding:15px}.plan-tn button{font-size:.86rem}}
+@media print{.choice-set .plan-field{display:block}.choice-set .plan-field:not(:has([aria-pressed=true])),.reset-plan,.to-plan{display:none}.course li:before{print-color-adjust:exact}}
+.course .course-label{font-size:.89rem;color:#535d57;line-height:1.45}
+@media(max-width:480px){.treatment-panel,.course,.treatment-panel details{scroll-margin-top:136px}}
