@@ -64,14 +64,22 @@ button:focus-visible,a:focus-visible{outline:2px solid #555;outline-offset:3px}
 .drug-schemes{padding-left:1.2em;line-height:1.5;overflow-wrap:anywhere}
 .drug-schemes li{margin:12px 0}
 
-.therapy-finder h2{margin-top:0}
 .therapy-choices{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .therapy-choices button{background:#f7f8f8;border:1px solid #d7dada;color:#222;border-radius:12px;font:inherit;font-size:.92rem;padding:9px 12px;cursor:pointer;overflow-wrap:anywhere;max-width:100%}
 .therapy-choices button[aria-pressed=true]{background:#202523;color:#fff;border-color:#202523}
-.therapy-finder select,.therapy-finder input{width:100%;max-width:100%;min-width:0}
-.therapy-hit{padding:12px 0;border-top:1px solid #ddd;overflow-wrap:anywhere}
-.therapy-hit .actions{gap:14px;margin:8px 0 0}
-.therapy-hit a{padding:5px 0}
 .ru-absent{background:#f5edbc;color:#493f1b;border-radius:3px;padding:0 .12em;box-decoration-break:clone}
 .ru-flag{display:block;margin:6px 0;line-height:1.5}
-@media print{.therapy-finder{display:none}.ru-absent{print-color-adjust:exact}}
+.choice-set fieldset{border:none;min-width:0;margin:12px 0;padding:0}
+.choice-set legend{font-size:.92rem;font-weight:600;margin-bottom:6px;padding:0}
+.choice-set .therapy-choices{margin:0}
+.choice-set .therapy-choices button{font-size:.85rem;padding:8px 10px}
+.clear-choice{border:none;background:none;padding:6px 0;text-decoration:underline;color:inherit;cursor:pointer}
+.plan-method h3,.plan-results h3{font-size:1rem;margin:16px 0 6px}
+.plan-results summary{cursor:pointer;padding:9px 0;font-weight:550}
+.plan-results .treatment-regimen{padding:3px 12px;border-radius:12px;background:#f7f8f8;font-size:.95rem}
+.plan-results details[open]>summary{border-bottom:1px solid #ddd}
+@media print{.choice-set [aria-pressed=false],.clear-choice{display:none}.ru-absent{print-color-adjust:exact}}
+.choice-set .picked-field{border-bottom:1px solid #e5e7e6;font-size:.9rem;overflow-wrap:anywhere}
+.choice-set .picked-field summary{padding:10px 0;cursor:pointer;scroll-margin-top:90px}
+.choice-set .picked-field[open]{padding-bottom:10px}
+@media print{.choice-set fieldset,.choice-set .therapy-choices{display:none}.choice-set .picked-field summary{padding:3px 0}}

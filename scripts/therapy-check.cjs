@@ -39,44 +39,138 @@ if(process.argv.includes('--browser'))(async()=>{
  const errors=[];
  page.on('pageerror',e=>errors.push(String(e)));
  await page.goto(process.env.ONCOATLAS_TEST_URL||require('node:url').pathToFileURL(__dirname+'/../index.html').href);
- const failures=await page.evaluate(()=>{
+ const result=await page.evaluate(()=>{
    const failures=[];
-   for(const c of DATA){
+   let scenarios=0, contexts=0;
+   for(const c of DATA) {
      state.card=c.id;
-     document.querySelector('#app').innerHTML=therapyFinder(c);
-     for(const button of document.querySelectorAll('.therapy-choices button')){
-       button.click();
-       if(!c.therapyProfiles){
-         if(!document.querySelector('#therapyHits').textContent.includes(c[button.dataset.value])) failures.push(c.id);
-         continue;
+     const rules=treatmentRules[c.id]??[];
+     const allKeys=REGIMEN_INDEX.filter(row=>row.card===c).map(row=>regimenKey(row.protocol));
+     for(const f of rules)for(const key of Object.values(f.choices).flat())if(!allKeys.includes(key))failures.push('stale key '+c.id+key);
+     for(const stage of NON_TNM_CARD_INFO[c.id]?['I']:CARD_STAGES[c.id]??STAGES){
+       contexts++;
+       state.stage=stage;clearTreatment();
+       const root=document.querySelector('#app');
+       root.innerHTML=card();
+       if(root.querySelector('.therapy-finder')||document.documentElement.scrollWidth>innerWidth)failures.push(c.id+' '+stage+' layout');
+       const available=regimensFor(c.id,stage);
+       const seen=new Set();
+       function visit(i,a){
+         if(i===rules.length){
+           scenarios++;
+           for(const p of eligibleProtocols(c,stage,a)){
+             if(!available.includes(p))failures.push(c.id+' wrong stage');
+             seen.add(regimenKey(p));
+           }
+           return;
+         }
+         const f=rules[i];
+         visit(i+1,a);
+         if(activeFields(c,stage,a).includes(f))for(const value of optionsFor(c,stage,f))visit(i+1,{...a,[f.id]:value});
        }
-       const keys=c.therapyProfiles[button.dataset.value]?.[1]??[...new Set(REGIMEN_INDEX.filter(r=>r.card===c).map(r=>regimenKey(r.protocol)))];
-       const shown=new Set([...document.querySelectorAll('.therapy-hit a')].map(a=>a.hash.split('/').pop()));
-       if(shown.size!==keys.length||keys.some(k=>!shown.has(k)))failures.push(c.id+' '+button.textContent);
+       visit(0,{});
+       for(const p of available){
+         if(!seen.has(regimenKey(p)))failures.push(c.id+' '+stage+' unreachable '+p.regimen);
+         directProtocol=regimenKey(p);
+         const html=renderDrugContent(c.id,stage);
+         if(!html.includes('class="dose-detail" open')||!html.includes('regimen-'+directProtocol))failures.push(c.id+' deep link');
+       }
      }
-     if(document.documentElement.scrollWidth>innerWidth)failures.push(c.id+' overflow');
    }
-   return failures;
+   clearTreatment();
+   // Independent expectations for inclusion and exclusion. No patient information.
+   const checks=[
+     [1,'I',{tnm:'IA'},null,/./],
+     [1,'I',{tnm:'IB · <4 см',driver:'EGFR del19 / L858R'},/Осимертиниб/,/Алектиниб|CheckMate/],
+     [1,'IV',{driver:'ALK+'},/алектиниб/i,/осимертиниб|PAPILLON|KEYNOTE/i],
+     [1,'IV',{driver:'ROS1+'},/энтректиниб/i,/алектиниб|EGFR/i],
+     [1,'IV',{driver:'Не выявлена',pdl:'<50%'},/KEYNOTE-189/,/KEYNOTE-024/],
+     [1,'IV',{driver:'Не выявлена',pdl:'≥50%'},/KEYNOTE-024/,/PAPILLON/],
+     [2,'III',{op:'Нерезектабельна'},/ХЛТ/,/Неоадъювантный/],
+     [4,'II',{hist:'Инвазивная NST',hr:'ER+ PR+',her:'3+ или ISH+'},/TCHP/,/KEYNOTE-522/],
+     [4,'IV',{hist:'Инвазивная NST',hr:'ER+ PR−',her:'0 с окрашиванием мембран',akt:'Положительный'},/Капивасертиб/,/Инаволисиб|THP/],
+     [4,'IV',{hist:'Инвазивная NST',hr:'ER+ PR−',her:'0 без окрашивания',pi:'Положительный'},/Инаволисиб/,/ultralow/],
+     [4,'IV',{hist:'Инвазивная NST',hr:'ER− PR+'},null,/./],
+     [4,'IV',{hist:'Инвазивная NST',hr:'ER− PR−',her:'0 без окрашивания',cps:'<10'},/Паклитаксел/,/Пембролизумаб|Трастузумаб/i],
+     [5,'IV',{ras:'RAS mut'},null,/Панитумумаб|Тукатиниб/],
+     [6,'IV',{her:'Положительный',cps:'≥1'},/Пембролизумаб/,/Золбетуксимаб/],
+     [6,'IV',{her:'Отрицательный',cldn:'Положительный'},/Золбетуксимаб/,/трастузумаб/i],
+     [7,'IV',{hist:'Плоскоклеточный рак'},/Тислелизумаб/,/FOLFOX/],
+     [8,'IV',{dna:'Соматический BRCA1/2 или PALB2'},/цисплатин/i,/олапариб/i],
+     [10,'IV',{fgfr:'Положительный'},/Пемигатиниб/,/Занидатамаб/],
+     [13,'IV',{m:'IVA · N1 M0'},/Абиратерон/,/Кабазитаксел/],
+     [16,'IV',{hist:'Серозный low-grade',kras:'Положительный'},/Авутометиниб/,/Нирапариб/],
+     [17,'IV',{m:'IVA · без M1'},/KEYNOTE-A18/,/KEYNOTE-826/],
+     [21,'IV',{ret:'Отрицательный'},null,/Селперкатиниб/],
+     [22,'IV',{braf:'Другой / не выявлен'},/Ниволумаб/,/Вемурафениб/],
+     [24,'IV',{kit:'PDGFRA D842V'},/Авапритиниб/,/иматиниб/i],
+     [29,'I',{active:'Не подтверждены'},null,/./],
+     [30,'I',{a0:'Положительный'},/Гилтеритиниб/,/Энасидениб/],
+     [31,'I',{phase:'Бластная'},null,/./],
+     [44,'IV',{mmr:'pMMR / MSS'},/FOLFOXIRI/,/Пембролизумаб/],
+     [46,'I',{active:'Критериев нет'},null,/./],
+     [47,'IV',{m:'M1 или неустранимый рецидив'},/KEYNOTE-048/,/689/],
+     [50,'I',{ph:'Ph+'},/Понатиниб/,/Блинатумомаб/],
+     [66,'IV',{ar:'Положительный'},/Бикалутамид/i,/Трастузумаб/],
+     [77,'IV',{hla:'Отрицательный'},null,/Тебентафусп/],
+     [86,'III',{hist:'Плоскоклеточный'},/митомицин/i,/гемцитабин/i],
+     [97,'IV',{grade:'Высокая · НЭО G3'},null,/./]
+   ];
+   for(const [n,s,a,include,exclude] of checks){
+     const c=DATA[n-1];
+     const fields=activeFields(c,s,a);
+     for(const [k,v] of Object.entries(a))if(!fields.some(f=>f.id===k&&optionsFor(c,s,f).includes(v)))failures.push(c.id+' invalid fixture '+v);
+     const titles=eligibleProtocols(c,s,a).map(p=>p.regimen).join(' ');
+     if((include&&!include.test(titles))||exclude.test(titles))failures.push(c.id+' '+s+' '+JSON.stringify(a)+' '+titles.slice(0,80));
+   }
+   return {failures,contexts,scenarios,fixtures:checks.length,ruleCards:Object.keys(treatmentRules).length};
  });
- assert.deepEqual(failures,[]);
- await page.evaluate(()=>{location.hash='card/c004'});
- await page.locator('#therapySearch').fill('HER2+');
- assert.doesNotMatch(await page.locator('#therapyHits').innerText(),/KEYNOTE-522/);
- await page.locator('#therapySearch').fill('');
- await page.locator('#therapyContext').selectOption('IV');
- await page.getByRole('button',{name:'ТНРМЖ · CPS ≥10'}).click();
- assert.equal(await page.locator('.therapy-hit').count(),2);
- await page.locator('#therapySearch').fill('гемцитабин');
- await page.locator('.therapy-hit a').click();
- await page.locator('.treatment-regimen:focus').waitFor();
- assert.match(await page.locator(':focus').innerText(),/KEYNOTE-355/);
- await page.evaluate(()=>{location.hash='card/c001'});
- await page.getByRole('button',{name:'EGFR ins20'}).click();
- assert.equal(await page.locator('.therapy-hit').count(),2);
- assert.match(await page.locator('.therapy-hit mark').first().innerText(),/Сунвозертиниб/);
- await page.locator('#therapyContext').selectOption('I');
- assert.equal(await page.locator('.therapy-hit').count(),0);
+ console.log(result);
+ assert.deepEqual(result.failures,[]);
+ const go=async(id,stage)=>{await page.goto((process.env.ONCOATLAS_TEST_URL||require('node:url').pathToFileURL(__dirname+'/../index.html').href)+'#card/'+id+'/'+stage);await page.waitForFunction(([id,stage])=>state.card===id&&state.stage===stage,[id,stage])};
+ const set=async(k,v)=>{
+   const edit=page.locator('[data-edit="'+k+'"]');
+   if(await edit.count())await edit.click();
+   await page.locator('[data-field="'+k+'"][data-value="'+v+'"]').click({timeout:3000});
+ };
+ const titles=async()=> (await page.locator('.dose-detail summary').allTextContents()).join(' ');
+ await go('c004','IV');
+ await set('hist','Инвазивная NST');
+ await set('hr','ER− PR−');
+ await set('her','1+ или 2+/ISH−');
+ assert.doesNotMatch(await titles(),/Пембролизумаб|Палбоциклиб|THP/i);
+ await set('cps','≥10');
+ assert.match(await titles(),/Пембролизумаб/);
+ await set('her','3+ или ISH+');
+ assert.equal(await page.locator('[data-field=cps]').count(),0);
+ assert.match(await titles(),/THP/);
+ assert.doesNotMatch(await titles(),/Пембролизумаб|Палбоциклиб/i);
+ await set('her','2+ · ISH ожидается');
+ assert.equal(await titles(),'');
+ await go('c004','II');
+ await set('hist','Инвазивная дольковая');
+ await set('hr','ER− PR−');await set('her','0 без окрашивания');
+ assert.match(await titles(),/KEYNOTE-522/);
+ await go('c001','IV');
+ await set('driver','EGFR ins20');
+ assert.match(await titles(),/PAPILLON/);
+ assert.doesNotMatch(await titles(),/Осимертиниб|пембролизумаб/i);
+ assert.ok(await page.locator('.dose-detail summary mark').count());
+ await set('driver','Неопределённый');
+ assert.doesNotMatch(await titles(),/пембролизумаб/i);
+ await go('c001','III');
+ await set('op','Нерезектабельна');
+ await set('driver','EGFR del19 / L858R');
+ assert.match(await titles(),/LAURA/);
+ assert.doesNotMatch(await titles(),/резекции|PACIFIC/);
+ await go('c005','IV');
+ await set('mmr','dMMR / MSI-H');
+ assert.match(await titles(),/KEYNOTE-177/);
+ assert.doesNotMatch(await titles(),/FOLFOXIRI/);
+ await go('c106','Резектабельная');
+ await set('hist','Аденокистозная');
+ assert.match(await page.locator('#stageContent').innerText(),/периневральн/);
  assert.deepEqual(errors,[]);
- console.log('Mobile profiles, filters, links and highlights passed');
+ console.log('Clinical navigation checks passed');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

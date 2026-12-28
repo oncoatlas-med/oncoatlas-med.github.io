@@ -136,7 +136,12 @@ async function main() {
     await page.goto(home + '#card/c017/IV');
     await page.getByText('IVA · радикальная цель.', {exact:true}).waitFor();
     await page.getByText('IVB · отдалённые метастазы.', {exact:true}).waitFor();
+    await page.locator('[data-field=m]').filter({hasText:'IVA ·'}).click();
+    assert.equal(await page.locator('.dose-detail').filter({hasText:'Тисотумаб'}).count(),0);
     await page.locator('.treatment-content:visible').getByText(/KEYNOTE-A18 — пембролизумаб/).waitFor();
+    await page.locator('[data-edit=m]').click();
+    await page.locator('[data-field=m]').filter({hasText:'IVB ·'}).click();
+    assert.equal(await page.locator('.dose-detail').filter({hasText:'KEYNOTE-A18'}).count(),0);
     await page.locator('.treatment-content:visible').getByText(/Тисотумаб ведотин — рецидивный/).waitFor();
     await page.locator('[data-treatment=surgery]').click();
     assert.match(await page.locator('.treatment-content:visible').innerText(), /При первичном IVA/);
@@ -150,8 +155,10 @@ async function main() {
     await page.getByText(/T1a ≤3 часовых секторов/).waitFor();
 
     await page.goto(home + '#card/c073/IV');
+    await page.locator('[data-field=m][data-value="IVC · M1"]').click();
     await page.getByText('Паллиативные цисплатин + фторурацил при синоназальном ПКР', {exact:true}).waitFor();
     await page.goto(home + '#card/c076');
+    await page.locator('[data-field=braf][data-value="Положительный"]').click();
     await page.getByText('Вемурафениб + ритуксимаб при рецидивном или рефрактерном классическом ВКЛ с BRAF V600E', {exact:true}).waitFor();
 
     await page.goto(home + '#home');

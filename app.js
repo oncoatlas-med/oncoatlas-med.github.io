@@ -24,6 +24,7 @@ function view(page, id) {
 }
 
 function start() {
+  clearTreatment();
   let path = '';
   try { path = decodeURIComponent(location.hash.slice(1)); } catch { /* Invalid deep link. */ }
   const [page, id, requestedSection, key] = path.split('/');
@@ -52,7 +53,7 @@ function start() {
     else if ((NON_TNM_CARD_INFO[id] ? ['I'] : CARD_STAGES[id] ?? STAGES).includes(section)) {
       state.stage = section;
       state.treatmentTab = key === 'surgery' ? 'surgery' : 'drugs';
-      if (regimensFor(id, section).some(protocol => regimenKey(protocol) === key)) target = '#regimen-' + key;
+      if (regimensFor(id, section).some(protocol => regimenKey(protocol) === key)) {directProtocol=key;target = '#regimen-' + key;}
     }
   }
   render();
@@ -562,16 +563,24 @@ function renderStageSituations(situations) {
 function renderNonTnmTreatment(c) {
   const info = NON_TNM_CARD_INFO[c.id];
   const reference = treatmentSource(info.url, 'Источник по классификации и тактике');
+  const a=treatmentInput;
+  const guidance={
+    c025:a.mgmt==='Метилирован'?'Метилирование ассоциировано с большей ожидаемой пользой темозоломида.':a.mgmt==='Не метилирован'?'Ожидаемая польза темозоломида меньше. Это не самостоятельное основание исключить комбинированное лечение.':'',
+    c029:a.active==='Не подтверждены'?'Уточните категорию плазмоклеточного заболевания. Схемы активной миеломы скрыты.':'',
+    c046:a.active==='Критериев нет'?'Клиническое наблюдение. Даже высокий молекулярный риск сам по себе не определяет начало лечения.':'',
+    c056:a.tp53==='Выявлена'?'При TP53-мутации приоритетно оценить возможность клинического исследования до выбора стандартного режима.':'',
+    c082:a.hp==='Отрицательный'?'Проверить достоверность отрицательного результата. При локализованной MALT-лимфоме возможность эрадикации обсуждают отдельно.':''
+  }[c.id];
   const contexts = (info.contexts ?? []).map(([title, detail]) =>
     `<div class="notice" style="margin:10px 0"><p><b>${esc(title)}.</b> ${drugText(detail)}</p></div>`).join('');
   const surgery = STAGE_SURGERY[c.id]?.I ?? {procedure: CONTEXTUAL_SURGERY[c.id], url: info.url};
   return `<div class="panel"><h2>5. Лечение по клинической ситуации</h2>
     <p${c.stageOverview ? '' : ' id="card-staging" tabindex="-1"'}><b>${esc(info.heading)}</b></p><p>${drugText(info.explanation)}</p><p class="fine">${reference}</p>
-    ${contexts}${cardTakeaway(c, 'I')}${renderTreatmentTabs(renderDrugContent(c.id, 'I'), renderSurgeryContent(surgery))}</div>`;
+    ${treatmentControls(c,'I')}${guidance?'<p role="status">'+esc(guidance)+'</p>':''}${contexts?'<details><summary>Общая тактика и клинические ситуации</summary>'+contexts+'</details>':''}${cardTakeaway(c, 'I')}${renderTreatmentTabs(renderDrugContent(c.id, 'I'), renderSurgeryContent(surgery))}</div>`;
 }
 function cardTakeaway(card, stage) {
   const text = card.stageDetails?.[stage]?.takeaway ?? (STAGE_MNEMONICS[card.id] ?? REMAINING_MNEMONICS[card.id])?.[stage] ?? card.takeaway;
-  return text ? `<p class="fine"><b>Кратко для запоминания.</b> ${drugText(text)}</p>` : '';
+  return text ? `<details class="fine"><summary>Кратко для запоминания · обзор без фильтров</summary><p>${drugText(text)}</p></details>` : '';
 }
 
 const CARD_MARKERS = {c085: ['PML::RARA'], c087: ['АФП', 'β-ХГЧ', 'ЛДГ'], c089: ['АФП', 'β-ХГЧ', 'ПСА'], c092: ['ВМК и ГВК']};
@@ -614,8 +623,8 @@ function treatmentStageTabs(card) {
   return `<div class="tabs">${primaryStages.map(treatmentStageButton).join('')}</div>`;
 }
 
-function card(){const c=DATA.find(x=>x.id===state.card);if(!c)return shell('Карточка не найдена','<p>Выберите нозологию в каталоге.</p>','catalog');const f=favs().includes(c.id);return shell(esc(c.title),`<div class="eyebrow">Карточка №${String(c.number).padStart(3,'0')} · ${esc(c.group)}</div><div class="actions">${btn(f?'★ В избранном':'☆ В избранное','toggleFav','',c.id)}${btn('Сохранить PDF','print','secondary')}${stagingCardLink(c.id)}${c.id === 'c029' ? '<a class="btn secondary" href="#scales/r2iss">Рассчитать R2-ISS</a>' : ''}${c.id === 'c009' ? '<a class="btn secondary" href="#calculators/albi">Рассчитать ALBI</a>' : ''}${['c026','c027','c028','c056','c081','c100','c101','c102','c113','c114'].includes(c.id) ? '<a class="btn secondary" href="#scales/deauville">Deauville / Lugano</a>' : ''}</div>${therapyFinder(c)}<div class="panel"><h2>1. Гистотип и локализация</h2><p><b>МКБ‑10:</b> ${esc((c.icd10 ?? []).join(', '))}</p>${c.icd10Note ? `<p class="fine">${esc(c.icd10Note)}</p>` : ''}<p><b>Происхождение:</b> ${esc(c.origin)}</p><p><b>Локализация:</b> ${esc(c.location)}</p></div><div class="panel"><h2 id="molecular" tabindex="-1">2. Молекулярные паттерны</h2><p>${esc(c.molecular).split('; ').join(' · ')}</p>${c.id === 'c090' ? '<p class="fine"><a href="./carcinogenesis.html#knudson">Гипотеза двух ударов Кнудсона</a></p>' : ''}${c.id === 'c001' ? '<p class="fine"><a href="./carcinogenesis.html#clonal-resistance">Клональная эволюция и резистентность</a></p>' : ''}</div><div class="panel"><h2>3. Диагностика</h2><p>${esc(c.diagnostics)}</p>${cardImagingLinks(c.id)}${cardLearningLinks(c)}${['c085','c086','c087','c088','c089','c090','c091','c092','c093','c094'].includes(c.id) ? '<p class="fine"><a href="./learning-library.html#topic-8">Справочник методов диагностики ЗНО</a></p>' : ''}</div><div class="panel"><h2>4. Онкомаркеры${c.markers.includes('продукция:')? ' и гормональная продукция':''}</h2><p>${esc(c.markers)}</p>${cardMarkerLinks(c)}</div>${c.id === 'c038' ? `<div class="panel"><h2>Стадирование · AJCC 9</h2><p>Версия 9 действует с 1 января 2025 года. При использовании AJCC 8 указывайте версию рядом со стадией. IVA по AJCC 8 означала T4 или N3 при M0. В AJCC 9 при M0 эти категории входят в стадию III, а IVA и IVB относятся только к M1.</p><p>${treatmentSource('https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/staging.html', 'Группы стадий AJCC 9 · ACS')} · ${treatmentSource('https://www.facs.org/quality-programs/cancer-programs/education/ajcc-protocol-webinar-on-version-9-staging-system-for-nasopharynx-cancer/', 'Версия и дата вступления в силу · ACS/AJCC')}</p></div>` : ''}${c.id === 'c005' ? `<p class="fine"><a href="#card/c044">Отдельная карточка аденокарциномы прямой кишки</a></p>` : ''}${c.stageOverview?.inTreatment ? '' : renderStagingOverview(c.stageOverview)}${NON_TNM_CARD_INFO[c.id] ? renderNonTnmTreatment(c) : `<div class="panel"><h2>5. ${esc(c.treatmentHeading ?? 'Лечение по стадиям')}${stagingData.other[c.id] === 'Lugano' ? ' · Lugano' : c.id === 'c041' ? ' · FIGO' : ''}</h2>${treatmentStageTabs(c)}${c.stageTreatmentNote && !c.stageOverview?.inTreatment ? `<p class="fine"${stagingData.other[c.id] && !c.stageOverview ? ' id="card-staging" tabindex="-1"' : ''}>${drugText(c.stageTreatmentNote)}</p>` : ''}
-${stagingData.other[c.id] === 'Lugano' && !c.stageOverview?.inTreatment ? `<p class="fine"${c.stageOverview ? '' : ' id="card-staging" tabindex="-1"'}>Распространённость определяют по Lugano. При выборе терапии дополнительно учитывают гистотип, объём поражения и факторы риска. ${treatmentSource('https://www.ncbi.nlm.nih.gov/books/NBK66038/table/CDR0000062675__176/', 'Критерии Lugano')}</p>` : ''}<p id="stageContent" tabindex="-1" aria-live="polite"><b>${state.stage}:</b> ${drugText(c[state.stage])}</p>${renderStageCriteria(c, state.stage)}${renderStageSituations(c.stageSituations?.[state.stage])}${cardTakeaway(c, state.stage)}${stageExtras(c)}${c.separateRelapse ? `<div class="tabs" style="margin-top:14px">${treatmentStageButton('Рецидив')}</div>` : ''}</div>`}${relatedCardLinks(c)}<div class="notice"><b>Статус:</b> редакционный черновик. Независимая медицинская проверка не проведена.</div>${c.references?.length ? `<div class="sources">Источники по нозологии: ${c.references.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</div>` : ''}<div class="sources">Источники для проверки: ${sources.map(([n,u])=>`<a href="${externalHref(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</div>`,'catalog')}
+function card(){const c=DATA.find(x=>x.id===state.card);if(!c)return shell('Карточка не найдена','<p>Выберите нозологию в каталоге.</p>','catalog');const f=favs().includes(c.id);return shell(esc(c.title),`<div class="eyebrow">Карточка №${String(c.number).padStart(3,'0')} · ${esc(c.group)}</div><div class="actions">${btn(f?'★ В избранном':'☆ В избранное','toggleFav','',c.id)}${btn('Сохранить PDF','print','secondary')}${stagingCardLink(c.id)}${c.id === 'c029' ? '<a class="btn secondary" href="#scales/r2iss">Рассчитать R2-ISS</a>' : ''}${c.id === 'c009' ? '<a class="btn secondary" href="#calculators/albi">Рассчитать ALBI</a>' : ''}${['c026','c027','c028','c056','c081','c100','c101','c102','c113','c114'].includes(c.id) ? '<a class="btn secondary" href="#scales/deauville">Deauville / Lugano</a>' : ''}</div><div class="panel"><h2>1. Гистотип и локализация</h2><p><b>МКБ‑10:</b> ${esc((c.icd10 ?? []).join(', '))}</p>${c.icd10Note ? `<p class="fine">${esc(c.icd10Note)}</p>` : ''}<p><b>Происхождение:</b> ${esc(c.origin)}</p><p><b>Локализация:</b> ${esc(c.location)}</p></div><div class="panel"><h2 id="molecular" tabindex="-1">2. Молекулярные паттерны</h2><p>${esc(c.molecular).split('; ').join(' · ')}</p>${c.id === 'c090' ? '<p class="fine"><a href="./carcinogenesis.html#knudson">Гипотеза двух ударов Кнудсона</a></p>' : ''}${c.id === 'c001' ? '<p class="fine"><a href="./carcinogenesis.html#clonal-resistance">Клональная эволюция и резистентность</a></p>' : ''}</div><div class="panel"><h2>3. Диагностика</h2><p>${esc(c.diagnostics)}</p>${cardImagingLinks(c.id)}${cardLearningLinks(c)}${['c085','c086','c087','c088','c089','c090','c091','c092','c093','c094'].includes(c.id) ? '<p class="fine"><a href="./learning-library.html#topic-8">Справочник методов диагностики ЗНО</a></p>' : ''}</div><div class="panel"><h2>4. Онкомаркеры${c.markers.includes('продукция:')? ' и гормональная продукция':''}</h2><p>${esc(c.markers)}</p>${cardMarkerLinks(c)}</div>${c.id === 'c038' ? `<div class="panel"><h2>Стадирование · AJCC 9</h2><p>Версия 9 действует с 1 января 2025 года. При использовании AJCC 8 указывайте версию рядом со стадией. IVA по AJCC 8 означала T4 или N3 при M0. В AJCC 9 при M0 эти категории входят в стадию III, а IVA и IVB относятся только к M1.</p><p>${treatmentSource('https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/staging.html', 'Группы стадий AJCC 9 · ACS')} · ${treatmentSource('https://www.facs.org/quality-programs/cancer-programs/education/ajcc-protocol-webinar-on-version-9-staging-system-for-nasopharynx-cancer/', 'Версия и дата вступления в силу · ACS/AJCC')}</p></div>` : ''}${c.id === 'c005' ? `<p class="fine"><a href="#card/c044">Отдельная карточка аденокарциномы прямой кишки</a></p>` : ''}${c.stageOverview?.inTreatment ? '' : renderStagingOverview(c.stageOverview)}${NON_TNM_CARD_INFO[c.id] ? renderNonTnmTreatment(c) : `<div class="panel"><h2>5. ${esc(c.treatmentHeading ?? 'Лечение по стадиям')}${stagingData.other[c.id] === 'Lugano' ? ' · Lugano' : c.id === 'c041' ? ' · FIGO' : ''}</h2>${treatmentStageTabs(c)}${treatmentControls(c,state.stage)}${c.id==='c004' && c.stageTreatmentNote ? '<details class="fine"><summary>Другие ситуации · HER2+ ранний рак</summary><p>'+drugText(c.stageTreatmentNote)+'</p></details>' : c.stageTreatmentNote && !c.stageOverview?.inTreatment ? `<p class="fine"${stagingData.other[c.id] && !c.stageOverview ? ' id="card-staging" tabindex="-1"' : ''}>${drugText(c.stageTreatmentNote)}</p>` : ''}
+${stagingData.other[c.id] === 'Lugano' && !c.stageOverview?.inTreatment ? `<p class="fine"${c.stageOverview ? '' : ' id="card-staging" tabindex="-1"'}>Распространённость определяют по Lugano. При выборе терапии дополнительно учитывают гистотип, объём поражения и факторы риска. ${treatmentSource('https://www.ncbi.nlm.nih.gov/books/NBK66038/table/CDR0000062675__176/', 'Критерии Lugano')}</p>` : ''}${stagePlan(c,state.stage)}${renderStageCriteria(c,state.stage)}${cardTakeaway(c, state.stage)}${stageExtras(c)}${c.separateRelapse ? `<div class="tabs" style="margin-top:14px">${treatmentStageButton('Рецидив')}</div>` : ''}</div>`}${relatedCardLinks(c)}<div class="notice"><b>Статус:</b> редакционный черновик. Независимая медицинская проверка не проведена.</div>${c.references?.length ? `<div class="sources">Источники по нозологии: ${c.references.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</div>` : ''}<div class="sources">Источники для проверки: ${sources.map(([n,u])=>`<a href="${externalHref(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</div>`,'catalog')}
 
 // Редакционные примеры режимов. Не использовать как индивидуальные назначения.
 const STAGES = ['I', 'II', 'III', 'IV'];
@@ -2574,19 +2583,32 @@ function treatmentSource(url, label) {
   return `<a href="${externalHref(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
 }
 
-function renderRegimen(protocol) {
+function regionalOptions(p) {
+  if(state.card!=='c001'||state.stage!=='IV')return '';
+  const option={
+    u3tg6d:['alectinib','1rv7idk','ALK+'],
+    '14obsn':['entrectinib','iib5ou','ROS1+']
+  }[regimenKey(p)];
+  if(!option)return '';
+  const [id,key,marker]=option;
+  const d=DRUG_PROFILES.find(d=>d.id===id);
+  if(d?.grls?.state!=='match')return '';
+  return '<p>При '+marker+' в первой линии отдельно оцените <a href="#card/c001/IV/'+key+'">'+esc(d.name)+'</a> ('+esc(d.grls.trade)+'). Это другой препарат. Сверьте показание в РФ и предшествующие ингибиторы. '+drugLink(d)+'</p>';
+}
+function renderRegimen(protocol, opened=false) {
   return `<article class="notice treatment-regimen" id="regimen-${regimenKey(protocol)}" tabindex="-1" style="margin:10px 0">
-    <p><strong>${drugText(protocol.regimen)}</strong></p>${protocolStatus(protocol)}
+    <details class="dose-detail" ${opened?'open':''}><summary>${drugText(protocol.regimen)}</summary>${protocolStatus(protocol)}${regionalOptions(protocol)}
+    <p><b>Условия применения.</b> ${drugText(protocol.notes)}</p>
+    <a class="fine" href="#card/${esc(state.card)}/${encodeURIComponent(state.stage)}/${regimenKey(protocol)}">Прямая ссылка на схему</a>
     <p><b>Препараты и дозы</b></p>
     <ul>${protocol.drugs.map(drug => `<li>${drugText(drug)}</li>`).join('')}</ul>
     ${protocolDrugLinks(protocol)}
     <p><b>Интервал и длительность.</b> ${esc(protocol.cycle)}</p>
-    <p><b>Условия применения.</b> ${drugText(protocol.notes)}</p>
     ${protocol.contraindications ? `<p><b>Абсолютные противопоказания по указанной инструкции.</b> ${esc(protocol.contraindications)}</p>` : ''}
     ${protocol.safety ? `<p><b>Сопроводительная терапия и мониторинг.</b> ${esc(protocol.safety)}</p>` : ''}
     ${protocol.reviewScope ? `<p class="fine">${esc(protocol.reviewScope)} ${protocol.reviewSources.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</p>` : ''}
     <p class="fine">${treatmentSource(protocol.url, protocol.sourceVersion || 'Источник схемы')}${protocol.reference ? ` · ${treatmentSource(protocol.reference[1], protocol.reference[0])}` : ''}${protocol.checkedOn ? ` · Сверено ${esc(protocol.checkedOn.split('-').reverse().join('.'))}` : ''}</p>
-  </article>`;
+  </details></article>`;
 }
 
 function treatmentFor(id, stage) {
@@ -2882,57 +2904,468 @@ function protocolStatus(protocol) {
   return drugs.filter(d => d.grls?.state === 'missing').map(d => '<small class="ru-flag"><mark class="ru-absent">' + esc(d.name) + ' · ГРЛС РФ, нет совпадения</mark>' + (d.grls.other ? ' Другая форма в РФ — ' + esc(d.grls.other) + '. Не взаимозаменять автоматически.' : '') + '</small>').join('');
 }
 
-// Ссылки профилей указывают на те же протоколы, что и каталог. Фильтр не назначает лечение.
-function therapyFinder(c) {
-  const profiles = c.therapyProfiles ?? [];
-  const stages = NON_TNM_CARD_INFO[c.id] ? [] : CARD_STAGES[c.id] ?? STAGES;
-  const options = stages.map(s => '<option value="'+esc(s)+'">'+esc(stageLabel(c,s))+'</option>').join('');
-  const buttons = profiles.map(([name],i) => '<button type="button" data-action="profile" aria-pressed="false" data-value="'+i+'">'+esc(name)+'</button>').join('');
-  return `<section class="panel therapy-finder" aria-label="Быстрый переход к лечению">
-    <h2>Лечение по профилю</h2>
-    ${c.id==='c004' ? '<p class="fine">Инвазивный РМЖ. Уточните гистотип по морфологии (например, неспецифический или дольковый). Вкладки отражают рецепторный профиль. PR± означает любой известный статус PR. При ER−/PR+ перепроверьте ИГХ, при ER 1–10% польза эндокринотерапии менее определённа. HER2 ИГХ 2+ требует ISH. Не используйте эти ветви при DCIS. Для каждой схемы обязательны дополнительные критерии, включая мутации и линию терапии.</p>' : ''}
-    ${profiles.length ? '<div class="therapy-choices" role="group" aria-label="Профиль или клиническая группа">'+buttons+'<button type="button" data-action="profile" aria-pressed="false" data-value="all">Все схемы</button></div>' : '<p class="fine">Отдельных дозовых схем пока нет. Выберите ситуацию для просмотра тактики.</p><div class="therapy-choices" role="group" aria-label="Ситуация">'+stages.map(s => '<button type="button" data-action="profile" aria-pressed="false" data-value="'+esc(s)+'">'+esc(stageLabel(c,s))+'</button>').join('')+'</div>'}
-    ${profiles.length && options ? '<label class="field">Стадия или ситуация<select data-change="therapyFilter" id="therapyContext"><option value="">'+(profiles.length?'Все ситуации':'Выберите ситуацию')+'</option>'+options+'</select></label>' : ''}
-    ${profiles.length ? '<input id="therapySearch" class="search" data-input="therapyFilter" aria-label="Искать в схемах этой опухоли" placeholder="Препарат, маркер или схема…">' : ''}
-    <div id="therapyHits" aria-live="polite"></div>
-    <p class="fine">Навигатор по опубликованным примерам. Уточните линию, предшествующее лечение, критерии отбора и противопоказания. ${c.therapyGuide ? treatmentSource(c.therapyGuide,'RUSSCO 2026') : ''}</p>
-    ${profiles.length ? grlsLegend : ''}
-  </section>`;
+const treatmentRules = {
+  c001: [
+    {"id": "tnm", "label": "TNM · стадия I, N0 M0", "choices": {"IA": [], "IB · <4 см": ["k6faso"], "IB · 4 см": ["k6faso", "14w6c1l", "1p2tj31", "1xdgest"]}, "stages": ["I"]},
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": ["k6faso", "14w6c1l", "1p2tj31", "1xdgest", "1fvd5s4", "7w5eb9"], "Нерезектабельна": ["by9qda", "sk5hbv", "qbcvaj"]}, "stages": ["III"]},
+    {"id": "driver", "label": "Молекулярная мишень", "choices": {"EGFR del19 / L858R": ["k6faso", "sk5hbv", "1os82a3", "9e675g", "aw95s3", "1wk3qw4"], "ALK+": ["14w6c1l", "u3tg6d", "g4tu2m", "f553xe", "1rv7idk"], "EGFR ins20": ["akqhtp", "12b8up8"], "EGFR G719X / S768I / L861Q": ["7agg9z"], "ROS1+": ["14obsn", "kc8snt", "iib5ou"], "RET fusion": ["biw0cy"], "METex14": ["d9fmwq"], "HER2 TKD": ["7wp3jz", "zgl19y"], "NRG1 fusion": ["ry8w99"], "BRAF V600E": ["tg17p4"], "Не выявлена": ["1p2tj31", "1xdgest", "7w5eb9", "qbcvaj", "khg3w4", "4k9c23", "ccm38u", "v6evn6", "hci9p8", "gfezpb"]}},
+    {"id": "pdl", "label": "PD-L1 · TPS", "choices": {"<50%": [], "≥50%": ["gfezpb"]}, "stages": ["IV"], "when": {"driver": ["Не выявлена"]}},
+    {"id": "ic", "label": "PD-L1 высокий по SP142 · TC ≥50% или IC ≥10%", "choices": {"Положительный": ["khg3w4"], "Отрицательный": []}, "stages": ["IV"], "when": {"driver": ["Не выявлена"]}},
+    {"id": "met", "label": "c-Met ИГХ 3+ у ≥50% клеток", "choices": {"Положительный": ["tplak7"], "Отрицательный": []}, "stages": ["IV"]}
+  ],
+  c002: [
+    {"id": "tnm", "label": "TNM · стадия I, N0 M0", "choices": {"IA": [], "IB · <4 см": [], "IB · 4 см": ["1cv341y", "69e8nz"]}, "stages": ["I"]},
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": ["1cv341y", "69e8nz", "2p27q9", "7w5eb9"], "Нерезектабельна": ["by9qda", "qbcvaj"]}, "stages": ["III"]},
+    {"id": "driver", "label": "Драйвер для таргетной терапии", "choices": {"Выявлен": [], "Не выявлен": ["1cv341y", "69e8nz", "7w5eb9", "qbcvaj", "dh6cz7", "ccm38u", "v6evn6", "11e661c", "gfezpb"]}},
+    {"id": "pdl", "label": "PD-L1 · TPS", "choices": {"<50%": [], "≥50%": ["gfezpb"]}, "stages": ["IV"], "when": {"driver": ["Не выявлен"]}}
+  ],
+  c003: [
+    {"id": "extent", "label": "Распространённость МРЛ", "choices": {"Ограниченная": ["d7tmt6", "1p726aa", "1miw3a9"], "Распространённая": ["a3am66", "rjuapv", "4qpmju", "xmgo8e", "hh60yg"]}}
+  ],
+  c004: [
+    {"id": "hist", "label": "Морфология", "choices": {"Инвазивная NST": ["qgo00n", "eqii6d", "e122je", "xntr0e", "1lhiols", "gj2kbz", "15hiig8", "9yx0hk", "13kz33f", "rsa24", "1xlch53", "15p1a4a", "1hp4ehk", "1u5dx21", "qqvji2", "xz7msk", "1wgswo7", "n3s39w", "12oq4sl", "n2ofrs", "9u2vyd", "1jzjtic", "8km9po", "qbjb3w", "wmhwl", "sozgad", "jll6o3", "6mw09d", "1iud65f", "jvydca", "1f48muk", "1bedssm", "4ju70z", "xj3ax6", "7oup3r", "2byqgt", "1kjkzda", "4qwmpd", "18h1hdx", "xrp9hv", "1u15mn7"], "Инвазивная дольковая": ["qgo00n", "eqii6d", "e122je", "xntr0e", "1lhiols", "gj2kbz", "15hiig8", "9yx0hk", "13kz33f", "rsa24", "1xlch53", "15p1a4a", "1hp4ehk", "1u5dx21", "qqvji2", "xz7msk", "1wgswo7", "n3s39w", "12oq4sl", "n2ofrs", "9u2vyd", "1jzjtic", "8km9po", "qbjb3w", "wmhwl", "sozgad", "jll6o3", "6mw09d", "1iud65f", "jvydca", "1f48muk", "1bedssm", "4ju70z", "xj3ax6", "7oup3r", "2byqgt", "1kjkzda", "4qwmpd", "18h1hdx", "xrp9hv", "1u15mn7"], "Другой инвазивный тип": ["qgo00n", "eqii6d", "e122je", "xntr0e", "1lhiols", "gj2kbz", "15hiig8", "9yx0hk", "13kz33f", "rsa24", "1xlch53", "15p1a4a", "1hp4ehk", "1u5dx21", "qqvji2", "xz7msk", "1wgswo7", "n3s39w", "12oq4sl", "n2ofrs", "9u2vyd", "1jzjtic", "8km9po", "qbjb3w", "wmhwl", "sozgad", "jll6o3", "6mw09d", "1iud65f", "jvydca", "1f48muk", "1bedssm", "4ju70z", "xj3ax6", "7oup3r", "2byqgt", "1kjkzda", "4qwmpd", "18h1hdx", "xrp9hv", "1u15mn7"], "Только in situ": []}},
+    {"id": "hr", "label": "ER / PR", "choices": {"ER+ PR+": ["qgo00n", "eqii6d", "e122je", "xz7msk", "1wgswo7", "n3s39w", "12oq4sl", "1jzjtic", "8km9po", "wmhwl", "sozgad", "4qwmpd", "xrp9hv"], "ER+ PR−": ["qgo00n", "eqii6d", "e122je", "xz7msk", "1wgswo7", "n3s39w", "12oq4sl", "1jzjtic", "8km9po", "wmhwl", "sozgad", "4qwmpd", "xrp9hv"], "ER− PR−": ["15p1a4a", "1hp4ehk", "1u5dx21", "9u2vyd", "1f48muk", "1bedssm"], "ER− PR+": []}},
+    {"id": "her", "label": "HER2", "choices": {"3+ или ISH+": ["xntr0e", "gj2kbz", "rsa24", "1xlch53", "qqvji2", "n2ofrs", "8km9po", "jll6o3", "6mw09d", "jvydca", "1u15mn7"], "1+ или 2+/ISH−": ["eqii6d", "1lhiols", "15hiig8", "9yx0hk", "13kz33f", "15p1a4a", "1hp4ehk", "1u5dx21", "xz7msk", "1wgswo7", "n3s39w", "12oq4sl", "9u2vyd", "1jzjtic", "qbjb3w", "wmhwl", "sozgad", "1iud65f", "1f48muk", "1bedssm", "4ju70z", "xj3ax6", "7oup3r", "2byqgt", "1kjkzda", "xrp9hv", "4qwmpd", "18h1hdx"], "0 с окрашиванием мембран": ["eqii6d", "1lhiols", "15hiig8", "9yx0hk", "13kz33f", "15p1a4a", "1hp4ehk", "1u5dx21", "xz7msk", "1wgswo7", "n3s39w", "12oq4sl", "9u2vyd", "1jzjtic", "qbjb3w", "wmhwl", "sozgad", "1iud65f", "1f48muk", "1bedssm", "4ju70z", "xj3ax6", "7oup3r", "2byqgt", "1kjkzda", "xrp9hv", "4qwmpd"], "0 без окрашивания": ["eqii6d", "1lhiols", "15hiig8", "9yx0hk", "13kz33f", "15p1a4a", "1hp4ehk", "1u5dx21", "xz7msk", "1wgswo7", "n3s39w", "12oq4sl", "9u2vyd", "1jzjtic", "qbjb3w", "wmhwl", "sozgad", "1iud65f", "1f48muk", "1bedssm", "4ju70z", "xj3ax6", "7oup3r", "2byqgt", "1kjkzda", "xrp9hv"], "2+ · ISH ожидается": []}},
+    {"id": "brca", "label": "gBRCA1/2 · патогенный вариант", "choices": {"Положительный": ["qbjb3w"], "Отрицательный": []}, "stages": ["IV"], "when": {"her": ["1+ или 2+/ISH−", "0 с окрашиванием мембран", "0 без окрашивания"]}},
+    {"id": "pi", "label": "PIK3CA", "choices": {"Положительный": ["n3s39w", "12oq4sl"], "Отрицательный": []}, "stages": ["IV"], "when": {"her": ["1+ или 2+/ISH−", "0 с окрашиванием мембран", "0 без окрашивания"], "hr": ["ER+ PR+", "ER+ PR−"]}},
+    {"id": "akt", "label": "AKT1 или PTEN · значимое изменение", "choices": {"Положительный": ["n3s39w"], "Отрицательный": []}, "stages": ["IV"], "when": {"her": ["1+ или 2+/ISH−", "0 с окрашиванием мембран", "0 без окрашивания"], "hr": ["ER+ PR+", "ER+ PR−"]}},
+    {"id": "esr", "label": "ESR1 · мутация", "choices": {"Положительный": ["wmhwl", "sozgad"], "Отрицательный": []}, "stages": ["IV"], "when": {"her": ["1+ или 2+/ISH−", "0 с окрашиванием мембран", "0 без окрашивания"], "hr": ["ER+ PR+", "ER+ PR−"]}},
+    {"id": "cps", "label": "PD-L1 · CPS", "choices": {"<10": [], "≥10": ["1f48muk", "1bedssm"]}, "stages": ["IV"], "when": {"her": ["1+ или 2+/ISH−", "0 с окрашиванием мембран", "0 без окрашивания"], "hr": ["ER− PR−"]}},
+    {"id": "grade", "label": "Степень злокачественности", "choices": {"G1": [], "G2": [], "G3": []}, "stages": ["I", "II", "III"], "when": {"hr": ["ER+ PR+", "ER+ PR−"], "her": ["1+ или 2+/ISH−", "0 с окрашиванием мембран", "0 без окрашивания"]}}
+  ],
+  c005: [
+    {"id": "mmr", "label": "MMR / MSI", "choices": {"dMMR / MSI-H": ["13m26a7"], "pMMR / MSS": ["1yoi01l", "17op4t4", "1crilwn", "1baodxy", "1gkjooa"]}, "stages": ["IV"]},
+    {"id": "ras", "label": "RAS / BRAF", "choices": {"RAS mut": [], "RAS wt · BRAF V600E": ["1mpykit"], "RAS и BRAF wt": ["g1n1r", "lklihx"]}, "stages": ["IV"]},
+    {"id": "her", "label": "HER2", "choices": {"Положительный": ["g1n1r"], "Отрицательный": []}, "stages": ["IV"], "when": {"ras": ["RAS и BRAF wt"]}}
+  ],
+  c006: [
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": ["eon9np", "3r67ht"], "Нерезектабельна": []}, "stages": ["II", "III"]},
+    {"id": "her", "label": "HER2", "choices": {"Положительный": ["svtqxd"], "Отрицательный": ["1uzjdvx"]}, "stages": ["IV"]},
+    {"id": "cldn", "label": "CLDN18.2 · критерии ИГХ", "choices": {"Положительный": ["1uzjdvx"], "Отрицательный": []}, "stages": ["IV"], "when": {"her": ["Отрицательный"]}},
+    {"id": "cps", "label": "PD-L1 · CPS", "choices": {"<1": [], "≥1": ["svtqxd"]}, "stages": ["IV"], "when": {"her": ["Положительный"]}}
+  ],
+  c007: [
+    {"id": "hist", "label": "Морфология", "choices": {"Аденокарцинома": ["eon9np", "rjpp81"], "Плоскоклеточный рак": ["a9cvzj"]}}
+  ],
+  c008: [
+    {"id": "op", "label": "Резектабельность", "choices": {"Пограничная": ["137jzh3"], "Нерезектабельная": ["avlsba"]}, "stages": ["III"]},
+    {"id": "dna", "label": "Патогенный вариант", "choices": {"gBRCA1/2": ["1abc8sw", "wai5jb"], "Соматический BRCA1/2 или PALB2": ["wai5jb"], "Не выявлен": []}, "stages": ["IV"]}
+  ],
+  c010: [
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": ["g7tng5"], "Нерезектабельна": ["1p33kvj", "go7qgk"]}, "stages": ["III"]},
+    {"id": "fgfr", "label": "FGFR2 · слияние или перестройка", "choices": {"Положительный": ["18cuhwd", "cv3eyg", "1kgzgsa"], "Отрицательный": []}, "stages": ["IV"]},
+    {"id": "her", "label": "HER2 · см. порог в схеме", "choices": {"Положительный": ["b2d0o3"], "Отрицательный": []}, "stages": ["IV"]}
+  ],
+  c011: [
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": ["1sfzp0j"], "Нерезектабельна": []}, "stages": ["II", "III"]}
+  ],
+  c012: [
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": ["pro8ut", "xdn4ca", "5b3m7e", "3qn0kb"], "Нерезектабельна": []}, "stages": ["II", "III"]},
+    {"id": "fgfr", "label": "FGFR3 · чувствительная альтерация", "choices": {"Положительный": ["1ywzvlg"], "Отрицательный": []}, "stages": ["IV"]}
+  ],
+  c013: [
+    {"id": "m", "label": "Группа TNM", "choices": {"IVA · N1 M0": ["13h3l7j"], "IVB · M1": ["8j9y8p", "1nrzx1q", "kctbtw", "12qfpxy", "n1ajq6", "irpieh", "77jb47", "rgpyib"]}, "stages": ["IV"]},
+    {"id": "brca", "label": "BRCA1/2 · патогенный вариант", "choices": {"Положительный": ["8j9y8p"], "Отрицательный": []}, "stages": ["IV"], "when": {"m": ["IVB · M1"]}},
+    {"id": "psma", "label": "ПСМА по ПЭТ", "choices": {"Положительный": ["1nrzx1q"], "Отрицательный": []}, "stages": ["IV"], "when": {"m": ["IVB · M1"]}}
+  ],
+  c014: [
+    {"id": "hist", "label": "Гистотип", "choices": {"Семинома": [], "Несеминома": ["10tcugo"]}, "stages": ["I"]}
+  ],
+  c015: [
+    {"id": "grade", "label": "Гистотип и дифференцировка", "choices": {"Эндометриоидный G1": ["1ak1nj0"], "Другой тип или grade": []}, "stages": ["IV"]},
+    {"id": "hr", "label": "Гормональные рецепторы", "choices": {"Положительный": ["1ak1nj0"], "Отрицательный": []}, "stages": ["IV"], "when": {"grade": ["Эндометриоидный G1"]}}
+  ],
+  c016: [
+    {"id": "hist", "label": "Гистотип и степень", "choices": {"Серозный high-grade": ["9413p7"], "Серозный low-grade": ["1kmf4ja"], "Другой": []}, "stages": ["III", "IV"]},
+    {"id": "hrd", "label": "HRD", "choices": {"Положительный": ["9413p7"], "Отрицательный": []}, "stages": ["III", "IV"], "when": {"hist": ["Серозный high-grade"]}},
+    {"id": "kras", "label": "KRAS · мутация", "choices": {"Положительный": ["1kmf4ja"], "Отрицательный": []}, "stages": ["IV"], "when": {"hist": ["Серозный low-grade"]}},
+    {"id": "fra", "label": "FRα · критерии ИГХ", "choices": {"Положительный": ["1apt7m2"], "Отрицательный": []}, "stages": ["IV"]}
+  ],
+  c017: [
+    {"id": "m", "label": "FIGO", "choices": {"IVA · без M1": ["5ra0g9", "16sx6ac"], "IVB · M1": ["j0n48e", "1igxvkj", "18ulcz6"]}, "stages": ["IV"]},
+    {"id": "cps", "label": "PD-L1 · CPS", "choices": {"<1": [], "≥1": ["1igxvkj", "18ulcz6"]}, "stages": ["IV"], "when": {"m": ["IVB · M1"]}}
+  ],
+  c021: [
+    {"id": "ret", "label": "RET · мутация", "choices": {"Положительный": ["1b2oe8x", "1mbhg7p"], "Отрицательный": []}}
+  ],
+  c022: [
+    {"id": "braf", "label": "BRAF", "choices": {"V600E": ["1q14xm8", "v4gpay", "1enswy7"], "V600K": ["v4gpay", "1enswy7"], "Другой / не выявлен": []}, "stages": ["III", "IV"]}
+  ],
+  c024: [
+    {"id": "kit", "label": "Генотип GIST", "choices": {"Чувствительный к иматинибу": ["ne9yk9", "1x3auky", "3txna8", "1ferrxr", "orfb4g", "1y2v1fs"], "PDGFRA D842V": ["u2py68"], "Другой": []}}
+  ],
+  c027: [
+    {"id": "cd20", "label": "CD20", "choices": {"Положительный": ["yi2047", "10014dz"], "Отрицательный": []}}
+  ],
+  c028: [
+    {"id": "cd20", "label": "CD20", "choices": {"Положительный": ["113uins"], "Отрицательный": []}}
+  ],
+  c081: [
+    {"id": "cd20", "label": "CD20", "choices": {"Положительный": ["1s9yxjj"], "Отрицательный": []}}
+  ],
+  c112: [
+    {"id": "cd20", "label": "CD20", "choices": {"Положительный": ["8vdfr0"], "Отрицательный": []}}
+  ],
+  c113: [
+    {"id": "cd20", "label": "CD20", "choices": {"Положительный": ["jyw2sf"], "Отрицательный": []}}
+  ],
+  c114: [
+    {"id": "cd20", "label": "CD20", "choices": {"Положительный": ["1deytwa"], "Отрицательный": []}}
+  ],
+  c030: [
+    {"id": "a0", "label": "FLT3", "choices": {"Положительный": ["16wxeco"], "Отрицательный": []}},
+    {"id": "a1", "label": "IDH2", "choices": {"Положительный": ["1ocewo5"], "Отрицательный": []}},
+    {"id": "a2", "label": "IDH1", "choices": {"Положительный": ["17x5sfp"], "Отрицательный": []}},
+    {"id": "a3", "label": "KMT2A · транслокация", "choices": {"Положительный": ["1lu99fa"], "Отрицательный": []}},
+    {"id": "a4", "label": "NPM1", "choices": {"Положительный": ["1vtnukq"], "Отрицательный": []}},
+    {"id": "a5", "label": "CD33", "choices": {"Положительный": ["1melte4"], "Отрицательный": []}}
+  ],
+  c032: [
+    {"id": "sstr", "label": "SSTR · рецепторная визуализация", "choices": {"Положительный": ["16ppr0m"], "Отрицательный": []}, "stages": ["IV"]}
+  ],
+  c033: [
+    {"id": "sstr", "label": "SSTR · рецепторная визуализация", "choices": {"Положительный": ["16ppr0m"], "Отрицательный": []}, "stages": ["IV"]}
+  ],
+  c095: [
+    {"id": "sstr", "label": "SSTR · рецепторная визуализация", "choices": {"Положительный": ["1ksr59"], "Отрицательный": []}, "stages": ["IV"]}
+  ],
+  c096: [
+    {"id": "sstr", "label": "SSTR · рецепторная визуализация", "choices": {"Положительный": ["1ksr59"], "Отрицательный": []}, "stages": ["IV"]}
+  ],
+  c040: [
+    {"id": "hist", "label": "Гистотип", "choices": {"Лейомиосаркома": ["7g0ut7", "z4pk3y"], "Другой вариант саркомы": []}}
+  ],
+  c041: [
+    {"id": "risk", "label": "Оценка FIGO / WHO для ГТН", "choices": {"0–6": ["oduudd"], "≥7": ["195d5ol"], "PSTT / ETT · шкала неприменима": []}, "stages": ["I", "II", "III"]},
+    {"id": "type", "label": "Гистотип", "choices": {"Хориокарцинома / инвазивный занос": ["195d5ol"], "PSTT / ETT": []}, "stages": ["IV"]}
+  ],
+  c044: [
+    {"id": "mmr", "label": "MMR / MSI", "choices": {"dMMR / MSI-H": ["jb1hg0", "15jo2b8"], "pMMR / MSS": ["1t127ka", "1nl4rhz", "xrhn4a", "119nh7e", "1yoi01l", "17op4t4", "1crilwn", "1baodxy"]}}
+  ],
+  c047: [
+    {"id": "m", "label": "Распространённость", "choices": {"M0 · локорегионарная": ["1kbsff", "1meq34i", "cc9tjh"], "M1 или неустранимый рецидив": ["qlckzo", "2xi3qk"]}, "stages": ["IV"]},
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": ["cc9tjh", "1kbsff"], "Нерезектабельна": []}, "stages": ["III", "IV"]},
+    {"id": "cps", "label": "PD-L1 · CPS", "choices": {"<1": [], "≥1": ["cc9tjh"]}, "stages": ["III", "IV"], "when": {"op": ["Резектабельна"]}}
+  ],
+  c048: [
+    {"id": "m", "label": "Распространённость", "choices": {"M0 · локорегионарная": ["1meq34i", "1kbsff", "cc9tjh"], "M1 или неустранимый рецидив": ["qlckzo", "2xi3qk"]}, "stages": ["IV"]},
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": ["cc9tjh", "1kbsff"], "Нерезектабельна": []}, "stages": ["III", "IV"]},
+    {"id": "cps", "label": "PD-L1 · CPS", "choices": {"<1": [], "≥1": ["cc9tjh"]}, "stages": ["III", "IV"], "when": {"op": ["Резектабельна"]}}
+  ],
+  c049: [
+    {"id": "m", "label": "Распространённость", "choices": {"M0 · локорегионарная": ["1kbsff", "1meq34i", "cc9tjh"], "M1 или неустранимый рецидив": ["qlckzo", "2xi3qk"]}, "stages": ["IV"]},
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": ["cc9tjh", "1kbsff"], "Нерезектабельна": []}, "stages": ["III", "IV"]},
+    {"id": "cps", "label": "PD-L1 · CPS", "choices": {"<1": [], "≥1": ["cc9tjh"]}, "stages": ["III", "IV"], "when": {"op": ["Резектабельна"]}}
+  ],
+  c052: [
+    {"id": "m", "label": "Распространённость", "choices": {"M0 · локорегионарная": ["1kbsff", "1meq34i", "cc9tjh"], "M1 или неустранимый рецидив": ["qlckzo", "2xi3qk"]}, "stages": ["IV"]},
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": ["cc9tjh", "1kbsff"], "Нерезектабельна": []}, "stages": ["III", "IV"]},
+    {"id": "cps", "label": "PD-L1 · CPS", "choices": {"<1": [], "≥1": ["cc9tjh"]}, "stages": ["III", "IV"], "when": {"op": ["Резектабельна"]}}
+  ],
+  c050: [
+    {"id": "ph", "label": "Ph / BCR::ABL1", "choices": {"Ph+": ["1hm7huk"], "Ph−": ["1bg5do5", "5x3ucn"]}},
+    {"id": "cd19", "label": "CD19 · B-ОЛЛ", "choices": {"Положительный": ["5x3ucn"], "Отрицательный": []}, "when": {"ph": ["Ph−"]}}
+  ],
+  c066: [
+    {"id": "her", "label": "HER2", "choices": {"Положительный": ["14jgy22"], "Отрицательный": []}},
+    {"id": "ar", "label": "Андрогеновый рецептор", "choices": {"Положительный": ["1spx28n"], "Отрицательный": []}}
+  ],
+  c067: [
+    {"id": "braf", "label": "BRAF V600E", "choices": {"Положительный": ["jmblnf"], "Отрицательный": []}}
+  ],
+  c076: [
+    {"id": "braf", "label": "BRAF V600E", "choices": {"Положительный": ["2vnkd"], "Отрицательный": []}}
+  ],
+  c077: [
+    {"id": "hla", "label": "HLA-A*02:01", "choices": {"Положительный": ["1jup30t"], "Отрицательный": []}}
+  ],
+  c078: [
+    {"id": "hist", "label": "Гистотип", "choices": {"Кишечный": ["o6aev0"], "Панкреатобилиарный": ["1tvix1c"]}}
+  ],
+  c086: [
+    {"id": "hist", "label": "Гистотип", "choices": {"Плоскоклеточный": ["1wvacmy"], "Уротелиальный": ["1uysju"]}}
+  ],
+  c102: [
+    {"id": "cd30", "label": "CD30", "choices": {"Положительный": ["g89unk"], "Отрицательный": []}}
+  ],
+  c106: [
+    {"id": "hist", "label": "Морфология", "choices": {"Плоскоклеточная": [], "Аденокистозная": []}}
+  ],
+  c009: [
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": [], "Нерезектабельна": ["ihx0ud", "1fs98hu", "mjpnt", "oiygue"]}, "stages": ["III"]}
+  ],
+  c018: [
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": [], "Нерезектабельна": ["1bc1kmi"]}, "stages": ["III"]}
+  ],
+  c019: [
+    {"id": "m", "label": "Распространённость", "choices": {"M0 · потенциально радикальное лечение": [], "M1 или неустранимый рецидив": ["qlckzo", "2xi3qk"]}, "stages": ["IV"]}
+  ],
+  c020: [
+    {"id": "iodine", "label": "Чувствительность к радиоактивному йоду", "choices": {"Сохранена": [], "Рефрактерность": ["je6xvb"]}}
+  ],
+  c023: [
+    {"id": "op", "label": "Локальный контроль", "choices": {"Возможна полная резекция": [], "Нерезектабельная болезнь": ["1fdwx4i"]}}
+  ],
+  c031: [
+    {"id": "phase", "label": "Фаза ХМЛ", "choices": {"Хроническая": ["od4xo2", "15fvdz5"], "Бластная": []}}
+  ],
+  c036: [
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": [], "Нерезектабельна": ["ph7zxe", "1l4hyb0"]}, "stages": ["II", "III"]}
+  ],
+  c037: [
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": ["6p7794"], "Нерезектабельна": ["k2p6ix"]}, "stages": ["III"]}
+  ],
+  c038: [
+    {"id": "hist", "label": "Гистотип", "choices": {"Неороговевающий": ["10zv17k"], "Ороговевающий": []}, "stages": ["IV"]}
+  ],
+  c039: [
+    {"id": "m", "label": "FIGO", "choices": {"IVA": ["1okykl2"], "IVB": []}, "stages": ["IV"]}
+  ],
+  c045: [
+    {"id": "hist", "label": "Морфология", "choices": {"Поверхностная базалиома": ["1n3hglh"], "Другая форма": []}, "stages": ["I"]},
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": [], "Нерезектабельна": ["9736zy", "krb77o", "h98vil"]}, "stages": ["III"]}
+  ],
+  c051: [
+    {"id": "m", "label": "Категория M", "choices": {"M0 · резецированная опухоль": ["nvyiy"], "M1": ["1exl87"]}, "stages": ["IV"]}
+  ],
+  c053: [
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": ["1qj4jb6"], "Нерезектабельна": ["9w72s3"]}, "stages": ["III"]}
+  ],
+  c057: [
+    {"id": "grade", "label": "Степень злокачественности", "choices": {"Высокая": ["twewa7"], "Низкая": []}}
+  ],
+  c059: [
+    {"id": "hist", "label": "Гистотип", "choices": {"Конвенциональная": [], "Мезенхимальная": [], "Дедифференцированная": []}}
+  ],
+  c061: [
+    {"id": "op", "label": "Резектабельность всех очагов", "choices": {"Возможна полная резекция": [], "Нерезектабельное заболевание": ["khim49", "1wwrfyu"]}, "stages": ["IV"]}
+  ],
+  c062: [
+    {"id": "op", "label": "Резектабельность всех очагов", "choices": {"Возможна полная резекция": [], "Нерезектабельное заболевание": ["khim49", "1bv2n7l"]}, "stages": ["IV"]}
+  ],
+  c063: [
+    {"id": "op", "label": "Резектабельность всех очагов", "choices": {"Возможна полная резекция": [], "Нерезектабельное заболевание": ["khim49", "1hg5s85"]}, "stages": ["IV"]}
+  ],
+  c075: [
+    {"id": "op", "label": "Резектабельность всех очагов", "choices": {"Возможна полная резекция": [], "Нерезектабельное заболевание": ["njvff4"]}, "stages": ["IV"]}
+  ],
+  c084: [
+    {"id": "op", "label": "Резектабельность всех очагов", "choices": {"Возможна полная резекция": [], "Нерезектабельное заболевание": ["190gzlv"]}, "stages": ["IV"]}
+  ],
+  c064: [
+    {"id": "op", "label": "Исходная резектабельность", "choices": {"Возможна R0": [], "R0 сомнительна или невозможна": ["1vtunwi"]}, "stages": ["III"]}
+  ],
+  c065: [
+    {"id": "op", "label": "Исходная резектабельность", "choices": {"Возможна R0": [], "R0 сомнительна или невозможна": ["1stihoq"]}, "stages": ["III"]}
+  ],
+  c068: [
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": [], "Нерезектабельна": ["1yxryu8"]}, "stages": ["III"]}
+  ],
+  c071: [
+    {"id": "func", "label": "Гормональная активность", "choices": {"Функционирующий": [], "Нефункционирующий": ["aa6noz"]}}
+  ],
+  c072: [
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": ["1l0z0ce"], "Нерезектабельна": ["11swuh1"]}, "stages": ["III"]}
+  ],
+  c073: [
+    {"id": "m", "label": "Распространённость", "choices": {"IVA–IVB · M0": ["4yo1pn", "bl8qoc"], "IVC · M1": ["1c5t4my"]}, "stages": ["IV"]}
+  ],
+  c080: [
+    {"id": "cd20", "label": "CD20", "choices": {"Положительный": ["gfgxg1"], "Отрицательный": []}}
+  ],
+  c082: [
+    {"id": "cd20", "label": "CD20", "choices": {"Положительный": ["ha5o96"], "Отрицательный": []}},
+    {"id": "hp", "label": "H. pylori", "choices": {"Положительный": ["158bor4"], "Отрицательный": []}}
+  ],
+  c083: [
+    {"id": "op", "label": "Резектабельность", "choices": {"Резектабельна": ["1n9l4px"], "Нерезектабельна": []}, "stages": ["II", "III"]}
+  ],
+  c090: [
+    {"id": "risk", "label": "Морфологические факторы высокого риска", "choices": {"Есть": ["mbrdaa"], "Нет": []}}
+  ],
+  c094: [
+    {"id": "risk", "label": "Протокольная группа риска", "choices": {"Стандартная": ["1s2pfkg"], "Высокая": []}}
+  ],
+  c097: [
+    {"id": "grade", "label": "Дифференцировка", "choices": {"Низкая · НЭК": ["18bq3qg", "1n6hede", "ru7znj"], "Высокая · НЭО G3": []}}
+  ],
+  c025: [
+    {"id": "mgmt", "label": "Промотор MGMT", "choices": {"Метилирован": [], "Не метилирован": []}}
+  ],
+  c029: [
+    {"id": "active", "label": "Критерии активной миеломы SLiM-CRAB", "choices": {"Подтверждены": ["1dztqqa", "sdva1o", "1j3vlbz", "1gzc2a0", "usnms6", "1au2gx2"], "Не подтверждены": []}}
+  ],
+  c046: [
+    {"id": "active", "label": "Активная болезнь по iwCLL", "choices": {"Критерии есть": ["1o8g4x0", "pkjfaf", "17xo6be", "506w34", "17o7f2o", "9ddi1p", "hfu8dq"], "Критериев нет": []}}
+  ],
+  c056: [
+    {"id": "tp53", "label": "Мутация TP53", "choices": {"Выявлена": [], "Не выявлена": []}}
+  ],
+};
+// Keys refer to immutable regimen titles in the same disease. Rules never infer eligibility from free text.
+let treatmentInput = {};
+let directProtocol = '';
+const unknownTest = 'Неопределённый';
+const inactive = 'Не указано';
+function clearTreatment() {
+  treatmentInput = {};
+  directProtocol = '';
 }
-function selectProfile(button) {
-  const active = button.getAttribute('aria-pressed') !== 'true';
-  allNodes('.therapy-choices button').forEach(b => b.setAttribute('aria-pressed',String(active && b === button)));
-  therapyFilter();
+function suppressDriver(c,stage,f,a) {
+  if(stage!=='I'||f.id!=='driver')return false;
+  return c.id==='c001' ? !a.tnm?.startsWith('IB') : c.id==='c002' && a.tnm!=='IB · 4 см';
 }
-function profileSearch(text) {
-  return normalizeRegimenSearch(text.replace(/(HER2|ER|PR|ALK|ROS1|SSTR|CD\d+)\s*([+−-])/gi,
-    (_,marker,sign) => marker + (sign==='+' ? ' положительный' : ' отрицательный')));
-}
-function therapyFilter() {
-  const c = DATA.find(card => card.id===state.card);
-  const value = $('.therapy-choices [aria-pressed="true"]')?.dataset.value;
-  const selection = c.therapyProfiles?.[value];
-  const stage = $('#therapyContext')?.value || (!c.therapyProfiles ? value : '');
-  const query = profileSearch($('#therapySearch')?.value ?? '');
-  const hits = $('#therapyHits');
-  if (!stage && !query && !value) { hits.innerHTML = ''; return; }
-  if (!c.therapyProfiles) {
-    hits.innerHTML = '<p>'+drugText(c[stage])+'</p>'+renderStageSituations(c.stageSituations?.[stage]);
-    return;
+function activeFields(c,stage,answers) {
+  const keys = regimensFor(c.id,stage).map(regimenKey);
+  const fields = [];
+  for (const f of treatmentRules[c.id] ?? []) {
+    if (f.stages && !f.stages.includes(stage)) continue;
+    if (f.when && !Object.entries(f.when).every(([k,set]) => set.includes(answers[k]))) continue;
+    if (c.id==='c004' && f.id!=='hist' && (!answers.hist || ['Только in situ',unknownTest].includes(answers.hist))) continue;
+    if (c.id==='c004' && !['hist','hr'].includes(f.id) && (!answers.hr || ['ER− PR+',unknownTest].includes(answers.hr))) continue;
+    if (['c047','c048','c049','c052'].includes(c.id) && stage==='IV' && f.id!=='m' && answers.m!=='M0 · локорегионарная')continue;
+    if (suppressDriver(c,stage,f,answers)) continue;
+    if ((f.id==='grade' && c.id==='c004') || ['c025','c056','c059','c106'].includes(c.id) || Object.values(f.choices).flat().some(k=>keys.includes(k))) fields.push(f);
   }
-  const results = [];
-  for (const row of REGIMEN_INDEX) {
-    if (row.card !== c) continue;
-    const key = regimenKey(row.protocol);
-    if (selection && !selection[1].includes(key)) continue;
-    const labels = c.therapyProfiles.filter(([,keys]) => keys.includes(key)).map(([name])=>name);
-    const text = profileSearch([row.protocol.regimen,...row.protocol.drugs,...labels].join(' '));
-    if (!query.split(' ').every(word => text.includes(word))) continue;
-    const contexts = row.contexts.filter(ctx => !stage || ctx.href.split('/')[2]===stage);
-    if (!contexts.length) continue;
-    results.push('<div class="therapy-hit"><strong>'+drugText(row.protocol.regimen)+'</strong>'+protocolStatus(row.protocol)+'<div class="actions">'+contexts.map(ctx => '<a href="'+esc(ctx.href)+'">'+esc(ctx.label)+' →</a>').join('')+'</div></div>');
+  return fields;
+}
+function optionsFor(c,stage,f) {
+  let names=Object.keys(f.choices);
+  if (c.id==='c001' && f.id==='driver' && stage!=='IV') names=names.filter(x=>['EGFR del19 / L858R','ALK+','Не выявлена'].includes(x));
+  if (c.id==='c003' && stage==='IV') names=['Распространённая'];
+  return [...names,unknownTest];
+}
+function treatmentControls(c,stage) {
+  const fields=activeFields(c,stage,treatmentInput);
+  if(!fields.length && !directProtocol) return '';
+  return '<div class="choice-set">'+fields.map(f=>{
+    const selected=treatmentInput[f.id] || inactive;
+    const options=optionsFor(c,stage,f);
+    const picked=selected!==inactive;
+    if(picked) options.push(inactive);
+    const buttons='<div class="therapy-choices">'+options.map(v=>
+      '<button type="button" data-action="clinicalChoice" data-field="'+esc(f.id)+'" data-value="'+esc(v)+'" aria-pressed="'+(selected===v)+'">'+esc(v)+'</button>').join('')+'</div>';
+    if(picked)return '<details class="picked-field"><summary data-edit="'+esc(f.id)+'">'+esc(f.label)+' · <b>'+esc(selected)+'</b></summary>'+buttons+'</details>';
+    return '<fieldset><legend>'+esc(f.label)+'</legend>'+buttons+'</fieldset>';
+  }).join('')+((directProtocol || Object.keys(treatmentInput).length)?'<button type="button" class="clear-choice" data-action="clearChoice">Сбросить выбор</button>':'')+'</div>';
+}
+function changeClinicalChoice(button) {
+  const c=DATA.find(c=>c.id===state.card);
+  const {field,value}=button.dataset;
+  directProtocol='';
+  if(!field) clearTreatment();
+  else {
+    if(value===inactive) delete treatmentInput[field];
+    else treatmentInput[field]=value;
+    for(const key of Object.keys(treatmentInput)) {
+      if(!activeFields(c,state.stage,treatmentInput).some(f=>f.id===key)) delete treatmentInput[key];
+    }
   }
-  hits.innerHTML = results.length ? '<p class="fine">Схем в подборке — '+results.length+'. Откройте ситуацию для просмотра доз и условий.</p>'+results.join('') : '<p>В подборке нет схем с таким сочетанием. Это не означает отсутствия лечения. Сверьте тактику ниже.</p>';
+  state.treatmentTab='drugs';
+  updateTreatmentLink();
+  render();
+  const focus=allNodes('[data-edit]').find(el=>el.dataset.edit===field) ?? allNodes('[data-field]').find(el=>el.dataset.field===field) ?? $('.choice-set button') ?? $('[data-treatment=drugs]');
+  focus?.focus({preventScroll:true});
+  if(focus && (focus.getBoundingClientRect().top<70 || focus.getBoundingClientRect().bottom>window.innerHeight-70))focus.scrollIntoView({block:'center'});
+}
+function eligibleProtocols(c,stage,a=treatmentInput) {
+  const rows=regimensFor(c.id,stage);
+  const fields=treatmentRules[c.id]??[];
+  const active=activeFields(c,stage,a);
+  if(c.id==='c004' && (!a.hist || !a.hr || !a.her || [a.hist,a.hr,a.her].includes(unknownTest) || a.hist==='Только in situ' || a.hr==='ER− PR+' || a.her.includes('ожидается')))return [];
+  return rows.filter(p=>{
+    const k=regimenKey(p);
+    const required=fields.filter(f=>(!f.stages || f.stages.includes(stage)) && Object.values(f.choices).flat().includes(k));
+    const matches=f=>active.includes(f) && f.choices[a[f.id]]?.includes(k);
+    // Capivasertib requires a qualifying alteration in at least one of these genes.
+    const alternative=f=>c.id==='c004' && ['pi','akt'].includes(f.id);
+    const either=required.filter(alternative);
+    if(either.length && !either.some(matches))return false;
+    return required.every(f=>alternative(f)||matches(f));
+  });
+}
+const treatmentEvidence={
+ c025:[['MGMT и темозоломид','https://pubmed.ncbi.nlm.nih.gov/15041700/']],
+ c029:[['Критерии миеломы · 2026','https://pubmed.ncbi.nlm.nih.gov/42613778/']],
+ c082:[['H. pylori и MALT','https://pubmed.ncbi.nlm.nih.gov/38713887/']],
+ c001:[['LAURA','https://pubmed.ncbi.nlm.nih.gov/38828946/'],['NCCN Insights · НМРЛ','https://pubmed.ncbi.nlm.nih.gov/40930154/']],
+ c004:[['ESMO · ранний РМЖ','https://www.esmo.org/guidelines/esmo-clinical-practice-guideline-early-breast-cancer'],['KEYNOTE-522','https://pubmed.ncbi.nlm.nih.gov/39282906/'],['КР РФ · HER2−','https://www.consultant.ru/document/cons_doc_LAW_351986/3cfb524a73ec59b76decc3502ac04f5a2b926b43/']],
+ c005:[['KEYNOTE-177','https://pubmed.ncbi.nlm.nih.gov/33264544/']],
+ c017:[['KEYNOTE-826','https://pubmed.ncbi.nlm.nih.gov/34534429/']]
+};
+function clinicalSummary(c,s) {
+  const a=treatmentInput;
+  const text=[];
+  if(c.id==='c004') {
+    if(a.hist==='Только in situ')return 'Алгоритм инвазивного рака неприменим. Требуется отдельный разбор морфологии и местного лечения.';
+    if(a.hr==='ER− PR+')return 'Дискордантный профиль. Уточнить качество материала и повторно оценить ER и PR до определения лечебной ветви.';
+    if(a.her?.includes('ожидается'))return 'ИГХ 2+ без результата ISH не определяет HER2-статус. Завершите исследование.';
+    if(!a.her || a.her===unknownTest)return 'Для выбора системной терапии инвазивного рака уточните ER, PR и HER2. При ER 1–10% обсудите ограниченность данных об эндокриночувствительности.';
+    if(a.her==='3+ или ISH+') text.push(s==='IV'?'Основа системного лечения — анти-HER2-терапия. Выбор комбинации зависит от уже полученных препаратов и сроков рецидива.':s==='I'?'При небольшой N0 опухоли обсудить операцию и необходимость адъювантной анти-HER2-терапии с учётом размера.':'При высоком риске предпочтительно начать с ХТ и анти-HER2-терапии. После операции оценить инвазивный остаток перед выбором адъювантного лечения.');
+    else if(a.hr==='ER− PR−')text.push(s==='IV'?'Оценить PD-L1 CPS, герминальные BRCA1/2 и предшествующее лечение.':s==='I'?'Определить показания к ХТ по размеру и поражению узлов.':'При высоком риске оценить периоперационную схему KEYNOTE-522. Выбор не требует положительного PD-L1. После неоадъювантного этапа — операция и оценка ответа.');
+    else text.push(s==='IV'?'При эндокриночувствительности без висцерального криза обычно предпочтительна эндокринотерапия с ингибитором CDK4/6. ХТ рассматривают при соответствующих показаниях.':'Эндокринотерапия входит в системное лечение. Необходимость ХТ зависит от риска рецидива. Уточнить grade, поражение узлов и пролиферацию.');
+  }
+  if(['c001','c002'].includes(c.id)) {
+    if(s==='III' && a.op==='Нерезектабельна')text.push('При возможности радикального лечения предпочтительна одновременная ХЛТ. Альтернатива при невозможности сочетания — последовательная ХТ и ЛТ. После ХЛТ исключить прогрессирование перед консолидацией.');
+    if(s==='III' && a.op==='Резектабельна')text.push('На консилиуме согласовать объём резекции и необходимость периоперационной терапии до операции. После резекции учитывать pTNM, края и биомаркеры.');
+    if(s==='IV' && (!a.driver || a.driver===unknownTest))text.push('До выбора первой линии уточнить терапевтически значимые драйверы. Высокий PD-L1 не заменяет молекулярное тестирование.');
+    if(s==='IV' && a.driver && !['Не выявлена','Не выявлен',unknownTest].includes(a.driver))text.push('Для подтверждённого драйвера проверить конкретный вариант, показание и предшествующие ингибиторы. Экспрессия c-Met и METex14 — разные критерии.');
+  }
+  if(['c005','c044'].includes(c.id)&&s==='IV'&&a.mmr==='dMMR / MSI-H')text.push('При нерезектабельном процессе оценить иммунотерапию в первую очередь. Решение о локальном лечении метастазов принимает консилиум.');
+  if(c.id==='c024' && a.kit==='PDGFRA D842V')text.push('Первичная резистентность к иматинибу. Не переносить стандартную последовательность ингибиторов KIT на этот вариант.');
+  if(c.id==='c004' && a.grade==='G3')text.push('G3 — неблагоприятный прогностический признак. При ER+ HER2− оценить пользу ХТ вместе с T, N, уровнем экспрессии ER и пролиферацией. Одного grade для решения недостаточно.');
+  if(c.id==='c004' && ['G1','G2'].includes(a.grade))text.push('Степень злокачественности сама по себе не исключает ХТ. Оценить размер, узлы и другие факторы риска.');
+  if(['c001','c002'].includes(c.id) && s==='I' && a.tnm==='IA')text.push('При операбельности — анатомическая резекция с оценкой лимфатических узлов. После полной резекции IA обычно наблюдение. Если операция невозможна, оценить стереотаксическую ЛТ.');
+  if(c.id==='c059' && a.hist && a.hist!==unknownTest)text.push(a.hist==='Конвенциональная'?'Опорный метод при резектабельной конвенциональной опухоли — хирургическое лечение. Универсальная цитотоксическая схема не установлена.':'Для этого варианта требуется отдельное обсуждение лекарственного лечения в саркомном центре после пересмотра морфологии.');
+  if(c.id==='c097' && a.grade==='Высокая · НЭО G3')return 'Алгоритм низкодифференцированной НЭК неприменим. Уточните локализацию и перейдите к тактике высокодифференцированной НЭО.';
+  if(c.id==='c106' && a.hist && a.hist!==unknownTest)return c.stageSituations[s].find(([name])=>name.startsWith(a.hist))?.[1];
+  if(['c013','c017'].includes(c.id)&&s==='IV' && a.m && a.m!==unknownTest)text.push(c.stageSituations.IV[a.m.startsWith('IVA')?0:1][1]);
+  return text.join(' ');
+}
+function stagePlan(c,s){
+  const specific=clinicalSummary(c,s);
+  const all=c[s]??'';
+  const base='<p id="stageContent" tabindex="-1" aria-live="polite"><b>'+esc(s)+':</b> '+drugText(specific||all)+'</p>';
+  const extra=renderStageSituations(c.stageSituations?.[s]);
+  return '<h3>Общая лечебная тактика</h3>'+base+(specific?'<details class="fine"><summary>Общий обзор стадии без отбора</summary><p>'+drugText(all)+'</p>'+extra+'</details>':extra);
+}
+function methodFor(p) {
+  const names=[...(DRUG_LINKS_BY_PROTOCOL.get(JSON.stringify(p))??[])];
+  const types=new Set(names.map(d=>d.group));
+  const t=p.regimen;
+  if(/хлт|химиолучев|лучевой терапией|одновременно с облучением/i.test(t))return 'Химиолучевая терапия';
+  if(/поддерж|послеоперационная часть/i.test(t) && /KEYNOTE-522|KEYNOTE-826|TOPAZ.1/i.test(t))return 'Иммунотерапия · продолжение';
+  if(/KEYNOTE-522|KEYNOTE-826|TOPAZ.1/i.test(t))return 'Химиоиммунотерапия';
+  const labels=[];
+  if([...types].some(x=>x.startsWith('Химиотерапия')))labels.push('Цитотоксическая ХТ');
+  if([...types].some(x=>/Иммунотерапия|иммунотерапия|CAR-T/.test(x))||/пембролизумаб|ниволумаб|атезолизумаб/i.test(t))labels.push('Иммунотерапия');
+  if([...types].some(x=>/Таргетная|Конъюгат/.test(x)))labels.push('Таргетная терапия');
+  if(types.has('Гормональная терапия')||/АДТ|кастраци/.test(t))labels.push('Гормонотерапия');
+  return labels.join(' + ')||'Другие специализированные методы';
+}
+function careSections(c,s,protocols) {
+  const a=treatmentInput;
+  let rt=c.stageDetails?.[s]?.radiotherapy;
+  const parts=[];
+  if(c.id==='c004' && a.hr?.startsWith('ER+') && a.hist!=='Только in situ'){
+    parts.push('<h3>Гормонотерапия</h3><p>При сохранённой функции яичников ингибитор ароматазы требует овариальной супрессии. При высоком риске обсудить подавление функции яичников агонистом ГнРГ. При HER2+ эндокринотерапия не заменяет анти-HER2-терапию.</p><a href="#regimens/drugs/goserelin">Гозерелин</a>');
+  }
+  if(c.id==='c013' && s!=='I')parts.push('<h3>Андрогенная депривация</h3><p>При показаниях к АДТ медикаментозная кастрация возможна агонистом или антагонистом ГнРГ. При метастатической кастрационной резистентности продолжают АДТ, если не выполнена орхиэктомия. Контролировать тестостерон.</p><a href="#regimens/drugs/leuprorelin">Лейпрорелин</a> · <a href="#regimens/drugs/degarelix">Дегареликс</a>');
+  if(['c001','c002'].includes(c.id)&&s==='III'&&a.op==='Нерезектабельна')rt=['При дефинитивной ХЛТ пример стандартного фракционирования — 60 Гр за 30 фракций по 2 Гр в течение 6 недель. Учитывать ограничения для лёгких, сердца и пищевода.',c.therapyGuide];
+  if(c.id==='c004'&&['I','II'].includes(s)&&a.hist!=='Только in situ')rt=['При раннем инвазивном раке после органосохраняющей операции один из вариантов облучения всей молочной железы — 40 Гр за 15 фракций в течение 3 недель. Буст и зоны регионарного облучения определяют отдельно.','https://pubmed.ncbi.nlm.nih.gov/37991196/'];
+  if(c.id==='c003' && ['II','III'].includes(s) && a.extent==='Ограниченная')rt=['При радикальной ХЛТ ограниченной болезни один из вариантов — 45 Гр за 30 фракций по 1,5 Гр дважды в сутки. Альтернатива — 60–66 Гр по 2 Гр один раз в сутки.',c.therapyGuide];
+  if(c.id==='c012' && ['II','III'].includes(s))rt=['При выборе органосохраняющей тактики у отобранных пациентов после максимально полной ТУР — облучение с радиосенсибилизатором. Пример конвенциональной схемы — 60–66 Гр за 30–33 фракции.',c.therapyGuide];
+  if(c.id==='c017' && (['II','III'].includes(s)||a.m==='IVA · без M1'))rt=['При радикальной ХЛТ один из вариантов дистанционного этапа — 45 Гр за 25 фракций. Обязательна оценка возможности брахитерапии. Целевой суммарный D90 для HR-CTV с учётом брахитерапии — 85–95 Гр EQD2 с ограничениями для органов риска.',c.therapyGuide];
+  if(c.id==='c044' && ['II','III'].includes(s) && a.mmr==='pMMR / MSS')rt=['Если показан короткий предоперационный курс ЛТ, используют 25 Гр за 5 фракций по 5 Гр. Выбор между ним и длительной ХЛТ зависит от МРТ-риска, резектабельности и цели уменьшения опухоли.',c.therapyGuide];
+  if(c.id==='c025')rt=['При стандартной послеоперационной ХЛТ — 60 Гр за 30 фракций по 2 Гр с темозоломидом. Для сокращённого курса см. отдельную схему.',c.therapyGuide];
+  if(rt)parts.push('<h3>Лучевая терапия</h3><p>'+esc(rt[0])+' '+treatmentSource(rt[1],'Источник')+'</p>');
+  if(protocols.length)parts.push('<details><summary>Сопроводительная терапия</summary><p>Премедикацию, профилактику осложнений и мониторинг сверяйте в выбранном протоколе. Учитывайте функцию органов и взаимодействия.</p><a href="#regimens/complications">Осложнения и их коррекция</a></details>');
+  const relapse=(CARD_STAGES[c.id]??[]).find(st=>/Рецидив|Прогрессирование/.test(st));
+  if(relapse && s!==relapse)parts.push('<details><summary>Рецидив и прогрессирование</summary><p>'+drugText(c[relapse])+'</p></details>');
+  const refs=[...(treatmentEvidence[c.id]??[])];
+  if(c.therapyGuide)refs.unshift(['RUSSCO 2026',c.therapyGuide]);
+  if(refs.length)parts.push('<p class="fine">'+refs.map(([l,url])=>treatmentSource(url,l)).join(' · ')+'</p>');
+  return parts.join('');
 }
 
 function drugLink(drug) {
@@ -4680,24 +5113,34 @@ function stageExtras(c, stage = state.stage) {
     'FDA отозвало одобрение таземетостата в июне 2026 года после выявления повышенного риска вторичных гематологических злокачественных опухолей. Регуляторный статус вне США уточняется отдельно.',
     'https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals'
   ] : treatment?.intro;
-  const radiotherapy = c.stageDetails?.[stage]?.radiotherapy;
-  const radiotherapyBlock = radiotherapy ? `<section class="notice">
-    <h3>Лучевая терапия</h3><p>${esc(radiotherapy[0])}</p>
-    <p class="fine">${treatmentSource(radiotherapy[1], 'Источник лучевой тактики')}</p>
-  </section>` : '';
-  return radiotherapyBlock + renderTreatmentTabs(renderDrugContent(c.id, stage, intro, c.stageDetails?.[stage]?.drugNote), renderSurgeryContent(surgery));
+  return renderTreatmentTabs(renderDrugContent(c.id, stage, intro, c.stageDetails?.[stage]?.drugNote), renderSurgeryContent(surgery));
 }
 
 function renderDrugContent(id, stage, intro, drugNote = STAGE_DRUG_NOTES[id]?.[stage]) {
-  const regimens = regimensFor(id, stage);
-  return `${intro ? `<p>${drugText(intro[0])} ${treatmentSource(intro[1], 'Источник')}</p>` : ''}
-    ${regimens.length && drugNote ? `<p>${drugText(drugNote[0])} ${treatmentSource(drugNote[1], 'Источник')}</p>` : ''}
-    ${regimens.length
-      ? `<p class="fine">Опубликованные режимы для клинической сверки. Применимость и регистрация зависят от показания и страны.</p>${grlsLegend}${regimens.map(renderRegimen).join('')}`
-      : `<div class="notice" style="margin:10px 0">${drugNote ? `${drugText(drugNote[0])} ${treatmentSource(drugNote[1], 'Источник')}` : 'Дозовый протокол для этой ситуации в карточке отсутствует. См. описание лечебной тактики и источники.'}</div>`}`;
+  const c=DATA.find(c=>c.id===id);
+  const all=regimensFor(id,stage);
+  const linked=all.find(p=>regimenKey(p)===directProtocol);
+  const rows=linked?[linked]:eligibleProtocols(c,stage);
+  const groups=new Map();
+  for(const p of rows){
+    const category=methodFor(p);
+    if(!groups.has(category))groups.set(category,[]);
+    groups.get(category).push(p);
+  }
+  const notes=[intro,drugNote].filter(Boolean).map(([text,url])=>'<p>'+drugText(text)+' '+treatmentSource(url,'Источник')+'</p>').join('');
+  const filtered=activeFields(c,stage,treatmentInput).length>0;
+  const heading=linked?'Открыта прямая ссылка. Профиль опухоли не проверен.':rows.length?'Условные варианты для сверки. Очерёдность списка не определяет приоритет. Уточните линию, предшествующую терапию и ограничения внутри схемы.':all.length?'Нет схем с подтверждёнными условиями. Уточните доступные параметры. Отсутствие совпадения не исключает другие методы лечения.':'Для этой ситуации отдельная дозовая схема не приведена.';
+  const sections=[...groups].map(([category,ps])=>'<section class="plan-method"><h3>'+esc(category)+'</h3>'+ps.map(p=>renderRegimen(p,p===linked)).join('')+'</section>').join('');
+  const pending=all.length-rows.length;
+  const warning=!linked && pending>0 && rows.length?'<p class="fine">Скрыто по критериям отбора или до уточнения результатов — '+pending+'.</p>':'';
+  return '<div class="plan-results"><p class="fine" role="status">'+esc(heading)+'</p>'+warning+
+    (filtered&&notes?'<details><summary>Условия для стадии в целом</summary>'+notes+'</details>':notes)+
+    sections+careSections(c,stage,rows)+(rows.some(p=>protocolStatus(p))?grlsLegend:'')+'</div>';
 }
 
 function renderSurgeryContent(surgery) {
+  if(state.card==='c004' && treatmentInput.hist==='Только in situ')return '<p>Уточните вариант in situ. Объём операции по алгоритму инвазивной опухоли не определяется.</p>';
+  if(treatmentInput.op==='Нерезектабельна')return '<p>При установленной нерезектабельности радикальная операция не входит в текущий план. При изменении распространённости повторно оценить возможность локального контроля на консилиуме.</p>';
   const algorithm = SURGICAL_ALGORITHMS.find(item => item.cards.includes(state.card));
   const algorithmLabel = ['c100', 'c101', 'c102'].includes(state.card) ? 'Алгоритм диагностической биопсии' : 'Подробный хирургический алгоритм';
   const algorithmLink = algorithm ? '#surgery/' + algorithm.id + '/' + state.card + '/' + encodeURIComponent(state.stage) : null;
@@ -4714,7 +5157,7 @@ function renderTreatmentTabs(drugContent, surgeryContent) {
   const drugsSelected = state.treatmentTab === 'drugs';
   return `<div class="stage-extras">
     <div class="tabs" style="margin:14px 0 10px">
-      <button class="tab ${drugsSelected ? 'selected' : ''}" data-treatment="drugs" aria-pressed="${drugsSelected}" data-action="setTreatmentTab" data-value="drugs">Препараты · дозировки · курсы</button>
+      <button class="tab ${drugsSelected ? 'selected' : ''}" data-treatment="drugs" aria-pressed="${drugsSelected}" data-action="setTreatmentTab" data-value="drugs">Методы и схемы</button>
       <button class="tab ${drugsSelected ? '' : 'selected'}" data-treatment="surgery" aria-pressed="${!drugsSelected}" data-action="setTreatmentTab" data-value="surgery">Хирургическое лечение</button>
     </div>
     <div class="treatment-content ${drugsSelected ? '' : 'print-only'}"><h3 class="print-treatment-title">Лекарственная тактика</h3>${drugContent}</div>
@@ -4722,6 +5165,12 @@ function renderTreatmentTabs(drugContent, surgeryContent) {
   </div>`;
 }
 
+let printOpened=[];
+window.addEventListener('beforeprint',()=>{
+  printOpened=allNodes('.dose-detail:not([open])');
+  printOpened.forEach(el=>el.open=true);
+});
+window.addEventListener('afterprint',()=>{printOpened.forEach(el=>el.open=false);printOpened=[];});
 function setTreatmentTab(t) {
   if (!['drugs', 'surgery'].includes(t)) return;
   state.treatmentTab = t;
@@ -4732,6 +5181,7 @@ function setTreatmentTab(t) {
 
 function setStage(s) {
   if (!(CARD_STAGES[state.card] ?? STAGES).includes(s)) return;
+  clearTreatment();
   state.stage = s;
   updateTreatmentLink();
   render();
@@ -6300,22 +6750,12 @@ const clickActions = new Map(Object.entries({
   view: button => view(button.dataset.value, button.dataset.id),
   toggleFav: button => toggleFav(button.dataset.value),
   print: () => window.print(),
-  profile: selectProfile,
+  clinicalChoice: changeClinicalChoice, clearChoice: changeClinicalChoice,
   setStage: button => setStage(button.dataset.value),
   setTreatmentTab: button => setTreatmentTab(button.dataset.value),
   dismissDisclaimer: button => button.closest('.entry-disclaimer')?.remove(),
 }));
 document.addEventListener('click', event => {
-  const direct = event.target.closest('.therapy-hit a');
-  if (direct && direct.hash === location.hash) {
-    const target = document.getElementById('regimen-' + direct.hash.split('/').pop());
-    if (target) {
-      event.preventDefault();
-      target.focus();
-      target.scrollIntoView({block:'start'});
-    }
-    return;
-  }
   const button = event.target.closest('button[data-action]');
   if (button) clickActions.get(button.dataset.action)?.(button);
 });
@@ -6326,7 +6766,7 @@ const fieldActions = new Map(Object.entries({
   filterMarkers: field => filterMarkers(field.value),
   filterImagingRads: field => filterImagingRads(field.value),
   filterCtcae: field => filterCtcae(field.value),
-  therapyFilter, listCards, filterRegimenIndex, filterStaging, updateDeauville, updateAnthracyclines,
+  listCards, filterRegimenIndex, filterStaging, updateDeauville, updateAnthracyclines,
   updateMascc, updateCisne, updateR2iss, khorana, child, imdc,
 }));
 for (const type of ['input', 'change']) {
