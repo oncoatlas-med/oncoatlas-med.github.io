@@ -14,7 +14,13 @@
     "safety": "Оценить риск переломов. При остеопорозе или его риске провести денситометрию до лечения и контролировать плотность кости в динамике. Уточнять наличие артралгий.",
     "url": "https://www.medicines.org.uk/emc/product/2199/smpc",
     "product": "Arimidex",
-    "checkedOn": "2026-12-14"
+    "checkedOn": "2026-12-14",
+    "grls": {
+      "state": "match",
+      "trade": "Анастрозол",
+      "number": "ЛП-№(001253)-(РГ-RU)",
+      "inn": "Анастрозол"
+    }
   },
   {
     "id": "letrozole",
@@ -31,7 +37,13 @@
     "safety": "Подтвердить менопаузальный статус, оценить риск остеопороза и переломов. Контролировать липиды и симптомы поражения сухожилий.",
     "url": "https://www.medicines.org.uk/emc/product/1029/smpc",
     "product": "Femara",
-    "checkedOn": "2026-12-14"
+    "checkedOn": "2026-12-14",
+    "grls": {
+      "state": "match",
+      "trade": "Эстролет®",
+      "number": "ЛП-№(004134)-(РГ-RU)",
+      "inn": "Летрозол"
+    }
   },
   {
     "id": "capecitabine",
@@ -48,7 +60,13 @@
     "safety": "ОАК, КК, билирубин, гидратация. При диарее или ладонно-подошвенном синдроме ≥2 степени прервать приём до улучшения до 0–1 степени. Возобновление зависит от тяжести и числа эпизодов.",
     "url": "https://www.medicines.org.uk/emc/product/14545/smpc",
     "product": "Capecitabine 500 mg",
-    "checkedOn": "2026-12-14"
+    "checkedOn": "2026-12-14",
+    "grls": {
+      "state": "match",
+      "trade": "Капецитабин",
+      "number": "ЛП-№(001979)-(РГ-RU)",
+      "inn": "Капецитабин"
+    }
   },
   {
     "id": "trifluridine-tipiracil",
@@ -65,7 +83,13 @@
     "safety": "ОАК до начала и перед каждым циклом, дополнительно по клинике. При лихорадке исключить фебрильную нейтропению. Пропущенные дозы не восполнять.",
     "url": "https://www.medicines.org.uk/emc/product/7309/smpc",
     "product": "Trifluridine/Tipiracil Servier",
-    "checkedOn": "2026-12-14"
+    "checkedOn": "2026-12-14",
+    "grls": {
+      "state": "match",
+      "trade": "Лонсурф®",
+      "number": "ЛП-№(012426)-(РГ-RU)",
+      "inn": "Трифлуридин+[Типирацил]"
+    }
   },
   {
     "id": "avelumab",
@@ -82,7 +106,13 @@
     "safety": "Контроль инфузионных реакций, трансаминаз, билирубина, функции почек и щитовидной железы. Оценивать новые одышку и диарею.",
     "url": "https://www.medicines.org.uk/emc/product/8453/smpc",
     "product": "Bavencio",
-    "checkedOn": "2026-12-14"
+    "checkedOn": "2026-12-14",
+    "grls": {
+      "state": "match",
+      "trade": "Бавенсио®",
+      "number": "ЛП-№(004677)-(РГ-RU)",
+      "inn": "Авелумаб"
+    }
   },
   {
     "id": "nivolumab-relatlimab",
@@ -99,7 +129,10 @@
     "safety": "Контроль АСТ, АЛТ, билирубина, креатинина, тиреоидной функции и гликемии. При мышечной слабости, птозе, боли в груди исключить сочетание миозита, миастении и миокардита.",
     "url": "https://www.medicines.org.uk/emc/product/15383/smpc",
     "product": "Opdualag",
-    "checkedOn": "2026-12-14"
+    "checkedOn": "2026-12-14",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "olaparib",
@@ -116,7 +149,13 @@
     "safety": "ОАК исходно и ежемесячно первые 12 месяцев, далее периодически. При тяжёлой цитопении прервать приём. При сохранении отклонений через 4 недели исследовать костный мозг и/или цитогенетику крови для исключения МДС/ОМЛ.",
     "url": "https://www.medicines.org.uk/emc/product/9488/smpc",
     "product": "Lynparza",
-    "checkedOn": "2026-12-14"
+    "checkedOn": "2026-12-14",
+    "grls": {
+      "state": "match",
+      "trade": "Линпарза®",
+      "number": "ЛП-№(003926)-(РГ-RU)",
+      "inn": "Олапариб"
+    }
   },
   {
     "id": "osimertinib",
@@ -133,7 +172,13 @@
     "safety": "При риске кардиотоксичности оценить ФВЛЖ. При новой одышке или кашле исключить интерстициальное поражение лёгких. После радикальной ХЛТ с платиной при пневмоните ≥2 степени окончательно отменить.",
     "url": "https://www.medicines.org.uk/emc/product/1985/smpc",
     "product": "Tagrisso",
-    "checkedOn": "2026-12-14"
+    "checkedOn": "2026-12-14",
+    "grls": {
+      "state": "match",
+      "trade": "Осимертиниб",
+      "number": "ЛП-№(002439)-(РГ-RU)",
+      "inn": "Осимертиниб"
+    }
   },
   {
     "id": "leuprorelin",
@@ -150,7 +195,13 @@
     "safety": "ПСА и тестостерон, симптомы обструкции в начале, затем метаболический и сердечно-сосудистый риск и здоровье костей.",
     "url": "https://www.medicines.org.uk/emc/product/102577/smpc",
     "product": "Eligard 22,5 мг · SmPC",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Элигард",
+      "number": "ЛП-№(003894)-(РГ-RU)",
+      "inn": "Лейпрорелин"
+    }
   },
   {
     "id": "abiraterone",
@@ -167,7 +218,13 @@
     "safety": "АД, калий и отёки. АЛТ и АСТ исходно, каждые 2 недели первые 3 месяца, затем ежемесячно. При сердечной недостаточности нужен более частый контроль по инструкции.",
     "url": "https://www.medicines.org.uk/emc/medicine/32865",
     "product": "Zytiga 500 мг · SmPC",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Тесинвис®",
+      "number": "ЛП-№(000466)-(РГ-RU)",
+      "inn": "Абиратерон"
+    }
   },
   {
     "id": "bicalutamide",
@@ -184,7 +241,13 @@
     "safety": "Печёночные пробы, особенно в первые 6 месяцев, ПСА и клинический ответ. При сочетании с агонистом ГнРГ контролировать гликемию по риску.",
     "url": "https://www.medicines.org.uk/emc/product/5491/smpc",
     "product": "Casodex 50 mg · SmPC",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Бикалутамид",
+      "number": "ЛП-№(000465)-(РГ-RU)",
+      "inn": "Бикалутамид"
+    }
   },
   {
     "id": "ribociclib",
@@ -201,7 +264,13 @@
     "safety": "ОАК, АЛТ/АСТ и билирубин исходно и каждые 2 недели первые 2 цикла, затем по инструкции. ЭКГ исходно и около 14-го дня первого цикла. Следить за пневмонитом.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/kisqali-epar-product-information_en.pdf",
     "product": "Kisqali · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Рисарг®",
+      "number": "ЛП-№(003228)-(РГ-RU)",
+      "inn": "Рибоциклиб"
+    }
   },
   {
     "id": "goserelin",
@@ -228,7 +297,13 @@
         "#card/c013/II",
         "Рак предстательной железы · андрогенная депривация"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Золадекс®",
+      "number": "ЛП-№(005334)-(РГ-RU)",
+      "inn": "Гозерелин"
+    }
   },
   {
     "id": "tamoxifen",
@@ -251,7 +326,13 @@
         "#card/c004/I",
         "Ранний рак молочной железы · последовательная эндокринотерапия"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Тамоксифен",
+      "number": "ЛП-№(000298)-(РГ-RU)",
+      "inn": "Тамоксифен"
+    }
   },
   {
     "id": "azacitidine",
@@ -268,7 +349,13 @@
     "safety": "Инфекции, кровотечения, функция почек и реакции в месте инъекции.",
     "url": "https://www.medicines.org.uk/emc/product/6468/smpc",
     "product": "Vidaza 25 mg/ml powder for suspension for injection",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Онурег®",
+      "number": "ЛП-№(002384)-(РГ-RU)",
+      "inn": "Азацитидин"
+    }
   },
   {
     "id": "axitinib",
@@ -285,7 +372,13 @@
     "safety": "АД, белок мочи, функция щитовидной железы, печени и симптомы тромбоза или кровотечения.",
     "url": "https://www.medicines.org.uk/emc/product/4325/smpc",
     "product": "Inlyta 1 mg film-coated tablets",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Инлита®",
+      "number": "ЛП-№(000687)-(РГ-RU)",
+      "inn": "Акситиниб"
+    }
   },
   {
     "id": "amivantamab",
@@ -302,7 +395,13 @@
     "safety": "Премедикация и наблюдение при инфузии. Активно мониторировать дыхательные симптомы, сыпь, паронихию и глазные симптомы.",
     "url": "https://www.medicines.org.uk/emc/product/13084/smpc",
     "product": "Rybrevant (amivantamab) 350mg concentrate for solution for infusion",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Рибревант",
+      "number": "ЛП-№(014025)-(РГ-RU)",
+      "inn": "Амивантамаб"
+    }
   },
   {
     "id": "asciminib",
@@ -319,7 +418,13 @@
     "safety": "ОАК, липаза, амилаза, АД и симптомы панкреатита или сосудистых событий.",
     "url": "https://www.medicines.org.uk/emc/product/13817/smpc",
     "product": "Scemblix 20 mg film-coated tablets",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Сцембликс",
+      "number": "ЛП-№(001723)-(РГ-RU)",
+      "inn": "Асциминиб"
+    }
   },
   {
     "id": "atezolizumab",
@@ -336,7 +441,13 @@
     "safety": "Симптомы пневмонита и колита, печёночные и тиреоидные показатели, инфузионные реакции.",
     "url": "https://www.medicines.org.uk/emc/product/8442/smpc",
     "product": "Tecentriq 1,200 mg concentrate for solution for infusion",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Тецентрик®",
+      "number": "ЛП-№(001980)-(РГ-RU)",
+      "inn": "Атезолизумаб"
+    }
   },
   {
     "id": "bevacizumab",
@@ -353,7 +464,13 @@
     "safety": "АД, белок мочи, заживление ран, признаки кровотечения, перфорации и тромбоза.",
     "url": "https://www.medicines.org.uk/emc/product/3885/smpc",
     "product": "Avastin 25mg/ml concentrate for solution for infusion",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "СТИБЕВАРА®",
+      "number": "ЛП-№(001318)-(РГ-RU)",
+      "inn": "Бевацизумаб"
+    }
   },
   {
     "id": "bendamustine",
@@ -370,7 +487,13 @@
     "safety": "ОАК, билирубин, почечные показатели, скрининг HBV, оценка профилактики оппортунистических инфекций и синдрома лизиса.",
     "url": "https://www.medicines.org.uk/emc/product/9844/smpc",
     "product": "Bendamustine hydrochloride 180 mg/4 ml Concentrate For Solution For Infusion",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "РОЗУСТИН®",
+      "number": "ЛП-№(000521)-(РГ-RU)",
+      "inn": "Бендамустин"
+    }
   },
   {
     "id": "bortezomib",
@@ -387,7 +510,13 @@
     "safety": "ОАК, нейропатия, АД, функция печени. Оценить противовирусную профилактику реактивации герпеса.",
     "url": "https://www.medicines.org.uk/emc/product/160/smpc",
     "product": "Velcade 3.5mg powder for solution for injection",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Бортезол",
+      "number": "ЛП-№(000200)-(РГ-RU)",
+      "inn": "Бортезомиб"
+    }
   },
   {
     "id": "vinorelbine",
@@ -404,7 +533,13 @@
     "safety": "ОАК, инфекции, запор, нейропатия и экстравазация. Только внутривенное введение.",
     "url": "https://www.medicines.org.uk/emc/product/3912/smpc",
     "product": "Navelbine 10 mg / ml concentrate for solution for infusion",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Фирелбин",
+      "number": "ЛП-№(000838)-(РГ-RU)",
+      "inn": "Винорелбин"
+    }
   },
   {
     "id": "vorasidenib",
@@ -421,7 +556,13 @@
     "safety": "Печёночные пробы каждые 2 недели первые 2 месяца, затем ежемесячно первые 2 года, чаще при отклонениях. МРТ по протоколу.",
     "url": "https://www.medicines.org.uk/emc/product/101420/smpc",
     "product": "Voranigo 10 mg Film Coated tablet",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Вораниго®",
+      "number": "ЛП-№(016906)-(РГ-RU)",
+      "inn": "Ворасидениб"
+    }
   },
   {
     "id": "gemcitabine",
@@ -438,7 +579,13 @@
     "safety": "ОАК, печёночные и почечные показатели, дыхательные симптомы и признаки микроангиопатии.",
     "url": "https://www.medicines.org.uk/emc/product/7298/smpc",
     "product": "Gemcitabine 10 mg/ml, solution for infusion",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Гемцитабин-Промомед",
+      "number": "ЛП-№(000914)-(РГ-RU)",
+      "inn": "Гемцитабин"
+    }
   },
   {
     "id": "dabrafenib",
@@ -455,7 +602,13 @@
     "safety": "Температура, кожа, функция сердца в комбинации, гликемия и глазные симптомы.",
     "url": "https://www.medicines.org.uk/emc/product/5190/smpc",
     "product": "Tafinlar 50 mg hard capsules",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Дабрафениб Фармасинтез",
+      "number": "ЛП-№(010141)-(РГ-RU)",
+      "inn": "Дабрафениб"
+    }
   },
   {
     "id": "acalabrutinib",
@@ -472,7 +625,13 @@
     "safety": "ОАК, инфекции, кровотечение, аритмия. При плановом вмешательстве оценить временную отмену.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/calquence-epar-product-information_en.pdf",
     "product": "Calquence · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Калквенс®",
+      "number": "ЛП-№(002855)-(РГ-RU)",
+      "inn": "Акалабрутиниб"
+    }
   },
   {
     "id": "alectinib",
@@ -489,7 +648,13 @@
     "safety": "АЛТ/АСТ и билирубин каждые 2 недели первые 3 месяца. Контролировать КФК в первый месяц, ЧСС и симптомы ИЗЛ или гемолиза.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/alecensa-epar-product-information_en.pdf",
     "product": "Alecensa · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Алеценза®",
+      "number": "ЛП-№(000150)-(РГ-RU)",
+      "inn": "Алектиниб"
+    }
   },
   {
     "id": "bleomycin",
@@ -506,7 +671,13 @@
     "safety": "Креатинин, лёгочные симптомы и суммарная доза. Контроль анафилактоидной реакции, особенно при лимфоме.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=640602f9-a7df-46f0-a9b1-19c471008bee",
     "product": "Bleomycin (Bleomycin Sulfate) Powder, For Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Блеомицин-РОНЦ®",
+      "number": "ЛП-№(001017)-(РГ-RU)",
+      "inn": "Блеомицин"
+    }
   },
   {
     "id": "blinatumomab",
@@ -523,7 +694,13 @@
     "safety": "Премедикация и госпитальное наблюдение по показанию. Следить за CRS, ICANS, инфекциями, печёночными пробами и лизисом опухоли.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/blincyto-epar-product-information_en.pdf",
     "product": "Blincyto · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Блинцито®",
+      "number": "ЛП-№(002210)-(РГ-RU)",
+      "inn": "Блинатумомаб"
+    }
   },
   {
     "id": "brentuximab-vedotin",
@@ -540,7 +717,13 @@
     "safety": "ОАК, нейропатия, инфекции, печёночные пробы, симптомы ПМЛ. При CHP профилактика G-CSF с первого цикла.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3904f8dd-1aef-3490-e48f-bd55f32ed67f",
     "product": "Adcetris (Brentuximab Vedotin) Injection, Powder, Lyophilized, For Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Адцетрис®",
+      "number": "ЛП-№(001849)-(ГП-RU)",
+      "inn": "Брентуксимаб ведотин"
+    }
   },
   {
     "id": "bcg",
@@ -557,7 +740,13 @@
     "safety": "Проверить травму при катетеризации и инфекцию. Длительная лихорадка или системное ухудшение требуют срочной оценки БЦЖ-инфекции.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c9b74876-e665-442b-87ad-b7333bc9a67a",
     "product": "Tice Bcg (Bacillus Calmette-Guerin) Powder, For Suspension · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Имурон-вак (Вакцина БЦЖ для иммунотерапии рака мочевого пузыря)",
+      "number": "ЛП-№(010420)-(РГ-RU)",
+      "inn": "Вакцина для иммунотерапии рака мочевого пузыря"
+    }
   },
   {
     "id": "vemurafenib",
@@ -574,7 +763,13 @@
     "safety": "ЭКГ, электролиты, кожа, печёночные и почечные показатели. Фотозащита и оценка глазных симптомов.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=38eea320-7e0c-485a-bc30-98c3c45e2763",
     "product": "Zelboraf (Vemurafenib) Tablet, Film Coated · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Зелбораф®",
+      "number": "ЛП-№(000249)-(РГ-RU)",
+      "inn": "Вемурафениб"
+    }
   },
   {
     "id": "venetoclax",
@@ -591,7 +786,13 @@
     "safety": "Гидратация, уратснижающая профилактика, частый контроль калия, фосфата, кальция, креатинина и мочевой кислоты при титрации. ОАК, инфекции.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b118a40d-6b56-cee3-10f6-ded821a97018",
     "product": "Venclexta (Venetoclax) Kit Venclexta (Venetoclax) Tablet, Film Coated · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Венклекста",
+      "number": "ЛП-№(004567)-(РГ-RU)",
+      "inn": "Венетоклакс"
+    }
   },
   {
     "id": "vinblastine",
@@ -608,7 +809,13 @@
     "safety": "ОАК, инфекции, запор, нейротоксичность, экстравазация.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f073b58e-56d6-4c8d-a2ce-b37719402d77",
     "product": "Vinblastine Sulfate Injection · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Винбластин-ЛЭНС®",
+      "number": "ЛП-№(006831)-(РГ-RU)",
+      "inn": "Винбластин"
+    }
   },
   {
     "id": "vincristine",
@@ -625,7 +832,13 @@
     "safety": "Неврологический осмотр, стул, функция печени, натрий и экстравазация.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b22e4c8e-dbe1-4d4b-a026-e1812974071c",
     "product": "Vincristine Sulfate Injection, Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Веро-винкристин",
+      "number": "ЛП-№(001289)-(РГ-RU)",
+      "inn": "Винкристин"
+    }
   },
   {
     "id": "vismodegib",
@@ -642,7 +855,13 @@
     "safety": "Мышечные спазмы, масса тела, питание. Контрацепция и ограничения донорства по инструкции.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
     "product": "Erivedge (Vismodegib) Capsule · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Эриведж®",
+      "number": "ЛП-№(001355)-(РГ-RU)",
+      "inn": "Висмодегиб"
+    }
   },
   {
     "id": "bismuth-subcitrate",
@@ -659,7 +878,10 @@
     "safety": "Проверить переносимость и эрадикацию H. pylori после курса, оценить лимфому эндоскопически с биопсией по протоколу.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5cdacbf5-67be-42eb-bd54-8acc32ea1abc",
     "product": "Pylera (Bismuth Subcitrate Potassium, Metronidazole, And Tetracycline Hydrochloride) Capsule · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "dacarbazine",
@@ -676,7 +898,13 @@
     "safety": "Премедикация против тошноты, ОАК, печёночные пробы, экстравазация и защита раствора от света.",
     "url": "https://www.medicines.org.uk/emc/product/999/smpc",
     "product": "Dacarbazine 100 mg powder for solution for injection/infusion",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Дакарбазин-Рус",
+      "number": "ЛП-№(006936)-(РГ-RU)",
+      "inn": "Дакарбазин"
+    }
   },
   {
     "id": "daratumumab",
@@ -693,7 +921,13 @@
     "safety": "Премедикация, наблюдение за системной реакцией на введение, ОАК, инфекции и оценка профилактики опоясывающего герпеса.",
     "url": "https://www.medicines.org.uk/emc/product/11488/smpc",
     "product": "DARZALEX 1800 mg solution for injection",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Дарзалекс",
+      "number": "ЛП-№(004896)-(РГ-RU)",
+      "inn": "Даратумумаб"
+    }
   },
   {
     "id": "daunorubicin",
@@ -710,7 +944,13 @@
     "safety": "ОАК, инфекции, ФВЛЖ, кумулятивная доза в пересчёте на антрациклины. Контроль экстравазации.",
     "url": "https://www.medicines.org.uk/emc/product/4004/smpc",
     "product": "Daunorubicin 20 mg Powder for I.V. Injection",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Даунорубицин-ЛЭНС®",
+      "number": "ЛП-№(001379)-(РГ-RU)",
+      "inn": "Даунорубицин"
+    }
   },
   {
     "id": "doxorubicin",
@@ -727,7 +967,13 @@
     "safety": "ФВЛЖ, ОАК, кумулятивная экспозиция, экстравазация, инфекции.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00634b2b-4e48-4178-8877-28582af894ad",
     "product": "Doxorubicin Hydrochloride Injection, Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Доксорубицин-ЛЭНС®",
+      "number": "ЛП-№(003183)-(РГ-RU)",
+      "inn": "Доксорубицин"
+    }
   },
   {
     "id": "dostarlimab",
@@ -744,7 +990,10 @@
     "safety": "Печёночные и почечные показатели, ТТГ, симптомы пневмонита, колита и эндокринопатий, реакция на инфузию.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=095eab9f-545a-4f12-bfb7-19477fb901a5",
     "product": "Jemperli (Dostarlimab) Injection · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "docetaxel",
@@ -761,7 +1010,13 @@
     "safety": "ОАК, слизистые, нейропатия, отёки, инфузионные реакции. Профилактика G-CSF по режиму и индивидуальному риску.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/taxotere-epar-product-information_en.pdf",
     "product": "Taxotere · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Такселен",
+      "number": "ЛП-№(000365)-(РГ-RU)",
+      "inn": "Доцетаксел"
+    }
   },
   {
     "id": "durvalumab",
@@ -778,7 +1033,13 @@
     "safety": "Контроль симптомов пневмонита и колита, функции щитовидной железы, печени и почек.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/imfinzi-epar-product-information_en.pdf",
     "product": "Imfinzi · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "ИМФИНЗИ®",
+      "number": "ЛП-№(009787)-(РГ-RU)",
+      "inn": "Дурвалумаб"
+    }
   },
   {
     "id": "zolbetuximab",
@@ -795,7 +1056,13 @@
     "safety": "Активная противорвотная профилактика, контроль гидратации, электролитов и инфузионной реакции.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/vyloy-epar-product-information_en.pdf",
     "product": "Vyloy · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Вилой",
+      "number": "ЛП-№(015393)-(РГ-RU)",
+      "inn": "Золбетуксимаб"
+    }
   },
   {
     "id": "dinutuximab",
@@ -812,7 +1079,10 @@
     "safety": "Гидратация, обезболивание и антигистаминная премедикация по протоколу. Контролировать электролиты, боль, АД и неврологические симптомы.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d66bdf0d-9d65-45de-ae5b-a58617c27492",
     "product": "Unituxin (Dinutuximab) Injection · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "idarubicin",
@@ -829,7 +1099,13 @@
     "safety": "ОАК, инфекции, кардиоконтроль, функция печени и почек, экстравазация.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d31254be-6bd2-4ac1-acab-bc00e2209d28",
     "product": "Idarubicin Hydrochloride Injection, Solution Idarubicin Hydrochloride Injection, Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Рубида",
+      "number": "ЛП-№(007807)-(РГ-RU)",
+      "inn": "Идарубицин"
+    }
   },
   {
     "id": "imatinib",
@@ -846,7 +1122,13 @@
     "safety": "ОАК, печёночные и почечные показатели, масса тела и отёки, молекулярный ответ при ХМЛ.",
     "url": "https://www.medicines.org.uk/emc/product/7779/smpc",
     "product": "Glivec 100 mg film-coated tablets",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "ИМАТИНИБ ГРИНДЕКС",
+      "number": "ЛП-№(000598)-(РГ-RU)",
+      "inn": "Иматиниб"
+    }
   },
   {
     "id": "ipilimumab",
@@ -863,7 +1145,13 @@
     "safety": "ОАК, печёночные, тиреоидные и почечные показатели. Контроль симптомов колита, гипофизита, гепатита и неврологических осложнений.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/yervoy-epar-product-information_en.pdf",
     "product": "Yervoy · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Ервой®",
+      "number": "ЛП-№(000196)-(РГ-RU)",
+      "inn": "Ипилимумаб"
+    }
   },
   {
     "id": "irinotecan",
@@ -880,7 +1168,13 @@
     "safety": "ОАК, билирубин, гидратация. Отличать ранний холинергический синдром от отсроченной диареи.",
     "url": "https://www.medicines.org.uk/emc/product/9083/smpc",
     "product": "CAMPTO 20 mg/ml, concentrate for solution for infusion (100mg & 300mg presentation)",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Иринотекан-Промомед",
+      "number": "ЛП-№(000908)-(РГ-RU)",
+      "inn": "Иринотекан"
+    }
   },
   {
     "id": "ifosfamide",
@@ -897,7 +1191,13 @@
     "safety": "ОАК, неврологический статус, диурез, гематурия, креатинин, фосфат и другие электролиты.",
     "url": "https://www.medicines.org.uk/emc/product/1834/smpc",
     "product": "Ifosfamide Injection 1g",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Вескомид",
+      "number": "ЛП-№(000758)-(РГ-RU)",
+      "inn": "Ифосфамид"
+    }
   },
   {
     "id": "cabozantinib",
@@ -914,7 +1214,13 @@
     "safety": "АД, печёночные показатели, белок мочи, диарея, ладонно-подошвенный синдром и состояние полости рта.",
     "url": "https://www.medicines.org.uk/emc/product/15682/smpc",
     "product": "Cabozantinib Ipsen 20 mg film-coated tablets",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Кабозантиниб-Промомед",
+      "number": "ЛП-№(004564)-(РГ-RU)",
+      "inn": "Кабозантиниб"
+    }
   },
   {
     "id": "calcium-folinate",
@@ -931,7 +1237,13 @@
     "safety": "ОАК и ЖКТ-токсичность с 5-ФУ. При фолинатной защите — креатинин, концентрация метотрексата и диурез.",
     "url": "https://www.medicines.org.uk/emc/product/1572/smpc",
     "product": "Calcium Folinate 10 mg/ml Injection",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Лейковорин",
+      "number": "ЛП-№(002739)-(РГ-RU)",
+      "inn": "Кальция фолинат"
+    }
   },
   {
     "id": "capmatinib",
@@ -948,7 +1260,13 @@
     "safety": "АЛТ/АСТ и билирубин, симптомы ИЗЛ, отёки, амилаза и липаза, фотозащита.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=455892c3-d144-4ba8-9ab4-79cabff9876d",
     "product": "Tabrecta (Capmatinib) Tablet, Film Coated · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Табректа",
+      "number": "ЛП-№(001080)-(РГ-RU)",
+      "inn": "Капматиниб"
+    }
   },
   {
     "id": "carboplatin",
@@ -965,7 +1283,13 @@
     "safety": "ОАК, креатинин и электролиты. Учитывать гиперчувствительность при повторной экспозиции.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f4baa639-287b-4d97-923f-ce5c6add531c",
     "product": "Carboplatin (Carboplatin Injection) Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Карбоплатин-РОНЦ®",
+      "number": "ЛП-№(001582)-(РГ-RU)",
+      "inn": "Карбоплатин"
+    }
   },
   {
     "id": "cladribine",
@@ -982,7 +1306,13 @@
     "safety": "ОАК, инфекции, функция почек и печени. Продумать профилактику оппортунистических инфекций по протоколу.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f538cba9-001a-4a21-e053-2a95a90a00ec",
     "product": "Cladribine Injection, Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "МАВЕНКЛАД®",
+      "number": "ЛП-№(004745)-(РГ-RU)",
+      "inn": "Кладрибин"
+    }
   },
   {
     "id": "lanreotide",
@@ -999,7 +1329,13 @@
     "safety": "Глюкоза, ЧСС, желчнокаменная болезнь и признаки экзокринной недостаточности поджелудочной железы.",
     "url": "https://www.medicines.org.uk/emc/product/14485/smpc",
     "product": "Lanreotide ADVANZ PHARMA 120 mg solution for injection in pre-filled syringe",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Соматулин® Аутожель®",
+      "number": "ЛП-№(005824)-(РГ-RU)",
+      "inn": "Ланреотид"
+    }
   },
   {
     "id": "lenalidomide",
@@ -1016,7 +1352,13 @@
     "safety": "ОАК, функция почек, ВТЭ и инфекция. Профилактику тромбоза подбирать по риску.",
     "url": "https://www.medicines.org.uk/emc/product/14289/smpc",
     "product": "Lenalidomide 10 mg capsules",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Леналидомид",
+      "number": "ЛП-№(000225)-(РГ-RU)",
+      "inn": "Леналидомид"
+    }
   },
   {
     "id": "lenvatinib",
@@ -1033,7 +1375,13 @@
     "safety": "АД, белок мочи, электролиты, печёночная и почечная функция, ТТГ и признаки фистулы или кровотечения.",
     "url": "https://www.medicines.org.uk/emc/product/7881/smpc",
     "product": "Lenvatinib Eisai 10 mg hard capsules",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Ленватиниб",
+      "number": "ЛП-№(000886)-(РГ-RU)",
+      "inn": "Ленватиниб"
+    }
   },
   {
     "id": "lomustine",
@@ -1050,7 +1398,13 @@
     "safety": "Выдавать только разовую курсовую дозу. ОАК еженедельно минимум 6 недель после дозы, функция печени и почек, дыхательные симптомы.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3c3637fc-4499-4331-a3c4-6969fc86704e",
     "product": "Lomustine Capsule, Gelatin Coated · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "ЛОМУСТИН",
+      "number": "ЛП-№(007859)-(РГ-RU)",
+      "inn": "Ломустин"
+    }
   },
   {
     "id": "lurbinectedin",
@@ -1067,7 +1421,10 @@
     "safety": "ОАК, АЛТ/АСТ, билирубин и признаки экстравазации или рабдомиолиза.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=632bb50c-3bcb-4c85-9056-fc33410550ae",
     "product": "Zepzelca (Lurbinectedin) Injection, Powder, Lyophilized, For Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "lutetium-dotatate",
@@ -1084,7 +1441,13 @@
     "safety": "ОАК, функция почек и печени, радиационная безопасность, поздние МДС/ОМЛ и гормональный криз.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=72d1a024-00b7-418a-b36e-b2cb48f2ab55",
     "product": "Lutathera (Lutetium Lu 177 Dotatate) Injection · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "БетаНЕО",
+      "number": "ЛП-№(016883)-(РГ-RU)",
+      "inn": "Лютеция (177Lu) оксодотреотид"
+    }
   },
   {
     "id": "mesna",
@@ -1101,7 +1464,13 @@
     "safety": "Диурез, анализ мочи и симптомы гиперчувствительности. Не защищает от нейро- и нефротоксичности ифосфамида.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a7af968c-05cf-4438-94ba-96a2baf9c367",
     "product": "Mesna (Mesna Injection) Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Месна",
+      "number": "ЛП-№(013882)-(РГ-RU)",
+      "inn": "Месна"
+    }
   },
   {
     "id": "dactinomycin",
@@ -1118,7 +1487,13 @@
     "safety": "ОАК, слизистые, печёночные показатели и признаки экстравазации.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5da55538-2602-4704-a9da-603c9f7ff7dc",
     "product": "Dactinomycin Injection, Powder, Lyophilized, For Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Космеген®",
+      "number": "ЛП-№(005271)-(РГ-RU)",
+      "inn": "Дактиномицин"
+    }
   },
   {
     "id": "dexamethasone",
@@ -1135,7 +1510,13 @@
     "safety": "Гликемия, АД, инфекции, бессонница, настроение и миопатия.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02d25ab8-8f51-452b-b944-f569fbae36fe",
     "product": "Dexamethasone Sodium Phosphate (Dexamethasone Sodium Phosphate) Injection, Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Дексаметазон-КРКА",
+      "number": "ЛП-№(000608)-(РГ-RU)",
+      "inn": "Дексаметазон"
+    }
   },
   {
     "id": "methotrexate",
@@ -1152,7 +1533,13 @@
     "safety": "ОАК, креатинин, диурез, рН мочи и концентрация метотрексата при высоких дозах, печёночные пробы и мукозит.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a63364d5-4dfa-49d7-8a5e-c8959ae1d37a",
     "product": "Methotrexate Injection, Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Метотрексат",
+      "number": "ЛП-№(000418)-(РГ-RU)",
+      "inn": "Метотрексат"
+    }
   },
   {
     "id": "metronidazole",
@@ -1169,7 +1556,13 @@
     "safety": "Переносимость, неврологические симптомы, МНО с варфарином и контроль эрадикации после курса.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=353b7f5b-4bbc-4ec9-84ba-d82656ea1811",
     "product": "Metronidazole Tablet, Film Coated · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Метрогил®",
+      "number": "ЛП-№(000576)-(РГ-RU)",
+      "inn": "Метронидазол"
+    }
   },
   {
     "id": "mitomycin",
@@ -1186,7 +1579,13 @@
     "safety": "ОАК во время и несколько недель после лечения, креатинин, гемолиз, дыхательная токсичность и экстравазация.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9dd0e3f2-0938-4c57-8d09-040b5405b44f",
     "product": "Mitomycin Injection, Powder, Lyophilized, For Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Митомицин-Промомед",
+      "number": "ЛП-№(013272)-(РГ-RU)",
+      "inn": "Митомицин"
+    }
   },
   {
     "id": "mitotane",
@@ -1203,7 +1602,13 @@
     "safety": "Концентрация митотана, признаки надпочечниковой недостаточности и нейротоксичности, печёночные пробы, липиды и тиреоидная функция.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/lysodren-epar-product-information_en.pdf",
     "product": "Lysodren · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Митотан",
+      "number": "ЛП-№(002886)-(РГ-RU)",
+      "inn": "Митотан"
+    }
   },
   {
     "id": "nivolumab",
@@ -1220,7 +1625,13 @@
     "safety": "Печёночные, тиреоидные и почечные показатели. Следить за пневмонитом, колитом, эндокринопатиями и миокардитом.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/opdivo-epar-product-information_en.pdf",
     "product": "Opdivo · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Опдиво®",
+      "number": "ЛП-№(000287)-(РГ-RU)",
+      "inn": "Ниволумаб"
+    }
   },
   {
     "id": "obinutuzumab",
@@ -1237,7 +1648,13 @@
     "safety": "ОАК, инфузионные реакции, лизис опухоли, инфекции и реактивация HBV.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/gazyvaro-epar-product-information_en.pdf",
     "product": "Gazyvaro · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Газива®",
+      "number": "ЛП-№(001150)-(РГ-RU)",
+      "inn": "Обинутузумаб"
+    }
   },
   {
     "id": "oxaliplatin",
@@ -1254,7 +1671,13 @@
     "safety": "ОАК, почечные и печёночные показатели, острая холодовая и кумулятивная нейропатия, инфузионные реакции.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6f89dc3-a594-4b5b-8728-272e20c1ecb5",
     "product": "Oxaliplatin Injection, Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Флатиплат",
+      "number": "ЛП-№(000132)-(РГ-RU)",
+      "inn": "Оксалиплатин"
+    }
   },
   {
     "id": "octreotide",
@@ -1271,7 +1694,13 @@
     "safety": "Симптомы карциноидного синдрома, глюкоза, ЧСС, желчные осложнения и признаки мальабсорбции.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d0b7fe9e-7000-4b79-ba3b-291ce92c14f9",
     "product": "Sandostatin Lar Depot (Octreotide Acetate) Kit · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "ОКТРЕОТИД",
+      "number": "ЛП-№(002288)-(РГ-RU)",
+      "inn": "Октреотид"
+    }
   },
   {
     "id": "omeprazole",
@@ -1288,7 +1717,13 @@
     "safety": "Переносимость и контроль эрадикации. Перед дыхательным или фекальным тестом отменить ИПП на рекомендованный интервал.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6ea9a6f3-b756-4cdf-b3db-f666a2c17d66",
     "product": "Omeprazole Capsule, Delayed Release · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Гастрозол®",
+      "number": "ЛП-№(000564)-(РГ-RU)",
+      "inn": "Омепразол"
+    }
   },
   {
     "id": "paclitaxel",
@@ -1305,7 +1740,13 @@
     "safety": "ОАК, нейропатия, печёночные пробы и инфузионная реакция. Для обычной формы нужна премедикация по инструкции.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4be6cbf-72b9-4f7f-9b1b-459b2d35961a",
     "product": "Paclitaxel Injection, Solution, Concentrate · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Целиксел",
+      "number": "ЛП-№(002134)-(РГ-RU)",
+      "inn": "Паклитаксел"
+    }
   },
   {
     "id": "pembrolizumab",
@@ -1322,7 +1763,13 @@
     "safety": "Печёночные, тиреоидные и почечные показатели, глюкоза, симптомы колита, пневмонита, гепатита и эндокринопатий.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/keytruda-epar-product-information_en.pdf",
     "product": "Keytruda · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Пемброриа®",
+      "number": "ЛП-№(007241)-(РГ-RU)",
+      "inn": "Пембролизумаб"
+    }
   },
   {
     "id": "pemetrexed",
@@ -1339,7 +1786,13 @@
     "safety": "ОАК, КК, печёночные показатели, мукозит и кожа. Проверить выполнение фолатной и B12-профилактики.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/alimta-epar-product-information_en.pdf",
     "product": "Alimta · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Пеметрексед",
+      "number": "ЛП-№(000084)-(РГ-RU)",
+      "inn": "Пеметрексед"
+    }
   },
   {
     "id": "pertuzumab",
@@ -1356,7 +1809,13 @@
     "safety": "ФВЛЖ, инфузионные реакции, диарея и ОАК при совместной ХТ.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17f85d17-ab71-4f5b-9fe3-0b8c822f69ff",
     "product": "Perjeta (Pertuzumab) Injection, Solution, Concentrate · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Перьета®",
+      "number": "ЛП-№(002584)-(РГ-RU)",
+      "inn": "Пертузумаб"
+    }
   },
   {
     "id": "polatuzumab-vedotin",
@@ -1373,7 +1832,13 @@
     "safety": "ОАК, неврологический осмотр, печёночные показатели. Профилактика инфекций и G-CSF по протоколу.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=20a16ab2-f338-4abb-9dcd-254bd949a2bc",
     "product": "Polivy (Polatuzumab Vedotin) Injection, Powder, Lyophilized, For Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Полайви®",
+      "number": "ЛП-№(002088)-(РГ-RU)",
+      "inn": "полатузумаб ведотин"
+    }
   },
   {
     "id": "ponatinib",
@@ -1390,7 +1855,10 @@
     "safety": "АД, ОАК, липаза, печёночные показатели, симптомы ишемии, ВТЭ и сердечной недостаточности.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/iclusig-epar-product-information_en.pdf",
     "product": "Iclusig · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "prednisolone",
@@ -1407,7 +1875,13 @@
     "safety": "Инфекции, глюкоза, АД, электролиты, кости и признаки надпочечниковой недостаточности.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=95208441-1700-5d3f-e053-2a95a90a7da2",
     "product": "Prednisolone Sodium Phosphate Oral Solution (Prednisolone Sodium Phosphate) Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "ПРЕДНИЗОЛОН",
+      "number": "ЛП-№(001381)-(РГ-RU)",
+      "inn": "Преднизолон"
+    }
   },
   {
     "id": "prednisone",
@@ -1424,7 +1898,10 @@
     "safety": "Гликемия, АД, инфекции, психические симптомы, миопатия и признаки надпочечниковой недостаточности.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5b088b9-8f90-468f-b7a4-a5274aa0aec9",
     "product": "Prednisone Tablet · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "procarbazine",
@@ -1441,7 +1918,10 @@
     "safety": "ОАК, печёночные и почечные показатели, нейротоксичность и признаки инфекции.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1aa75a3a-18c9-49e1-91a6-293d0b7da756",
     "product": "Matulane (Procarbazine Hydrochloride) Capsule · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "pegaspargase",
@@ -1458,7 +1938,13 @@
     "safety": "Мониторинг анафилаксии, билирубина, глюкозы, фибриногена, тромбоза, панкреатита и активности аспарагиназы при доступности.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ac7b6a6f-6ddb-48c6-8088-d8a8e3fea6ce",
     "product": "Oncaspar (Pegaspargase) Injection, Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Онкаспар®",
+      "number": "ЛП-№(000545)-(РГ-RU)",
+      "inn": "Пэгаспаргаза"
+    }
   },
   {
     "id": "pegfilgrastim",
@@ -1475,7 +1961,13 @@
     "safety": "ОАК по схеме. Следить за болью в левом подреберье, дыхательными нарушениями и реакцией гиперчувствительности.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fdfe5d72-6b80-435a-afa4-c5d74dd852ce",
     "product": "Neulasta (Pegfilgrastim) Kit Neulasta (Pegfilgrastim) Injection Neulasta (Pegfilgrastim) Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Поэксо®",
+      "number": "ЛП-№(004679)-(РГ-RU)",
+      "inn": "Пэгфилграстим"
+    }
   },
   {
     "id": "retifanlimab",
@@ -1492,7 +1984,10 @@
     "safety": "Печёночные, тиреоидные и почечные показатели, пневмонит, колит, эндокринные и инфузионные реакции.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=109648d0-d30a-42fc-8273-39cb1540a751",
     "product": "Zynyz (Retifanlimab-Dlwr) Injection · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "rituximab",
@@ -1509,7 +2004,13 @@
     "safety": "ОАК, инфузионные реакции, реактивация HBV, инфекции, иммуноглобулины по клинике и подозрение на ПМЛ.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/mabthera-epar-product-information_en.pdf",
     "product": "Mabthera · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Мабтера®",
+      "number": "ЛП-№(004365)-(РГ-RU)",
+      "inn": "Ритуксимаб"
+    }
   },
   {
     "id": "selpercatinib",
@@ -1526,7 +2027,13 @@
     "safety": "АЛТ/АСТ, АД, ЭКГ, электролиты, кровотечения, заживление раны и симптомы ИЗЛ.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7fa848ba-a59c-4144-9f52-64d090f4d828",
     "product": "Retevmo (Selpercatinib) Capsule Retevmo (Selpercatinib) Tablet, Coated · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Рецевмо™",
+      "number": "ЛП-№(002482)-(РГ-RU)",
+      "inn": "Селперкатиниб"
+    }
   },
   {
     "id": "tarlatamab",
@@ -1543,7 +2050,10 @@
     "safety": "Премедикация, гидратация, наблюдение после первых доз по актуальной инструкции, контроль CRS, ICANS, инфекций и ОАК.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e7b6163-5d83-42ea-82c9-cf7620cdc782",
     "product": "Imdelltra (Amg757) (Tarlatamab-Dlle) Kit · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "tebentafusp",
@@ -1560,7 +2070,10 @@
     "safety": "Наблюдение не менее 16 ч после первых трёх доз по FDA. АД, сатурация, кожа, печёночные показатели и лечение CRS.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=24a49f57-d2fc-4ffe-9eb1-fe0460c6b067",
     "product": "Kimmtrak (Tebentafusp) Injection, Solution, Concentrate · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "temozolomide",
@@ -1577,7 +2090,13 @@
     "safety": "ОАК, печёночные пробы и профилактика пневмоцистной пневмонии во время 42-дневного курса с ЛТ и далее при выраженной лимфопении.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/temodal-epar-product-information_en.pdf",
     "product": "Temodal · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Темозолекс",
+      "number": "ЛП-№(001575)-(РГ-RU)",
+      "inn": "Темозоломид"
+    }
   },
   {
     "id": "tetracycline",
@@ -1594,7 +2113,13 @@
     "safety": "ЖКТ-переносимость, фоточувствительность и контроль эрадикации. Запивать водой и не ложиться сразу после приёма.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=32a409a0-fea6-411a-8218-c1c7df46d664",
     "product": "Tetracycline Hydrochloride Capsule · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Тетрациклин",
+      "number": "ЛП-№(000770)-(РГ-RU)",
+      "inn": "Тетрациклин"
+    }
   },
   {
     "id": "thiotepa",
@@ -1611,7 +2136,13 @@
     "safety": "ОАК, почечные и печёночные показатели, инфекции, мукозит и кожная токсичность при высокодозном введении.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b3b21d90-96e3-48c0-a816-00c6636f3ce6",
     "product": "Thiotepa Injection, Powder, Lyophilized, For Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "ТЕПАДИНА®",
+      "number": "ЛП-№(010100)-(РГ-RU)",
+      "inn": "Тиотепа"
+    }
   },
   {
     "id": "tisotumab-vedotin",
@@ -1628,7 +2159,10 @@
     "safety": "Офтальмологический осмотр, глазные капли и охлаждение по инструкции, избегать контактных линз. Следить за кровотечением и нейропатией.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/tivdak-epar-product-information_en.pdf",
     "product": "Tivdak · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "toripalimab",
@@ -1645,7 +2179,10 @@
     "safety": "Трансаминазы, билирубин, креатинин, ТТГ, признаки пневмонита, колита и эндокринопатий.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/loqtorzi-epar-product-information_en.pdf",
     "product": "Loqtorzi · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "trabectedin",
@@ -1662,7 +2199,13 @@
     "safety": "ОАК, билирубин, АЛТ/АСТ, ЩФ, КФК, функция сердца у пациентов риска.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/yondelis-epar-product-information_en.pdf",
     "product": "Yondelis · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "ТРАБЕКТЕДИН-ПРОМОМЕД",
+      "number": "ЛП-№(002741)-(РГ-RU)",
+      "inn": "Трабектедин"
+    }
   },
   {
     "id": "trametinib",
@@ -1679,7 +2222,13 @@
     "safety": "ФВЛЖ, кожа, АД, температура, дыхательные и глазные симптомы.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0002ad27-779d-42ab-83b5-bc65453412a1",
     "product": "Mekinist (Trametinib) Tablet, Film Coated Mekinist (Trametinib) Powder, For Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Траметиниб-Промомед",
+      "number": "ЛП-№(015812)-(РГ-RU)",
+      "inn": "Траметиниб"
+    }
   },
   {
     "id": "trastuzumab",
@@ -1696,7 +2245,13 @@
     "safety": "ФВЛЖ, одышка и отёки, инфузионные и лёгочные реакции, предотвращение беременности по инструкции.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ae71c003-883a-4cd8-ad50-e8cc9a54e971",
     "product": "Herzuma (Trastuzumab) Kit Herzuma (Trastuzumab) Injection, Powder, Lyophilized, For Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Герцептин®",
+      "number": "ЛП-№(003400)-(РГ-RU)",
+      "inn": "Трастузумаб"
+    }
   },
   {
     "id": "trastuzumab-deruxtecan",
@@ -1713,7 +2268,13 @@
     "safety": "ОАК, ФВЛЖ, дыхательные симптомы и противорвотная профилактика. Не подменять другими препаратами трастузумаба.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/enhertu-epar-product-information_en.pdf",
     "product": "Enhertu · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "ЭНХЕРТУ",
+      "number": "ЛП-№(001242)-(РГ-RU)",
+      "inn": "Трастузумаб дерукстекан"
+    }
   },
   {
     "id": "tremelimumab",
@@ -1730,7 +2291,13 @@
     "safety": "Печёночные, почечные и тиреоидные показатели. Оценка колита, пневмонита, гепатита и эндокринопатий.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/imjudo-epar-product-information_en.pdf",
     "product": "Imjudo · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "ИМДЖУДО",
+      "number": "ЛП-№(003453)-(РГ-RU)",
+      "inn": "Тремелимумаб"
+    }
   },
   {
     "id": "tretinoin",
@@ -1747,7 +2314,13 @@
     "safety": "ОАК, коагулограмма, фибриноген, печёночные показатели, липиды, одышка и набор массы.",
     "url": "https://www.medicines.org.uk/emc/product/2535/smpc",
     "product": "Vesanoid 10 mg · SmPC",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "ТРЕТИНОИН",
+      "number": "ЛП-№(000717)-(РГ-RU)",
+      "inn": "Третиноин"
+    }
   },
   {
     "id": "arsenic-trioxide",
@@ -1764,7 +2337,13 @@
     "safety": "Серийная ЭКГ, калий, магний, функция печени, ОАК, коагулопатия и синдром дифференцировки.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2cb52683-1e74-4831-a771-55a78536cfe5",
     "product": "Arsenic Trioxide Injection · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Индурокс",
+      "number": "ЛП-№(011824)-(РГ-RU)",
+      "inn": "мышьяка триоксид"
+    }
   },
   {
     "id": "filgrastim",
@@ -1781,7 +2360,13 @@
     "safety": "ОАК, признаки разрыва селезёнки, ОРДС, аортита или аллергической реакции.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97cc73cc-b5b7-458a-a933-77b00523e193",
     "product": "Neupogen (Filgrastim) Injection, Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Теваграстим",
+      "number": "ЛП-№(006159)-(РГ-RU)",
+      "inn": "Филграстим"
+    }
   },
   {
     "id": "fluorouracil",
@@ -1798,7 +2383,13 @@
     "safety": "ОАК, слизистые, диарея, боль в груди и правильность работы инфузионной помпы. При передозировке или ранней тяжёлой токсичности срочно оценить доступность уридина триацетата.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b34cbf2-66f9-48a4-b41f-deb84ba8e8c4",
     "product": "Fluorouracil Injection, Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Фторурацил",
+      "number": "ЛП-№(000665)-(РГ-RU)",
+      "inn": "Фторурацил"
+    }
   },
   {
     "id": "cemiplimab",
@@ -1815,7 +2406,10 @@
     "safety": "Печёночные, тиреоидные и почечные показатели, иммунные и инфузионные осложнения.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4347ae1f-d397-4f18-8b70-03897e1c054a",
     "product": "Libtayo (Cemiplimab-Rwlc) Injection · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "cetuximab",
@@ -1832,7 +2426,13 @@
     "safety": "Премедикация и наблюдение при инфузии, кожа, электролиты и сердечно-лёгочные симптомы.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8bc6397e-4bd8-4d37-a007-a327e4da34d9",
     "product": "Erbitux (Cetuximab) Solution · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Эрбитукс®",
+      "number": "ЛП-№(003279)-(РГ-RU)",
+      "inn": "Цетуксимаб"
+    }
   },
   {
     "id": "cyclophosphamide",
@@ -1849,7 +2449,13 @@
     "safety": "ОАК, инфекции, диурез, гематурия. Гидратация и месна при показаниях к конкретной дозе.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=34dbffee-80e0-49c3-90e8-95713a0b7fbe",
     "product": "Cyclophosphamide (Cyclophosphamide Injection, Solution) Injection · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Циклофосфан-ЛЭНС® быстрорастворимый",
+      "number": "ЛП-№(004843)-(РГ-RU)",
+      "inn": "Циклофосфамид"
+    }
   },
   {
     "id": "cinacalcet",
@@ -1866,7 +2472,13 @@
     "safety": "Кальций, ПТГ по контексту, симптомы гипокальциемии и ЭКГ у пациентов риска.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1c78bfff-7a82-4d1d-bc61-718c3ff3aa92",
     "product": "Cinacalcet Tablet, Film Coated · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Кальцемара®",
+      "number": "ЛП-№(000336)-(РГ-RU)",
+      "inn": "Цинакальцет"
+    }
   },
   {
     "id": "cisplatin",
@@ -1883,7 +2495,13 @@
     "safety": "Гидратация, интенсивная антиэметическая профилактика, диурез, креатинин и электролиты, слух и нейропатия.",
     "url": "https://www.medicines.org.uk/emc/product/100546/smpc",
     "product": "Cisplatin 1 mg/ml concentrate for solution for Infusion",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Цисплатин",
+      "number": "ЛП-№(001447)-(РГ-RU)",
+      "inn": "Цисплатин"
+    }
   },
   {
     "id": "cytarabine",
@@ -1900,7 +2518,13 @@
     "safety": "ОАК, инфекции, лизис, печёночные и почечные показатели. При высоких дозах мозжечковые пробы и профилактика конъюнктивита.",
     "url": "https://www.medicines.org.uk/emc/product/1570/smpc",
     "product": "Cytarabine Injection Solution 100 mg/ml",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "ЦИТАРАБИН-РУС",
+      "number": "ЛП-№(006645)-(РГ-RU)",
+      "inn": "Цитарабин"
+    }
   },
   {
     "id": "everolimus",
@@ -1917,7 +2541,13 @@
     "safety": "ОАК, гликемия, липиды, функция почек, стоматит, респираторные симптомы и инфекции.",
     "url": "https://www.medicines.org.uk/emc/product/6658/smpc",
     "product": "Afinitor 10mg tablets",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Олирамус®",
+      "number": "ЛП-№(000744)-(РГ-RU)",
+      "inn": "Эверолимус"
+    }
   },
   {
     "id": "encorafenib",
@@ -1934,7 +2564,13 @@
     "safety": "ЭКГ у пациентов риска, электролиты, печёночные показатели, кожа и глазные симптомы.",
     "url": "https://www.medicines.org.uk/emc/product/9499/smpc",
     "product": "Braftovi 50 mg hard capsules",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Брафтови",
+      "number": "ЛП-№(001349)-(РГ-RU)",
+      "inn": "Энкорафениб"
+    }
   },
   {
     "id": "entrectinib",
@@ -1951,7 +2587,13 @@
     "safety": "Сердечная функция по риску, мочевая кислота, ЭКГ, неврологические симптомы, переломы и печёночные показатели.",
     "url": "https://www.medicines.org.uk/emc/product/11686/smpc",
     "product": "Rozlytrek 100 mg hard capsules",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Розлитрек®",
+      "number": "ЛП-№(001399)-(РГ-RU)",
+      "inn": "Энтректиниб"
+    }
   },
   {
     "id": "enfortumab-vedotin",
@@ -1968,7 +2610,13 @@
     "safety": "Гликемия, кожа, слизистые, нейропатия, глазные симптомы и пневмонит.",
     "url": "https://www.medicines.org.uk/emc/product/13669/smpc",
     "product": "Padcev 20 mg powder for concentrate for solution for infusion",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Падцев Онко",
+      "number": "ЛП-№(002568)-(РГ-RU)",
+      "inn": "Энфортумаб ведотин"
+    }
   },
   {
     "id": "eribulin",
@@ -1985,7 +2633,13 @@
     "safety": "ОАК, нейропатия, печёночные показатели, ЭКГ и электролиты у пациентов риска.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/halaven-epar-product-information_en.pdf",
     "product": "Halaven · EMA",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "ЭРИБУЛИН-ПРОМОМЕД",
+      "number": "ЛП-№(001008)-(РГ-RU)",
+      "inn": "Эрибулин"
+    }
   },
   {
     "id": "etoposide",
@@ -2002,7 +2656,13 @@
     "safety": "ОАК, функция почек, АД во время инфузии, аллергические реакции. Не вводить быстрым болюсом.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=157d4e0f-806d-4011-9dec-97e2449e507b",
     "product": "Etoposide Injection · DailyMed",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Филотид",
+      "number": "ЛП-№(000654)-(РГ-RU)",
+      "inn": "Этопозид"
+    }
   },
   {
     "id": "degarelix",
@@ -2025,7 +2685,13 @@
         "#card/c013/III",
         "Рак предстательной железы · андрогенная депривация"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Фирмагон",
+      "number": "ЛП-№(000278)-(РГ-RU)",
+      "inn": "Дегареликс"
+    }
   },
   {
     "id": "relugolix",
@@ -2048,7 +2714,10 @@
         "#card/c013/IV",
         "Рак предстательной железы · андрогенная депривация"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "enzalutamide",
@@ -2071,7 +2740,13 @@
         "#card/c013/IV",
         "Рак предстательной железы · подавление андрогенового сигнала"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Кстанди",
+      "number": "ЛП-№(002449)-(РГ-RU)",
+      "inn": "Энзалутамид"
+    }
   },
   {
     "id": "apalutamide",
@@ -2094,7 +2769,13 @@
         "#card/c013/IV",
         "Рак предстательной железы · подавление андрогенового сигнала"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Эрлеада",
+      "number": "ЛП-№(003123)-(РГ-RU)",
+      "inn": "Апалутамид"
+    }
   },
   {
     "id": "darolutamide",
@@ -2117,7 +2798,13 @@
         "#card/c013/IV",
         "Рак предстательной железы · подавление андрогенового сигнала"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "НУБЕКА®",
+      "number": "ЛП-№(007078)-(РГ-RU)",
+      "inn": "Даролутамид"
+    }
   },
   {
     "id": "levothyroxine",
@@ -2144,7 +2831,13 @@
         "#card/c021",
         "Медуллярный рак щитовидной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Левитирин",
+      "number": "ЛП-№(001160)-(РГ-RU)",
+      "inn": "Левотироксин натрия"
+    }
   },
   {
     "id": "toremifene",
@@ -2167,7 +2860,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "ТОРЕМИФЕН",
+      "number": "ЛП-№(000304)-(РГ-RU)",
+      "inn": "Торемифен"
+    }
   },
   {
     "id": "fulvestrant",
@@ -2190,7 +2889,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Фулвестрант-Тева",
+      "number": "ЛП-№(000267)-(РГ-RU)",
+      "inn": "Фулвестрант"
+    }
   },
   {
     "id": "elacestrant",
@@ -2213,7 +2918,10 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "imlunestrant",
@@ -2236,17 +2944,20 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "exemestane",
-    "name": "Экземестан",
+    "name": "Эксеместан",
     "group": "Гормональная терапия",
     "mechanism": "Стероидный необратимый ингибитор ароматазы, снижает синтез эстрогенов.",
     "indication": "ER+ ранний РМЖ в постменопаузе после 2–3 лет тамоксифена, либо распространённый РМЖ после прогрессирования на тамоксифене по FDA.",
     "dose": "25 мг внутрь 1 раз/сут после еды.",
     "duration": "Адъювантно в указанном варианте до общей длительности 5 лет эндокринотерапии. При метастазах до прогрессирования или непереносимости.",
-    "contra": "Гиперчувствительность к экземестану или компонентам.",
+    "contra": "Гиперчувствительность к эксеместану или компонентам.",
     "limits": "Оценить менопаузальный статус, минеральную плотность кости и витамин D. При беременности противопоказанное воздействие на плод.",
     "adjust": "При неизбежном сочетании с сильным индуктором CYP3A4 по FDA 50 мг/сут после еды.",
     "interactions": "Избегать эстрогенсодержащих препаратов. Рифампицин и фенитоин снижают экспозицию.",
@@ -2259,7 +2970,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Аромазин®",
+      "number": "ЛП-№(012935)-(ГП-RU)",
+      "inn": "Эксеместан"
+    }
   },
   {
     "id": "triptorelin",
@@ -2282,7 +2999,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Диферелин®",
+      "number": "ЛП-№(003269)-(РГ-RU)",
+      "inn": "Трипторелин"
+    }
   },
   {
     "id": "lorlatinib",
@@ -2305,7 +3028,13 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Лорвиква®",
+      "number": "ЛП-№(009432)-(ГП-RU)",
+      "inn": "Лорлатиниб"
+    }
   },
   {
     "id": "repotrectinib",
@@ -2328,7 +3057,10 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "sotorasib",
@@ -2351,7 +3083,13 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Лумикрас®",
+      "number": "ЛП-№(002763)-(РГ-RU)",
+      "inn": "Соторасиб"
+    }
   },
   {
     "id": "adagrasib",
@@ -2374,7 +3112,10 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "tepotinib",
@@ -2397,7 +3138,10 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "larotrectinib",
@@ -2420,7 +3164,13 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Витракви®",
+      "number": "ЛП-008232",
+      "inn": "Ларотректиниб"
+    }
   },
   {
     "id": "alpelisib",
@@ -2443,7 +3193,13 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Пикрэй®",
+      "number": "ЛП-№(000328)-(РГ-RU)",
+      "inn": "Алпелисиб"
+    }
   },
   {
     "id": "melphalan",
@@ -2466,7 +3222,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "МЕГВАЛ®",
+      "number": "ЛП-№(002040)-(РГ-RU)",
+      "inn": "Мелфалан"
+    }
   },
   {
     "id": "chlorambucil",
@@ -2489,7 +3251,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Лорамил",
+      "number": "ЛП-№(000525)-(РГ-RU)",
+      "inn": "Хлорамбуцил"
+    }
   },
   {
     "id": "busulfan",
@@ -2512,7 +3280,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "БУСУЛЬФАН-ДЖИЭФСИ®",
+      "number": "ЛП-№(007634)-(РГ-RU)",
+      "inn": "Бусульфан"
+    }
   },
   {
     "id": "treosulfan",
@@ -2535,7 +3309,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Треосульфан",
+      "number": "ЛП-№(003172)-(РГ-RU)",
+      "inn": "Треосульфан"
+    }
   },
   {
     "id": "carmustine",
@@ -2558,7 +3338,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "БиКНУ®",
+      "number": "ЛП-№(001899)-(РГ-RU)",
+      "inn": "Кармустин"
+    }
   },
   {
     "id": "pralatrexate",
@@ -2581,7 +3367,10 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "tegafur-gimeracil-oteracil",
@@ -2604,7 +3393,10 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "decitabine",
@@ -2627,7 +3419,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Децитана",
+      "number": "ЛП-№(000197)-(РГ-RU)",
+      "inn": "Децитабин"
+    }
   },
   {
     "id": "mercaptopurine",
@@ -2650,7 +3448,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Пури-Нетол",
+      "number": "ЛП-№(010768)-(РГ-RU)",
+      "inn": "Меркаптопурин"
+    }
   },
   {
     "id": "thioguanine",
@@ -2673,7 +3477,10 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "fludarabine",
@@ -2696,7 +3503,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Дарбинес",
+      "number": "ЛП-№(000374)-(РГ-RU)",
+      "inn": "Флударабин"
+    }
   },
   {
     "id": "clofarabine",
@@ -2719,7 +3532,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Клофарабин",
+      "number": "ЛП-№(006605)-(РГ-RU)",
+      "inn": "Клофарабин"
+    }
   },
   {
     "id": "nelarabine",
@@ -2742,7 +3561,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Атрианс®",
+      "number": "ЛП-№(009155)-(РГ-RU)",
+      "inn": "Неларабин"
+    }
   },
   {
     "id": "epirubicin",
@@ -2765,7 +3590,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Эпирубицин-РОНЦ®",
+      "number": "ЛП-№(000919)-(РГ-RU)",
+      "inn": "Эпирубицин"
+    }
   },
   {
     "id": "liposomal-doxorubicin",
@@ -2788,7 +3619,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Келикс®",
+      "number": "П N015921/01",
+      "inn": "Доксорубицин"
+    }
   },
   {
     "id": "daunorubicin-cytarabine",
@@ -2811,7 +3648,10 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "cabazitaxel",
@@ -2834,7 +3674,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Кабазитаксел-Промомед",
+      "number": "ЛП-№(001032)-(РГ-RU)",
+      "inn": "Кабазитаксел"
+    }
   },
   {
     "id": "nab-paclitaxel",
@@ -2857,7 +3703,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Абраксан®",
+      "number": "ЛП-№(015059)-(РГ-RU)",
+      "inn": "Паклитаксел"
+    }
   },
   {
     "id": "etoposide-phosphate",
@@ -2880,7 +3732,10 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "liposomal-irinotecan",
@@ -2903,7 +3758,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Онивайд® пегилированный липосомальный",
+      "number": "ЛП-№(006566)-(РГ-RU)",
+      "inn": "Иринотекан"
+    }
   },
   {
     "id": "topotecan",
@@ -2926,7 +3787,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Топотекан-Тева",
+      "number": "ЛП-№(010852)-(РГ-RU)",
+      "inn": "Топотекан"
+    }
   },
   {
     "id": "mitoxantrone",
@@ -2949,7 +3816,13 @@
         "./learning-library.html#topic-2",
         "Группы противоопухолевых препаратов"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Онкотрон",
+      "number": "ЛП-№(000976)-(РГ-RU)",
+      "inn": "Митоксантрон"
+    }
   },
   {
     "id": "epcoritamab",
@@ -2972,7 +3845,13 @@
         "./learning-library.html#topic-5",
         "Иммунотерапия: основные подходы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Эпкинли",
+      "number": "ЛП-№(008427)-(РГ-RU)",
+      "inn": "Эпкоритамаб"
+    }
   },
   {
     "id": "glofitamab",
@@ -2995,7 +3874,13 @@
         "./learning-library.html#topic-5",
         "Иммунотерапия: основные подходы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Колумви®",
+      "number": "ЛП-№(006350)-(РГ-RU)",
+      "inn": "Глофитамаб"
+    }
   },
   {
     "id": "teclistamab",
@@ -3018,7 +3903,13 @@
         "./learning-library.html#topic-5",
         "Иммунотерапия: основные подходы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Теквэйли",
+      "number": "ЛП-№(007451)-(РГ-RU)",
+      "inn": "Теклистамаб"
+    }
   },
   {
     "id": "afamitresgene-autoleucel",
@@ -3041,7 +3932,10 @@
         "./learning-library.html#topic-5",
         "Иммунотерапия: основные подходы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "lifileucel",
@@ -3064,7 +3958,10 @@
         "./learning-library.html#topic-5",
         "Иммунотерапия: основные подходы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "talimogene-laherparepvec",
@@ -3087,7 +3984,10 @@
         "./learning-library.html#topic-5",
         "Иммунотерапия: основные подходы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "sipuleucel-t",
@@ -3110,7 +4010,10 @@
         "./learning-library.html#topic-5",
         "Иммунотерапия: основные подходы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "sorafenib",
@@ -3133,7 +4036,13 @@
         "#card/c009/IV",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Нексавар®",
+      "number": "ЛП-№(000319)-(РГ-RU)",
+      "inn": "Сорафениб"
+    }
   },
   {
     "id": "erdafitinib",
@@ -3156,7 +4065,13 @@
         "#card/c012/IV",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Балверса®",
+      "number": "ЛП-№(003143)-(РГ-RU)",
+      "inn": "Эрдафитиниб"
+    }
   },
   {
     "id": "avapritinib",
@@ -3179,7 +4094,10 @@
         "#card/c024/IV",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "sunitinib",
@@ -3202,7 +4120,13 @@
         "#card/c024/IV",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Валеотиниб",
+      "number": "ЛП-№(002037)-(РГ-RU)",
+      "inn": "Сунитиниб"
+    }
   },
   {
     "id": "regorafenib",
@@ -3225,7 +4149,13 @@
         "#card/c024/IV",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Стиварга®",
+      "number": "ЛП-№(000334)-(РГ-RU)",
+      "inn": "Регорафениб"
+    }
   },
   {
     "id": "ripretinib",
@@ -3248,7 +4178,10 @@
         "#card/c024/IV",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "midostaurin",
@@ -3271,7 +4204,13 @@
         "#card/c030",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Митикайд",
+      "number": "ЛП-№(000432)-(РГ-RU)",
+      "inn": "Мидостаурин"
+    }
   },
   {
     "id": "quizartinib",
@@ -3294,7 +4233,10 @@
         "#card/c030",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "ivosidenib",
@@ -3317,7 +4259,13 @@
         "#card/c030",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Тибсово®",
+      "number": "ЛП-№(012213)-(РГ-RU)",
+      "inn": "Ивосидениб"
+    }
   },
   {
     "id": "dasatinib",
@@ -3340,7 +4288,13 @@
         "#card/c031",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "ДАЗАТИНИБ-ХИМРАР",
+      "number": "ЛП-№(002587)-(РГ-RU)",
+      "inn": "Дазатиниб"
+    }
   },
   {
     "id": "nilotinib",
@@ -3363,7 +4317,13 @@
         "#card/c031",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Нилотиниб-Промомед",
+      "number": "ЛП-№(004155)-(РГ-RU)",
+      "inn": "Нилотиниб"
+    }
   },
   {
     "id": "bosutinib",
@@ -3386,7 +4346,13 @@
         "#card/c031",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Бозутиниб",
+      "number": "ЛП-№(002227)-(РГ-RU)",
+      "inn": "Бозутиниб"
+    }
   },
   {
     "id": "inotuzumab-ozogamicin",
@@ -3409,7 +4375,13 @@
         "#card/c050",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Биспонса",
+      "number": "ЛП-№(000413)-(РГ-RU)",
+      "inn": "Инотузумаб озогамицин"
+    }
   },
   {
     "id": "ruxolitinib",
@@ -3432,7 +4404,13 @@
         "#card/c109",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Джакави®",
+      "number": "ЛП-№(003404)-(РГ-RU)",
+      "inn": "Руксолитиниб"
+    }
   },
   {
     "id": "pralsetinib",
@@ -3455,7 +4433,10 @@
         "#card/c021/IV",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "hydroxycarbamide",
@@ -3478,7 +4459,13 @@
         "#card/c109",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Гидроксикарбамид-натив",
+      "number": "ЛП-№(007281)-(РГ-RU)",
+      "inn": "Гидроксикарбамид"
+    }
   },
   {
     "id": "isotretinoin",
@@ -3501,7 +4488,13 @@
         "#card/c092",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Сотрет",
+      "number": "ЛП-№(002409)-(РГ-RU)",
+      "inn": "Изотретиноин"
+    }
   },
   {
     "id": "sargramostim",
@@ -3524,7 +4517,10 @@
         "#card/c092",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "aldesleukin",
@@ -3547,7 +4543,10 @@
         "#card/c092",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "ropeginterferon-alfa-2b",
@@ -3570,7 +4569,10 @@
         "#card/c109",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "folic-acid",
@@ -3593,7 +4595,13 @@
         "#card/c001/IV",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Фолиевая кислота",
+      "number": "ЛП-№(002382)-(ГП-RU)",
+      "inn": "Фолиевая кислота"
+    }
   },
   {
     "id": "cyanocobalamin",
@@ -3616,7 +4624,13 @@
         "#card/c001/IV",
         "Клиническая карточка ОнкоАтласа"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "В12 Анкерманн®",
+      "number": "ЛП-№(000075)-(РГ-RU)",
+      "inn": "Цианокобаламин"
+    }
   },
   {
     "id": "vandetanib",
@@ -3639,7 +4653,13 @@
         "#card/c021",
         "Медуллярный рак щитовидной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Капрелса",
+      "number": "ЛП-№(001555)-(РГ-RU)",
+      "inn": "Вандетаниб"
+    }
   },
   {
     "id": "crizotinib",
@@ -3662,7 +4682,13 @@
         "#card/c001",
         "Аденокарцинома лёгкого"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Ксалкори®",
+      "number": "ЛП-№(002125)-(РГ-RU)",
+      "inn": "Кризотиниб"
+    }
   },
   {
     "id": "imetelstat",
@@ -3685,7 +4711,10 @@
         "#card/c108",
         "Миелодиспластические новообразования (МДС)"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "luspatercept",
@@ -3708,7 +4737,13 @@
         "#card/c108",
         "Миелодиспластические новообразования (МДС)"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Реблозил®",
+      "number": "ЛП-№(013396)-(РГ-RU)",
+      "inn": "Луспатерцепт"
+    }
   },
   {
     "id": "tisagenlecleucel",
@@ -3747,7 +4782,13 @@
         "./learning-library.html#topic-5",
         "Иммунотерапия · CAR-T"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Кимрая",
+      "number": "ЛП-№(002162)-(РГ-RU)",
+      "inn": "Тисагенлеклейцел"
+    }
   },
   {
     "id": "idecabtagene-vicleucel",
@@ -3774,7 +4815,10 @@
         "./learning-library.html#topic-5",
         "Иммунотерапия · CAR-T"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "denosumab",
@@ -3801,7 +4845,13 @@
         "#card/c029",
         "Множественная миелома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Эксджива®",
+      "number": "ЛП-№(001344)-(РГ-RU)",
+      "inn": "Деносумаб"
+    }
   },
   {
     "id": "posaconazole",
@@ -3818,7 +4868,13 @@
     "safety": "Контроль трансаминаз, билирубина, калия и АД, оценка прорывной инфекции. При нарушении всасывания оценить концентрацию препарата.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b073b082-7b57-4423-8c06-4fd4263d6f84",
     "product": "Noxafil · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Позаконазол",
+      "number": "ЛП-№(003145)-(РГ-RU)",
+      "inn": "Позаконазол"
+    }
   },
   {
     "id": "calcitonin-salmon",
@@ -3847,7 +4903,10 @@
         "Endocrine Society · гиперкальциемия при ЗНО",
         "https://www.endocrine.org/clinical-practice-guidelines/hypercalcemia"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "epinephrine",
@@ -3876,7 +4935,13 @@
         "Resuscitation Council UK · анафилаксия",
         "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Адреналин-СОЛОфарм",
+      "number": "ЛП-№(001052)-(РГ-RU)",
+      "inn": "Эпинефрин"
+    }
   },
   {
     "id": "tocilizumab",
@@ -3903,7 +4968,13 @@
         "#card/c029",
         "Множественная миелома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Актемра®",
+      "number": "ЛП-№(004451)-(РГ-RU)",
+      "inn": "Тоцилизумаб"
+    }
   },
   {
     "id": "allopurinol",
@@ -3930,7 +5001,13 @@
         "#card/c027",
         "Диффузная B-крупноклеточная лимфома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Милурит®",
+      "number": "ЛП-№(000082)-(РГ-RU)",
+      "inn": "Аллопуринол"
+    }
   },
   {
     "id": "paracetamol",
@@ -3947,7 +5024,13 @@
     "safety": "Учитывать суммарную дозу за скользящие 24 часа. При подозрении на передозировку требуется срочная токсикологическая оценка даже при отсутствии симптомов.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=464e404a-1957-44a2-a53a-f2a9d3c15bde",
     "product": "Acetaminophen Injection · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Парацетамол",
+      "number": "ЛП-№(000817)-(РГ-RU)",
+      "inn": "Парацетамол"
+    }
   },
   {
     "id": "tazemetostat",
@@ -3980,7 +5063,10 @@
         "#card/c028/III",
         "Фолликулярная лимфома · регуляторное предупреждение"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "abemaciclib",
@@ -3997,7 +5083,13 @@
     "safety": "ОАК, АЛТ, АСТ, диарея, признаки ВТЭ и пневмонита.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=be4bc0de-0fdc-4d46-8d25-be43c79e6a06",
     "product": "Verzenio (abemaciclib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Зенлистик™",
+      "number": "ЛП-№(010449)-(РГ-RU)",
+      "inn": "Абемациклиб"
+    }
   },
   {
     "id": "palbociclib",
@@ -4014,7 +5106,13 @@
     "safety": "ОАК перед циклами и в день 15 первых двух циклов. Лихорадка требует срочной оценки.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e0e6412f-50b4-4fd4-9364-62818d121a07",
     "product": "Ibrance (palbociclib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Итулси",
+      "number": "ЛП-№(000570)-(РГ-RU)",
+      "inn": "Палбоциклиб"
+    }
   },
   {
     "id": "capivasertib",
@@ -4031,7 +5129,13 @@
     "safety": "Гликемия, диарея, сыпь и гидратация.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d698c106-2322-401e-b738-cbd83c843ecf",
     "product": "Truqap (capivasertib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Акдайна®",
+      "number": "ЛП-№(006295)-(РГ-RU)",
+      "inn": "Капивасертиб"
+    }
   },
   {
     "id": "inavolisib",
@@ -4048,7 +5152,13 @@
     "safety": "Глюкоза натощак, HbA1c, стоматит, диарея и ОАК.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5de59f5b-e5db-410f-b692-658686ef4107",
     "product": "Itovebi (inavolisib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Итовеби®",
+      "number": "ЛП-№(013035)-(РГ-RU)",
+      "inn": "Инаволисиб"
+    }
   },
   {
     "id": "trastuzumab-emtansine",
@@ -4065,7 +5175,13 @@
     "safety": "Тромбоциты, АСТ, АЛТ и билирубин перед введениями, ФВЛЖ до и во время терапии.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23f3c1f4-0fc8-4804-a9e3-04cf25dd302e",
     "product": "Kadcyla (trastuzumab emtansine) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Кадсила®",
+      "number": "ЛП-№(000832)-(РГ-RU)",
+      "inn": "Трастузумаб эмтанзин"
+    }
   },
   {
     "id": "sacituzumab-govitecan",
@@ -4082,7 +5198,10 @@
     "safety": "ОАК, диарея и обезвоживание. При сниженной активности UGT1A1 выше риск тяжёлой нейтропении.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=57a597d2-03f0-472e-b148-016d7169169d",
     "product": "Trodelvy (sacituzumab govitecan) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "datopotamab-deruxtecan",
@@ -4099,7 +5218,13 @@
     "safety": "Профилактика стоматита стероидным ополаскивателем, увлажнение глаз, офтальмологический контроль и оценка одышки.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2950227c-6230-4ca4-a135-46e44d9424a0",
     "product": "Datroway (datopotamab deruxtecan) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Датровэй®",
+      "number": "ЛП-№(008970)-(РГ-RU)",
+      "inn": "Датопотамаб дерукстекан"
+    }
   },
   {
     "id": "tucatinib",
@@ -4122,7 +5247,10 @@
         "FDA · MOUNTAINEER",
         "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-tucatinib-trastuzumab-colorectal-cancer"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "neratinib",
@@ -4139,7 +5267,10 @@
     "safety": "Стул, гидратация, билирубин и трансаминазы. При старте с полной дозы профилактика лоперамидом по инструкции.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1e41dcf-e82a-47c2-a0ad-6c6eef621834",
     "product": "Nerlynx (neratinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "lapatinib",
@@ -4156,7 +5287,13 @@
     "safety": "ФВЛЖ, QT, диарея, печёночные показатели каждые 4–6 недель.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eee37f88-ec6a-4c30-b8aa-e2c71f93088c",
     "product": "Tykerb (lapatinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Тайверб®",
+      "number": "ЛП-№(000688)-(РГ-RU)",
+      "inn": "Лапатиниб"
+    }
   },
   {
     "id": "margetuximab",
@@ -4179,7 +5316,10 @@
         "#card/c004",
         "Рак молочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "talazoparib",
@@ -4196,7 +5336,13 @@
     "safety": "ОАК ежемесячно. При длительной цитопении исключить МДС и ОМЛ.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13839d4f-6acf-4ffb-a128-79df59319273",
     "product": "Talzenna (talazoparib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Талценна®",
+      "number": "ЛП-№(000625)-(РГ-RU)",
+      "inn": "Талазопариб"
+    }
   },
   {
     "id": "niraparib",
@@ -4213,7 +5359,13 @@
     "safety": "ОАК еженедельно первый месяц, ежемесячно следующие 11 месяцев. Контроль АД и пульса.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b7f675e2-159c-490c-b6f4-3f16d9492b7d",
     "product": "Zejula (niraparib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Зеюла",
+      "number": "ЛП-№(002327)-(РГ-RU)",
+      "inn": "Нирапариб"
+    }
   },
   {
     "id": "rucaparib",
@@ -4230,7 +5382,10 @@
     "safety": "ОАК ежемесячно, функция печени, фотозащита и оценка признаков МДС.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0295d202-1cfe-7659-e063-6294a90a476e",
     "product": "Rubraca (rucaparib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "mirvetuximab-soravtansine",
@@ -4247,7 +5402,13 @@
     "safety": "Щелевая лампа и острота зрения до старта, через цикл первые 8 циклов. Стероидные и увлажняющие капли по схеме.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c424b5-6ccd-48ab-9e88-1986451120e2",
     "product": "Elahere (mirvetuximab soravtansine) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Элахейра",
+      "number": "ЛП-№(015890)-(РГ-RU)",
+      "inn": "Мирветуксимаб соравтансин"
+    }
   },
   {
     "id": "avutometinib-defactinib",
@@ -4264,7 +5425,10 @@
     "safety": "КФК, трансаминазы, билирубин, офтальмологический контроль, профилактика кожной токсичности.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=65889527-1406-45df-8a85-e2690dcf427d",
     "product": "Avmapki (avutometinib defactinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "belzutifan",
@@ -4281,7 +5445,10 @@
     "safety": "Гемоглобин и сатурация исходно и в динамике.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13e15ee0-d679-4fa9-9430-e2e2170474da",
     "product": "Welireg (belzutifan) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "tivozanib",
@@ -4298,7 +5465,10 @@
     "safety": "АД через 2 недели, затем не реже раза в месяц, белок мочи, ТТГ, кровотечения.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de77155c-ecf2-4f15-9758-21d271449d83",
     "product": "Fotivda (tivozanib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "pazopanib",
@@ -4315,7 +5485,13 @@
     "safety": "Печёночные пробы исходно, на неделях 3, 5, 7, 9, месяцах 3 и 4, затем регулярно. АД и протеинурия.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eeaaaf38-fb86-4d9f-a19d-0f61daac2fd7",
     "product": "Votrient (pazopanib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Пазопаниб-Фарм-Синтез",
+      "number": "ЛП-№(003991)-(РГ-RU)",
+      "inn": "Пазопаниб"
+    }
   },
   {
     "id": "temsirolimus",
@@ -4332,7 +5508,10 @@
     "safety": "ОАК, гликемия, липиды, инфекции, пневмонит и реакции на инфузию.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=95b7dc92-2180-42f1-8699-3c28f609e674",
     "product": "Torisel (temsirolimus) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "fruquintinib",
@@ -4349,7 +5528,10 @@
     "safety": "АД еженедельно первый месяц, протеинурия, функция печени, ладонно-подошвенная реакция.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=186d786e-dc8a-45f2-b5e1-01ac0201879f",
     "product": "Fruzaqla (fruquintinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "ramucirumab",
@@ -4366,7 +5548,13 @@
     "safety": "АД, протеинурия, заживление ран. При перфорации ЖКТ или тяжёлом кровотечении отменить.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6080942-dee6-423e-b688-1272c2ae90d4",
     "product": "Cyramza (ramucirumab) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Цирамза®",
+      "number": "ЛП-№(012358)-(РГ-RU)",
+      "inn": "Рамуцирумаб"
+    }
   },
   {
     "id": "panitumumab",
@@ -4383,7 +5571,13 @@
     "safety": "Магний, кальций и калий во время и до 8 недель после курса. Кожа, глаза, лёгочные симптомы.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e0fa4bca-f245-4d92-ae29-b0c630a315c2",
     "product": "Vectibix (panitumumab) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Вектибикс®",
+      "number": "ЛП-№(008407)-(РГ-RU)",
+      "inn": "Панитумумаб"
+    }
   },
   {
     "id": "ziv-aflibercept",
@@ -4406,7 +5600,13 @@
         "#card/c005",
         "Колоректальная аденокарцинома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Залтрап®",
+      "number": "ЛП-№(000091)-(РГ-RU)",
+      "inn": "Афлиберцепт"
+    }
   },
   {
     "id": "pemigatinib",
@@ -4423,7 +5623,13 @@
     "safety": "Фосфат, офтальмологическое обследование с ОКТ до лечения, каждые 2 месяца первые 6 месяцев, затем каждые 3 месяца.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9e1f2222-1d89-4e63-989c-ccebe2ab1eb4",
     "product": "Pemazyre (pemigatinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Офезумир™",
+      "number": "ЛП-№(010603)-(РГ-RU)",
+      "inn": "Пемигатиниб"
+    }
   },
   {
     "id": "futibatinib",
@@ -4440,7 +5646,10 @@
     "safety": "Фосфат, кожа и ногти. ОКТ сетчатки до старта, каждые 2 месяца первые полгода, затем каждые 3 месяца.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b1332a1-0581-4707-9bf6-1eccfa39bef4",
     "product": "Lytgobi (futibatinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "zanidatamab",
@@ -4457,7 +5666,10 @@
     "safety": "ФВЛЖ, диарея, водно-электролитный баланс и инфузионные реакции.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ae5d9425-fae5-4541-a158-150998343348",
     "product": "Ziihera (zanidatamab) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "brigatinib",
@@ -4474,7 +5686,10 @@
     "safety": "АД, пульс, КФК, липаза, амилаза, гликемия и функция печени.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fe9ff20-d402-41f3-bc1e-7002ea7007db",
     "product": "Alunbrig (brigatinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "dacomitinib",
@@ -4491,7 +5706,10 @@
     "safety": "Диарея, гидратация, кожная токсичность и респираторные жалобы.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ab27d2f-e385-4e9c-b324-fa69c10b855a",
     "product": "Vizimpro (dacomitinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "afatinib",
@@ -4508,7 +5726,13 @@
     "safety": "Стул, функция почек, кожа, кератит и пневмонит.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fd638e5e-8032-e7ca-0179-95e96ab5d387",
     "product": "Gilotrif (afatinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Гиотриф®",
+      "number": "ЛП-№(000555)-(РГ-RU)",
+      "inn": "Афатиниб"
+    }
   },
   {
     "id": "tislelizumab",
@@ -4525,7 +5749,10 @@
     "safety": "Печёночные показатели, креатинин, функция щитовидной железы, диарея и одышка.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=08ef1e3e-496f-4b0b-94ee-fbba3cc1985a",
     "product": "Tevimbra (tislelizumab) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "taletrectinib",
@@ -4542,7 +5769,10 @@
     "safety": "АЛТ, АСТ, билирубин, КФК, мочевая кислота и ЭКГ.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51ac8e52-3269-4102-8dc8-dba22d82128c",
     "product": "Ibtrozi (taletrectinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "sunvozertinib",
@@ -4559,7 +5789,10 @@
     "safety": "Диарея, стоматит, кератит, кожные и лёгочные реакции.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=349fa84e-1fdb-4976-b1bb-689b80eac8ad",
     "product": "Zegfrovy (sunvozertinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "zongertinib",
@@ -4576,7 +5809,10 @@
     "safety": "Печёночные пробы, ФВЛЖ, кашель и одышка.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3fabf12-354e-4e5c-b5de-20fdb579b783",
     "product": "Hernexeos (zongertinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "sevabertinib",
@@ -4593,7 +5829,10 @@
     "safety": "Диарея, печёночные показатели, глазные симптомы и электролиты.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d7a11334-6e7a-445b-9a16-bdcd9acbe61f",
     "product": "Hyrnuo (sevabertinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "binimetinib",
@@ -4610,7 +5849,13 @@
     "safety": "ФВЛЖ исходно, через месяц и каждые 2–3 месяца. КФК, креатинин, зрение и функция печени.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6c3408ac-d401-4925-8a03-26591afbc240",
     "product": "Mektovi (binimetinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Мектови",
+      "number": "ЛП-№(001353)-(РГ-RU)",
+      "inn": "Биниметиниб"
+    }
   },
   {
     "id": "cobimetinib",
@@ -4627,7 +5872,13 @@
     "safety": "ФВЛЖ, осмотр кожи, КФК, креатинин, функция печени, зрение и фотозащита.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c387579e-cee0-4334-bd1e-73f93ac1bde6",
     "product": "Cotellic (cobimetinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Котеллик®",
+      "number": "ЛП-№(000141)-(РГ-RU)",
+      "inn": "Кобиметиниб"
+    }
   },
   {
     "id": "gilteritinib",
@@ -4644,7 +5895,13 @@
     "safety": "При подозрении на синдром дифференцировки немедленно начать системные ГКС и гемодинамический мониторинг. Контроль ОАК, электролитов и функции печени.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5ff59aa-9c0d-49a8-9053-1f179b482383",
     "product": "Xospata (gilteritinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Ксоспата",
+      "number": "ЛП-№(004240)-(РГ-RU)",
+      "inn": "Гилтеритиниб"
+    }
   },
   {
     "id": "enasidenib",
@@ -4661,7 +5918,10 @@
     "safety": "При подозрении на синдром дифференцировки немедленно начать системные ГКС и гемодинамический мониторинг. Контроль ОАК, электролитов и функции печени.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a5b4cdf0-3fa8-4c6c-80f6-8d8a00e3a5b6",
     "product": "Idhifa (enasidenib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "olutasidenib",
@@ -4678,7 +5938,10 @@
     "safety": "При подозрении на синдром дифференцировки немедленно начать системные ГКС и гемодинамический мониторинг. Контроль ОАК, электролитов и функции печени.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4a0c7c8b-b95f-455d-9600-b7351e4397fe",
     "product": "Rezlidhia (olutasidenib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "revumenib",
@@ -4695,7 +5958,10 @@
     "safety": "При подозрении на синдром дифференцировки немедленно начать системные ГКС и гемодинамический мониторинг. Контроль ОАК, электролитов и функции печени.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6eb3cdbc-0e74-477d-82d6-3bb172d3f63f",
     "product": "Revuforj (revumenib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "ziftomenib",
@@ -4712,7 +5978,10 @@
     "safety": "При подозрении на синдром дифференцировки немедленно начать системные ГКС и гемодинамический мониторинг. Контроль ОАК, электролитов и функции печени.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b650f696-3391-4274-8b55-a5f5e9d04769",
     "product": "Komzifti (ziftomenib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "gemtuzumab-ozogamicin",
@@ -4729,7 +5998,13 @@
     "safety": "ОАК, печёночные показатели, масса тела, гепатомегалия, асцит, кровотечения и лизис опухоли.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=32fd2bb2-1cfa-4250-feb8-d7956c794e05",
     "product": "Mylotarg (gemtuzumab ozogamicin) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Милотарг®",
+      "number": "ЛП-№(008765)-(РГ-RU)",
+      "inn": "Гемтузумаб озогамицин"
+    }
   },
   {
     "id": "zanubrutinib",
@@ -4746,7 +6021,13 @@
     "safety": "ОАК, инфекции, кровоточивость, аритмии и печёночные показатели.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e08fe23-d70e-424c-bc51-1222e320f902",
     "product": "Brukinsa (zanubrutinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "БРУКИНЗА®",
+      "number": "ЛП-№(012525)-(РГ-RU)",
+      "inn": "Занубрутиниб"
+    }
   },
   {
     "id": "ibrutinib",
@@ -4763,7 +6044,13 @@
     "safety": "АД, пульс, ОАК ежемесячно, инфекции, кровотечения и сердечная недостаточность.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0dfd0279-ff17-4ea9-89be-9803c71bab44",
     "product": "Imbruvica (ibrutinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Ибрутиниб-Промомед",
+      "number": "ЛП-№(005375)-(РГ-RU)",
+      "inn": "Ибрутиниб"
+    }
   },
   {
     "id": "pirtobrutinib",
@@ -4780,7 +6067,10 @@
     "safety": "ОАК, инфекции, аритмии, кровотечения и состояние печени.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bd551845-0878-49a4-860f-839b83f6b801",
     "product": "Jaypirca (pirtobrutinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "tafasitamab",
@@ -4803,7 +6093,13 @@
         "#card/c027",
         "Диффузная B-крупноклеточная лимфома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Минджуви®",
+      "number": "ЛП-№(015103)-(РГ-RU)",
+      "inn": "Тафаситамаб"
+    }
   },
   {
     "id": "loncastuximab-tesirine",
@@ -4826,7 +6122,10 @@
         "#card/c027",
         "Диффузная B-крупноклеточная лимфома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "mosunetuzumab",
@@ -4849,7 +6148,13 @@
         "#card/c028",
         "Фолликулярная лимфома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Лансумио®",
+      "number": "ЛП-№(003673)-(РГ-RU)",
+      "inn": "Мосунетузумаб"
+    }
   },
   {
     "id": "axicabtagene-ciloleucel",
@@ -4872,7 +6177,10 @@
         "#card/c027",
         "Диффузная B-крупноклеточная лимфома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "brexucabtagene-autoleucel",
@@ -4895,7 +6203,10 @@
         "#card/c056",
         "Мантийноклеточная лимфома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "lisocabtagene-maraleucel",
@@ -4918,7 +6229,10 @@
         "#card/c027",
         "Диффузная B-крупноклеточная лимфома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "ciltacabtagene-autoleucel",
@@ -4941,7 +6255,10 @@
         "#card/c029",
         "Множественная миелома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "obecabtagene-autoleucel",
@@ -4964,7 +6281,10 @@
         "#card/c050",
         "Острый лимфобластный лейкоз у взрослых (ОЛЛ)"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "belantamab-mafodotin",
@@ -4987,7 +6307,10 @@
         "#card/c029",
         "Множественная миелома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "elranatamab",
@@ -5004,7 +6327,13 @@
     "safety": "Премедикация при эскалации, готовность к терапии CRS и ICANS, контроль ОАК и инфекций. Стационар 48 ч после первой и 24 ч после второй ступени.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aa044060-5b4b-4692-bf0f-9a50e140b10e",
     "product": "Elrexfio (elranatamab) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Илрекси",
+      "number": "ЛП-№(015682)-(РГ-RU)",
+      "inn": "Элранатамаб"
+    }
   },
   {
     "id": "talquetamab",
@@ -5021,7 +6350,13 @@
     "safety": "Контроль CRS, ICANS, инфекций, массы тела, нарушения вкуса, состояния рта, кожи и ногтей. Премедикация и наблюдение при эскалации обязательны. Госпитализация на 48 ч после каждой дозы стартовой схемы, включая первую полную дозу.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9001355e-003d-4d4e-b4ce-337e0fd14952",
     "product": "Talvey (talquetamab) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Тэлви",
+      "number": "ЛП-№(015497)-(РГ-RU)",
+      "inn": "Талкветамаб"
+    }
   },
   {
     "id": "linvoseltamab",
@@ -5038,7 +6373,10 @@
     "safety": "Премедикация при эскалации, готовность к терапии CRS и ICANS, контроль ОАК и инфекций. Госпитализация на 24 ч после каждой из первых двух ступеней.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9fd0739-1b3f-4b8b-824a-1f0a902384d3",
     "product": "Lynozyfic (linvoseltamab) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "elotuzumab",
@@ -5061,7 +6399,13 @@
         "#card/c029",
         "Множественная миелома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Эмплисити®",
+      "number": "ЛП-№(000275)-(РГ-RU)",
+      "inn": "Элотузумаб"
+    }
   },
   {
     "id": "isatuximab",
@@ -5084,7 +6428,13 @@
         "#card/c029",
         "Множественная миелома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Сарклиза®",
+      "number": "ЛП-№(001362)-(РГ-RU)",
+      "inn": "Изатуксимаб"
+    }
   },
   {
     "id": "carfilzomib",
@@ -5107,7 +6457,13 @@
         "#card/c029",
         "Множественная миелома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Карфилзомиб-Промомед",
+      "number": "ЛП-№(002910)-(РГ-RU)",
+      "inn": "Карфилзомиб"
+    }
   },
   {
     "id": "ixazomib",
@@ -5130,7 +6486,13 @@
         "#card/c029",
         "Множественная миелома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Нинларо®",
+      "number": "ЛП-№(000559)-(РГ-RU)",
+      "inn": "Иксазомиб"
+    }
   },
   {
     "id": "pomalidomide",
@@ -5153,7 +6515,13 @@
         "#card/c029",
         "Множественная миелома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Иматанго®",
+      "number": "ЛП-№(000399)-(РГ-RU)",
+      "inn": "Помалидомид"
+    }
   },
   {
     "id": "selinexor",
@@ -5176,7 +6544,13 @@
         "#card/c029",
         "Множественная миелома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Нексповио",
+      "number": "ЛП-№(010607)-(РГ-RU)",
+      "inn": "Селинексор"
+    }
   },
   {
     "id": "fedratinib",
@@ -5193,7 +6567,13 @@
     "safety": "Тиамин, питание, неврологический статус, ОАК, липаза, амилаза, печёночные показатели.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0f55a2a-4e0c-4cba-8571-03e1424486d7",
     "product": "Inrebic (fedratinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Инребик®",
+      "number": "ЛП-№(002546)-(РГ-RU)",
+      "inn": "Федратиниб"
+    }
   },
   {
     "id": "momelotinib",
@@ -5210,7 +6590,10 @@
     "safety": "ОАК, инфекции, признаки кровотечения, АЛТ, АСТ и билирубин.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4a672fd1-eb7b-4aa9-9b23-845e4b5dc400",
     "product": "Ojjaara (momelotinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "pacritinib",
@@ -5227,7 +6610,10 @@
     "safety": "ЭКГ, ОАК, коагулограмма, диарея, геморрагические осложнения.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4b5ab444-0e1a-4984-99db-76ad11a298ee",
     "product": "Vonjo (pacritinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "belinostat",
@@ -5244,7 +6630,10 @@
     "safety": "Еженедельно ОАК, печёночные показатели перед циклами, инфекции и лизис опухоли.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2e8ef36b-71fa-4492-a16f-577d5f7d111d",
     "product": "Beleodaq (belinostat) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "naxitamab",
@@ -5261,7 +6650,10 @@
     "safety": "АД, боль, бронхоспазм, гипотензия, неврологический статус. Наблюдать минимум 2 часа после инфузии.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0f5ee96-369f-4cb9-a783-3bfa70fe8f90",
     "product": "Danyelza (naxitamab) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "lutetium-177-vipivotide-tetraxetan",
@@ -5278,7 +6670,13 @@
     "safety": "ОАК, функция почек, гидратация и частое мочеиспускание. Соблюдать предписания радиационной безопасности.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fb973a8d-7fea-4a7a-963f-2a8e67a46e55",
     "product": "Pluvicto (lutetium 177 vipivotide tetraxetan) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Плувикто",
+      "number": "ЛП-№(017283)-(РГ-RU)",
+      "inn": "Лютеция (177Lu) випивотид тетраксетан"
+    }
   },
   {
     "id": "radium-223-dichloride",
@@ -5295,7 +6693,13 @@
     "safety": "ОАК до каждой дозы, риск переломов, костная защита и радиационная безопасность.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a398400e-bd31-41a9-9696-4f7c06569ede",
     "product": "Xofigo (radium 223 dichloride) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Радия хлорид, 223Ra",
+      "number": "ЛП-№(004981)-(РГ-RU)",
+      "inn": "Радия хлорид (223Ra)"
+    }
   },
   {
     "id": "nogapendekin-alfa-inbakicept",
@@ -5318,7 +6722,10 @@
         "#card/c012",
         "Уротелиальный рак мочевого пузыря"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "nadofaragene-firadenovec",
@@ -5341,7 +6748,10 @@
         "#card/c012",
         "Уротелиальный рак мочевого пузыря"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "decitabine-cedazuridine",
@@ -5358,7 +6768,10 @@
     "safety": "ОАК, инфекции, кровотечения, печёночные показатели и функция почек.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91a0f80b-f865-4d06-a40d-4d148d99ee71",
     "product": "Inqovi (decitabine cedazuridine) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "asparaginase-erwinia-recombinant",
@@ -5381,7 +6794,10 @@
         "#card/c107",
         "Острый лимфобластный лейкоз у детей"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "calaspargase-pegol",
@@ -5404,7 +6820,10 @@
         "#card/c107",
         "Острый лимфобластный лейкоз у детей"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "telisotuzumab-vedotin",
@@ -5421,7 +6840,10 @@
     "safety": "Периферическая нейропатия, лёгочные симптомы, роговица и инфузионные реакции.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bc04f980-3957-4e35-ab81-8ec2ffe87215",
     "product": "Emrelis (telisotuzumab vedotin) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "eflapegrastim",
@@ -5444,7 +6866,10 @@
         "#card/c004",
         "Рак молочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "trilaciclib",
@@ -5467,7 +6892,10 @@
         "#card/c003",
         "Мелкоклеточный рак лёгкого"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "tirabrutinib",
@@ -5484,7 +6912,10 @@
     "safety": "ОАК, кровотечения, оппортунистические инфекции. При высоком риске рассмотреть профилактику.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=619b658a-c202-48d7-9b4c-0c0891e52cca",
     "product": "Velexbru (tirabrutinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "neladalkib",
@@ -5501,7 +6932,10 @@
     "safety": "АЛТ, АСТ и билирубин исходно и каждые 2 недели первые 2 месяца, далее регулярно. Контроль зрения.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cbfdd79a-13c5-42f4-b8a2-4586f5b32c7b",
     "product": "Nelkarmi (neladalkib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "lirafugratinib",
@@ -5518,7 +6952,10 @@
     "safety": "Зрение, слизистая рта, кожа ладоней и стоп, ногти.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c68ab3d3-c6ef-4a73-8021-d80aa1be22a9",
     "product": "Lyrfigtu (lirafugratinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "daraxonrasib",
@@ -5535,7 +6972,10 @@
     "safety": "Начать профилактику кожных реакций по инструкции. Контроль слизистых и гидратации.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13a65923-d072-4dac-8620-8eabbf8c3641",
     "product": "Rasonque (daraxonrasib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "iberdomide",
@@ -5558,7 +6998,10 @@
         "#card/c029",
         "Множественная миелома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "zidesamtinib",
@@ -5575,7 +7018,10 @@
     "safety": "Исходно и в динамике контролировать амилазу и липазу, печёночные пробы.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3760e421-b523-4d9b-e063-6394a90ab94b",
     "product": "Jideytro (zidesamtinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "gedatolisib",
@@ -5598,7 +7044,10 @@
         "#card/c004",
         "Рак молочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "sonrotoclax",
@@ -5615,7 +7064,10 @@
     "safety": "Калий, фосфор, кальций, мочевая кислота, креатинин и ОАК. При высоком риске стационарное наблюдение.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ff684558-e9cb-46de-a8bf-f4d79093df7a",
     "product": "Beqalzi (sonrotoclax) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "zenocutuzumab",
@@ -5632,7 +7084,10 @@
     "safety": "Инфузионные реакции, ФВЛЖ и новые лёгочные симптомы.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a33e782-fc75-4dba-b77c-a44536ac13a5",
     "product": "Bizengri (zenocutuzumab) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "vepdegestrant",
@@ -5649,7 +7104,10 @@
     "safety": "Контроль ЭКГ и электролитов в динамике.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=484e21ba-8fe1-4c6d-b923-8ba4cf5b2f20",
     "product": "Veppanu (vepdegestrant) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "relacorilant",
@@ -5666,7 +7124,10 @@
     "safety": "Исключать надпочечниковую недостаточность и инфекцию, оценивать нейропатию.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6fcebfb5-19d6-4f63-b852-999d68a13729",
     "product": "Lifyorli (relacorilant) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "axatilimab",
@@ -5689,7 +7150,10 @@
         "#card/c030",
         "Острый миелоидный лейкоз"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "penpulimab",
@@ -5706,7 +7170,10 @@
     "safety": "Печёночные показатели, креатинин, функция щитовидной железы, диарея и одышка.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=830004e8-31af-4cc6-ab16-e870cab1c5ca",
     "product": "Penpulimab (penpulimab) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "defibrotide",
@@ -5729,7 +7196,10 @@
         "#card/c030",
         "Острый миелоидный лейкоз"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "plerixafor",
@@ -5752,7 +7222,13 @@
         "#card/c029",
         "Множественная миелома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Плериксафор Дж",
+      "number": "ЛП-№(008566)-(РГ-RU)",
+      "inn": "Плериксафор"
+    }
   },
   {
     "id": "motixafortide",
@@ -5775,7 +7251,10 @@
         "#card/c029",
         "Множественная миелома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "palifermin",
@@ -5798,7 +7277,10 @@
         "#card/c027",
         "Диффузная B-крупноклеточная лимфома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "palonosetron",
@@ -5821,7 +7303,13 @@
         "#card/c004",
         "Рак молочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Оницит®",
+      "number": "ЛП-№(007845)-(РГ-RU)",
+      "inn": "Палоносетрон"
+    }
   },
   {
     "id": "fosaprepitant",
@@ -5844,7 +7332,13 @@
         "#card/c001",
         "Аденокарцинома лёгкого"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Фосапрепитант",
+      "number": "ЛП-№(000977)-(РГ-RU)",
+      "inn": "Фосапрепитант"
+    }
   },
   {
     "id": "belumosudil",
@@ -5867,7 +7361,13 @@
         "#card/c030",
         "Острый миелоидный лейкоз"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Резтирег",
+      "number": "ЛП-№(009274)-(РГ-RU)",
+      "inn": "Белумосудил"
+    }
   },
   {
     "id": "letermovir",
@@ -5890,7 +7390,10 @@
         "#card/c030",
         "Острый миелоидный лейкоз"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "epoetin-alfa",
@@ -5913,7 +7416,13 @@
         "#card/c004",
         "Рак молочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Эральфон®",
+      "number": "ЛП-№(008377)-(РГ-RU)",
+      "inn": "Эпоэтин альфа"
+    }
   },
   {
     "id": "erlotinib",
@@ -5930,7 +7439,13 @@
     "safety": "Сыпь, диарея, функция печени, обезвоживание и поражение роговицы.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a3b2d622-b4d5-4819-862b-f8fd3adcec6f",
     "product": "Erlotinib (erlotinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Эрлатера",
+      "number": "ЛП-№(002188)-(РГ-RU)",
+      "inn": "Эрлотиниб"
+    }
   },
   {
     "id": "dordaviprone",
@@ -5953,7 +7468,10 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "sonidegib",
@@ -5970,7 +7488,13 @@
     "safety": "Мышечная боль, КФК и почечная функция, строгая профилактика беременности из-за эмбриотоксичности.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=028312dc-d155-4fd5-8abd-6bb9f011d3cc",
     "product": "Odomzo (sonidegib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "match",
+      "trade": "Одомзо",
+      "number": "ЛП-№(006795)-(РГ-RU)",
+      "inn": "Сонидегиб"
+    }
   },
   {
     "id": "tovorafenib",
@@ -5993,7 +7517,10 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "mogamulizumab",
@@ -6016,7 +7543,10 @@
         "./learning-library.html#topic-5",
         "Иммунотерапия"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "romidepsin",
@@ -6039,7 +7569,10 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "vorinostat",
@@ -6062,7 +7595,13 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Золинза®",
+      "number": "ЛП-№(002671)-(РГ-RU)",
+      "inn": "Вориностат"
+    }
   },
   {
     "id": "tagraxofusp",
@@ -6085,7 +7624,10 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "bexarotene",
@@ -6108,7 +7650,10 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "pivekimab-sunirine",
@@ -6131,7 +7676,10 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "lazertinib",
@@ -6154,7 +7702,10 @@
         "#card/c001",
         "Аденокарцинома лёгкого"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "ensartinib",
@@ -6171,7 +7722,10 @@
     "safety": "АЛТ, АСТ, билирубин, сыпь и признаки пневмонита.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=1e1b2f79-678a-472a-b924-66909c8a4b2e",
     "product": "Ensacove (ensartinib) · DailyMed, США",
-    "checkedOn": "2026-12-15"
+    "checkedOn": "2026-12-15",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "bezuclastinib",
@@ -6188,7 +7742,10 @@
     "safety": "При гепатотоксичности перерыв по степени; исключить беременность, обеспечить эффективную негормональную контрацепцию.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5c4298b3-7bf5-41c9-b595-4c01c7e9252b",
     "product": "Ekitna · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "giredestrant",
@@ -6205,7 +7762,10 @@
     "safety": "В пре- и перименопаузе и у мужчин дополнительно требуется агонист ГнРГ.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2ff7bdd3-dd8b-43e5-b249-15b5483e4658",
     "product": "Wilserdly · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "camizestrant",
@@ -6222,7 +7782,13 @@
     "safety": "ЭКГ исходно и еженедельно первые 2 недели, контроль ЧСС, QTc и ОАК.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c54223d3-f3c7-4186-afa0-429d84805826",
     "product": "Etcamah · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "match",
+      "trade": "ИТКАМА",
+      "number": "ЛП-№(016033)-(РГ-RU)",
+      "inn": "Камизестрант"
+    }
   },
   {
     "id": "nirogacestat",
@@ -6245,7 +7811,10 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "vimseltinib",
@@ -6268,7 +7837,10 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "pimicotinib",
@@ -6291,7 +7863,10 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "pexidartinib",
@@ -6314,7 +7889,10 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "selumetinib",
@@ -6337,7 +7915,13 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Коселуго®",
+      "number": "ЛП-№(005053)-(РГ-RU)",
+      "inn": "Селуметиниб"
+    }
   },
   {
     "id": "mirdametinib",
@@ -6360,7 +7944,10 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "glasdegib",
@@ -6377,7 +7964,10 @@
     "safety": "При QTc >500 мс приостановить.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=204a6f7e-c9a4-472b-abd2-9527bda64d17",
     "product": "Daurismo · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "duvelisib",
@@ -6394,7 +7984,10 @@
     "safety": "Следить за ЦМВ, колитом, инфекциями, пневмонитом и ОАК.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e3c5ac56-e1f6-473a-bc73-687836534780",
     "product": "Copiktra · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "idelalisib",
@@ -6417,7 +8010,10 @@
         "#card/c046",
         "Хронический лимфолейкоз / лимфома из малых лимфоцитов (ХЛЛ/ЛМЛ)"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "denileukin-diftitox-cxdl",
@@ -6440,7 +8036,10 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "mechlorethamine",
@@ -6463,7 +8062,13 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Хлорметин Ледага®",
+      "number": "ЛП-№(005427)-(РГ-RU)",
+      "inn": "Хлорметин"
+    }
   },
   {
     "id": "alitretinoin",
@@ -6480,7 +8085,10 @@
     "safety": "Контролировать раздражение кожи.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49c16717-7d86-4257-80c9-baa1417e5555",
     "product": "Panretin · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "valrubicin",
@@ -6503,7 +8111,10 @@
         "#card/c012",
         "Уротелиальный рак мочевого пузыря"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "megestrol",
@@ -6520,7 +8131,10 @@
     "safety": "Следить за отёками и гликемией.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c755c6b-32e9-4029-8b70-855007f7375b",
     "product": "Megestrol Acetate Tablet · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "anagrelide",
@@ -6537,7 +8151,13 @@
     "safety": "Тромбоциты каждые 2 дня первую неделю, затем минимум еженедельно до стабилизации.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=875cc32a-219c-4b6b-802a-98a47cbc9a78",
     "product": "Anagrelide Capsule · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "match",
+      "trade": "АНАЛИДАС®",
+      "number": "ЛП-№(005556)-(РГ-RU)",
+      "inn": "Анагрелид"
+    }
   },
   {
     "id": "sirolimus",
@@ -6560,7 +8180,10 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "pentostatin",
@@ -6577,7 +8200,10 @@
     "safety": "ОАК, креатинин и исключение активной инфекции.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=674e0e6d-46ed-4868-9196-04019d667716",
     "product": "Nipent · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "alemtuzumab",
@@ -6600,7 +8226,13 @@
         "#card/c046",
         "Хронический лимфолейкоз / лимфома из малых лимфоцитов (ХЛЛ/ЛМЛ)"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Лемтрада®",
+      "number": "ЛП-№(004242)-(РГ-RU)",
+      "inn": "Алемтузумаб"
+    }
   },
   {
     "id": "thalidomide",
@@ -6623,7 +8255,10 @@
         "#card/c029",
         "Множественная миелома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "vusolimogene-oderparepvec",
@@ -6646,7 +8281,10 @@
         "#card/c022",
         "Меланома кожи"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "porfimer",
@@ -6669,7 +8307,10 @@
         "#card/c007",
         "Рак пищевода"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "sodium-iodide-i-131",
@@ -6692,7 +8333,13 @@
         "#card/c020",
         "Дифференцированный рак щитовидной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Натрия йодид, 131I",
+      "number": "ЛП-№(008894)-(РГ-RU)",
+      "inn": "Натрия йодид (131I)"
+    }
   },
   {
     "id": "amifostine",
@@ -6715,7 +8362,10 @@
         "#card/c019",
         "Плоскоклеточный рак головы и шеи"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "dexrazoxane",
@@ -6738,7 +8388,10 @@
         "#card/c004",
         "Рак молочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "glucarpidase",
@@ -6761,7 +8414,10 @@
         "#card/c057",
         "Остеосаркома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "uridine-triacetate",
@@ -6784,7 +8440,10 @@
         "#card/c005",
         "Колоректальная аденокарцинома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "sodium-thiosulfate",
@@ -6807,7 +8466,13 @@
         "#card/c057",
         "Остеосаркома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Натрия тиосульфат",
+      "number": "ЛП-№(002845)-(РГ-RU)",
+      "inn": "Натрия тиосульфат"
+    }
   },
   {
     "id": "darbepoetin-alfa",
@@ -6830,7 +8495,13 @@
         "#card/c004",
         "Рак молочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Эподарба®",
+      "number": "ЛП-№(002530)-(РГ-RU)",
+      "inn": "Дарбэпоэтин альфа"
+    }
   },
   {
     "id": "zoledronic-acid",
@@ -6853,7 +8524,13 @@
         "#card/c013",
         "Рак предстательной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Золера",
+      "number": "ЛП-№(000829)-(РГ-RU)",
+      "inn": "Золедроновая кислота"
+    }
   },
   {
     "id": "pamidronate",
@@ -6876,7 +8553,10 @@
         "#regimens/complications/hypercalcemia",
         "Гиперкальциемия"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "pilocarpine",
@@ -6899,7 +8579,13 @@
         "#card/c019",
         "Плоскоклеточный рак головы и шеи"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Пилокарпин",
+      "number": "ЛП-№(001797)-(РГ-RU)",
+      "inn": "Пилокарпин"
+    }
   },
   {
     "id": "oral-azacitidine",
@@ -6916,7 +8602,13 @@
     "safety": "ОАК каждые 2 недели первые два цикла, далее перед циклами.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0e95e33f-8aba-4f19-b332-2416580d358b",
     "product": "Onureg · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "match",
+      "trade": "Онурег®",
+      "number": "ЛП-№(002384)-(РГ-RU)",
+      "inn": "Азацитидин"
+    }
   },
   {
     "id": "intravesical-gemcitabine-system",
@@ -6939,7 +8631,11 @@
         "#card/c012",
         "Уротелиальный рак мочевого пузыря"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing",
+      "other": "Гемцитабин (ЛП-004959), в/в"
+    }
   },
   {
     "id": "carmustine-wafer",
@@ -6956,7 +8652,11 @@
     "safety": "Предотвратить миграцию в желудочки.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=38962a55-a514-4c48-bea5-f99a8da4beec",
     "product": "Gliadel · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "missing",
+      "other": "БиКНУ® (ЛП-№(001899)-(РГ-RU)), в/в"
+    }
   },
   {
     "id": "rybrevant-faspro",
@@ -6973,7 +8673,11 @@
     "safety": "Рекомендована профилактическая антикоагуляция первые 4 месяца с оценкой риска кровотечений.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9e58b045-e352-4f62-99bf-77fae1bebc69",
     "product": "Rybrevant Faspro · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "missing",
+      "other": "Рибревант (ЛП-№(014025)-(РГ-RU)), в/в"
+    }
   },
   {
     "id": "keytruda-qlex",
@@ -6990,7 +8694,11 @@
     "safety": "Исключать инфекцию при подозрении на иммунную токсичность.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=097d166f-b73b-41d3-9b37-7653cd2a0c41",
     "product": "Keytruda Qlex · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "missing",
+      "other": "Китруда® (ЛП-003972), в/в"
+    }
   },
   {
     "id": "opdivo-qvantig",
@@ -7007,7 +8715,11 @@
     "safety": "Исключать инфекцию при подозрении на иммунную токсичность.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7f8c38fa-42f4-4387-9e8c-7a1c66855d8b",
     "product": "Opdivo Qvantig · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "missing",
+      "other": "Опдиво® (ЛП-№(000287)-(РГ-RU)), в/в"
+    }
   },
   {
     "id": "tecentriq-hybreza",
@@ -7024,7 +8736,13 @@
     "safety": "Исключать инфекцию при подозрении на иммунную токсичность.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a617b089-ce66-464b-987b-b45d029b4d6f",
     "product": "Tecentriq Hybreza · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "match",
+      "trade": "Тецентрик®",
+      "number": "ЛП-№(010982)-(РГ-RU)",
+      "inn": "Атезолизумаб"
+    }
   },
   {
     "id": "darzalex-faspro",
@@ -7041,7 +8759,13 @@
     "safety": "ОАК, инфекции, скрининг HBV, профилактика опоясывающего герпеса, наблюдение за системными реакциями.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4bb241af-4299-4373-8762-2d6709515db0",
     "product": "Darzalex Faspro · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "match",
+      "trade": "Дарзалекс",
+      "number": "ЛП-№(010091)-(РГ-RU)",
+      "inn": "Даратумумаб"
+    }
   },
   {
     "id": "rituxan-hycela",
@@ -7064,7 +8788,13 @@
         "#card/c028",
         "Фолликулярная лимфома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Мабтера®",
+      "number": "ЛП-№(004370)-(РГ-RU)",
+      "inn": "Ритуксимаб"
+    }
   },
   {
     "id": "phesgo",
@@ -7081,7 +8811,13 @@
     "safety": "Перед доцетакселом АЧН ≥1,5 ×10⁹/л, печёночные пробы и премедикация ГКС.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27dd5e6b-72cd-458d-a015-cf4dab5800da",
     "product": "Phesgo · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "match",
+      "trade": "Фесго®",
+      "number": "ЛП-№(004951)-(РГ-RU)",
+      "inn": "Пертузумаб+Трастузумаб"
+    }
   },
   {
     "id": "herceptin-hylecta",
@@ -7098,7 +8834,13 @@
     "safety": "До начала ФВЛЖ и контроль каждые 3 месяца, оценка одышки и реакций введения.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ebf30894-41cf-480c-8bc3-56f592a13813",
     "product": "Herceptin Hylecta · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "match",
+      "trade": "Герцептин®",
+      "number": "ЛП-№(003600)-(РГ-RU)",
+      "inn": "Трастузумаб"
+    }
   },
   {
     "id": "aprepitant",
@@ -7121,7 +8863,13 @@
         "#card/c004",
         "Рак молочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Эменд®",
+      "number": "ЛП-№(000274)-(РГ-RU)",
+      "inn": "Апрепитант"
+    }
   },
   {
     "id": "netupitant-palonosetron",
@@ -7144,7 +8892,13 @@
         "#card/c004",
         "Рак молочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Акинзео®",
+      "number": "ЛП-№(007135)-(РГ-RU)",
+      "inn": "Нетупитант+Палоносетрон"
+    }
   },
   {
     "id": "granisetron",
@@ -7167,7 +8921,13 @@
         "#card/c004",
         "Рак молочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Гранисетрон",
+      "number": "ЛП-№(000014)-(РГ-RU)",
+      "inn": "Гранисетрон"
+    }
   },
   {
     "id": "ondansetron",
@@ -7190,7 +8950,13 @@
         "#card/c004",
         "Рак молочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Ондансетрон",
+      "number": "ЛП-№(001544)-(РГ-RU)",
+      "inn": "Ондансетрон"
+    }
   },
   {
     "id": "rolapitant",
@@ -7213,7 +8979,10 @@
         "#card/c001",
         "Аденокарцинома лёгкого"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "olanzapine",
@@ -7242,7 +9011,13 @@
         "#card/c004",
         "Рак молочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Эголанза®",
+      "number": "ЛП-№(000618)-(РГ-RU)",
+      "inn": "Оланзапин"
+    }
   },
   {
     "id": "metoclopramide",
@@ -7265,7 +9040,13 @@
         "#card/c005",
         "Колоректальная аденокарцинома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Метоклопрамид Реневал",
+      "number": "ЛП-№(001282)-(РГ-RU)",
+      "inn": "Метоклопрамид"
+    }
   },
   {
     "id": "prochlorperazine",
@@ -7288,7 +9069,10 @@
         "#card/c004",
         "Рак молочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "dronabinol",
@@ -7311,7 +9095,10 @@
         "#card/c004",
         "Рак молочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "loperamide",
@@ -7334,7 +9121,13 @@
         "#card/c005",
         "Колоректальная аденокарцинома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "ЛОПЕРАМИД-АЛИУМ",
+      "number": "ЛП-№(000597)-(РГ-RU)",
+      "inn": "Лоперамид"
+    }
   },
   {
     "id": "rasburicase",
@@ -7357,7 +9150,10 @@
         "#card/c030",
         "Острый миелоидный лейкоз"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "febuxostat",
@@ -7380,7 +9176,13 @@
         "#card/c030",
         "Острый миелоидный лейкоз"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "ФЕБУФОРТ®",
+      "number": "ЛП-№(000254)-(РГ-RU)",
+      "inn": "Фебуксостат"
+    }
   },
   {
     "id": "apixaban",
@@ -7409,7 +9211,13 @@
         "#card/c008",
         "Аденокарцинома поджелудочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Аксиорекс",
+      "number": "ЛП-№(001906)-(РГ-RU)",
+      "inn": "Апиксабан"
+    }
   },
   {
     "id": "rivaroxaban",
@@ -7438,7 +9246,13 @@
         "#card/c008",
         "Аденокарцинома поджелудочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Ривароксия",
+      "number": "ЛП-№(000716)-(РГ-RU)",
+      "inn": "Ривароксабан"
+    }
   },
   {
     "id": "edoxaban",
@@ -7467,7 +9281,13 @@
         "#card/c008",
         "Аденокарцинома поджелудочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Тромдокса",
+      "number": "ЛП-№(010210)-(РГ-RU)",
+      "inn": "Эдоксабан"
+    }
   },
   {
     "id": "dalteparin",
@@ -7496,7 +9316,13 @@
         "#card/c008",
         "Аденокарцинома поджелудочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Дальтеп",
+      "number": "ЛП-№(000318)-(РГ-RU)",
+      "inn": "Далтепарин натрия"
+    }
   },
   {
     "id": "enoxaparin",
@@ -7525,7 +9351,13 @@
         "#card/c008",
         "Аденокарцинома поджелудочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Эниксум®",
+      "number": "ЛП-№(000037)-(РГ-RU)",
+      "inn": "Эноксапарин натрия"
+    }
   },
   {
     "id": "acyclovir",
@@ -7554,7 +9386,13 @@
         "#card/c030",
         "Острый миелоидный лейкоз"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Ацикловир-Акрихин",
+      "number": "ЛП-№(000041)-(РГ-RU)",
+      "inn": "Ацикловир"
+    }
   },
   {
     "id": "valacyclovir",
@@ -7583,7 +9421,13 @@
         "#card/c030",
         "Острый миелоидный лейкоз"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Валацикловир-АКОС",
+      "number": "ЛП-№(000960)-(РГ-RU)",
+      "inn": "Валацикловир"
+    }
   },
   {
     "id": "entecavir",
@@ -7612,7 +9456,13 @@
         "#card/c027",
         "Диффузная B-крупноклеточная лимфома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Энтекавир Сандоз®",
+      "number": "ЛП-№(001622)-(РГ-RU)",
+      "inn": "Энтекавир"
+    }
   },
   {
     "id": "tenofovir-alafenamide",
@@ -7641,7 +9491,13 @@
         "#card/c027",
         "Диффузная B-крупноклеточная лимфома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Вемлиди®",
+      "number": "ЛП-№(004357)-(РГ-RU)",
+      "inn": "Тенофовира алафенамид"
+    }
   },
   {
     "id": "maribavir",
@@ -7664,7 +9520,10 @@
         "#card/c030",
         "Острый миелоидный лейкоз"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "ganciclovir",
@@ -7693,7 +9552,13 @@
         "#card/c030",
         "Острый миелоидный лейкоз"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "ГАНЦИКЛОВИР",
+      "number": "ЛП-№(003016)-(РГ-RU)",
+      "inn": "Ганцикловир"
+    }
   },
   {
     "id": "valganciclovir",
@@ -7722,7 +9587,13 @@
         "#card/c030",
         "Острый миелоидный лейкоз"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Валганцикловир",
+      "number": "ЛП-№(001626)-(РГ-RU)",
+      "inn": "Валганцикловир"
+    }
   },
   {
     "id": "foscarnet",
@@ -7751,7 +9622,10 @@
         "#card/c030",
         "Острый миелоидный лейкоз"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "sulfamethoxazole-trimethoprim",
@@ -7780,7 +9654,13 @@
         "#card/c030",
         "Острый миелоидный лейкоз"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Ко-тримоксазол",
+      "number": "ЛП-№(001550)-(РГ-RU)",
+      "inn": "Ко-тримоксазол [Сульфаметоксазол+Триметоприм]"
+    }
   },
   {
     "id": "atovaquone",
@@ -7809,7 +9689,10 @@
         "#card/c030",
         "Острый миелоидный лейкоз"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "dapsone",
@@ -7838,7 +9721,13 @@
         "#card/c030",
         "Острый миелоидный лейкоз"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Дапсон",
+      "number": "ЛП-№(007340)-(РГ-RU)",
+      "inn": "Дапсон"
+    }
   },
   {
     "id": "pentamidine",
@@ -7867,7 +9756,10 @@
         "#card/c030",
         "Острый миелоидный лейкоз"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "caspofungin",
@@ -7896,7 +9788,13 @@
         "#regimens/complications/febrile-neutropenia",
         "Фебрильная нейтропения"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Каспофунгин",
+      "number": "ЛП-№(001045)-(РГ-RU)",
+      "inn": "Каспофунгин"
+    }
   },
   {
     "id": "micafungin",
@@ -7925,7 +9823,13 @@
         "#regimens/complications/febrile-neutropenia",
         "Фебрильная нейтропения"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "МИКАФУНГИН",
+      "number": "ЛП-№(002041)-(РГ-RU)",
+      "inn": "Микафунгин"
+    }
   },
   {
     "id": "fluconazole",
@@ -7954,7 +9858,13 @@
         "#card/c030",
         "Острый миелоидный лейкоз"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Флукорус®",
+      "number": "ЛП-№(001168)-(РГ-RU)",
+      "inn": "Флуконазол"
+    }
   },
   {
     "id": "voriconazole",
@@ -7983,7 +9893,13 @@
         "#regimens/complications/febrile-neutropenia",
         "Фебрильная нейтропения"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Бифлурин",
+      "number": "ЛП-№(001044)-(РГ-RU)",
+      "inn": "Вориконазол"
+    }
   },
   {
     "id": "isavuconazonium",
@@ -8012,7 +9928,13 @@
         "#regimens/complications/febrile-neutropenia",
         "Фебрильная нейтропения"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Креземба®",
+      "number": "ЛП-№(003832)-(РГ-RU)",
+      "inn": "Изавуконазол"
+    }
   },
   {
     "id": "liposomal-amphotericin-b",
@@ -8041,7 +9963,13 @@
         "#regimens/complications/febrile-neutropenia",
         "Фебрильная нейтропения"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "АмБизом®",
+      "number": "ЛП-№(000174)-(РГ-RU)",
+      "inn": "Амфотерицин B [липосомальный]"
+    }
   },
   {
     "id": "mifamurtide",
@@ -8064,7 +9992,10 @@
         "#card/c057",
         "Остеосаркома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "dinutuximab-beta",
@@ -8081,7 +10012,13 @@
     "safety": "Следить за болью и капиллярной утечкой.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/qarziba-epar-product-information_en.pdf",
     "product": "Qarziba · EMA",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "match",
+      "trade": "Карзиба",
+      "number": "ЛП-№(008876)-(РГ-RU)",
+      "inn": "Динутуксимаб бета"
+    }
   },
   {
     "id": "vinflunine",
@@ -8098,7 +10035,13 @@
     "safety": "Оценить функцию печени и почек.",
     "url": "https://www.ema.europa.eu/en/documents/product-information/javlor-epar-product-information_en.pdf",
     "product": "Javlor · EMA",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "match",
+      "trade": "Жавлор",
+      "number": "ЛП-№(000902)-(РГ-RU)",
+      "inn": "Винфлунин"
+    }
   },
   {
     "id": "asparaginase-ecoli",
@@ -8121,7 +10064,10 @@
         "#card/c107",
         "Острый лимфобластный лейкоз у детей"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "catumaxomab",
@@ -8144,7 +10090,10 @@
         "#card/c016",
         "Эпителиальный рак яичника, маточной трубы и первичная перитонеальная карцинома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "tasonermin",
@@ -8167,7 +10116,10 @@
         "#card/c023",
         "Мягкотканная саркома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "fludeoxyglucose",
@@ -8190,7 +10142,13 @@
         "#card/c027",
         "Диффузная B-крупноклеточная лимфома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Фтордезоксиглюкоза, 18F",
+      "number": "ЛП-№(005638)-(РГ-RU)",
+      "inn": "Флудезоксиглюкоза [18F]"
+    }
   },
   {
     "id": "fluoroestradiol",
@@ -8213,7 +10171,10 @@
         "#card/c004",
         "Рак молочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "fluciclovine",
@@ -8236,7 +10197,10 @@
         "#card/c013",
         "Рак предстательной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "flotufolastat",
@@ -8259,7 +10223,10 @@
         "#card/c013",
         "Рак предстательной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "piflufolastat",
@@ -8282,7 +10249,10 @@
         "#card/c013",
         "Рак предстательной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "gozetotide-ga-68",
@@ -8305,7 +10275,10 @@
         "#card/c013",
         "Рак предстательной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "copper-cu-64-dotatate",
@@ -8328,7 +10301,10 @@
         "#card/c032",
         "Нейроэндокринная опухоль тонкой кишки"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "edotreotide-ga-68",
@@ -8351,7 +10327,10 @@
         "#card/c032",
         "Нейроэндокринная опухоль тонкой кишки"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "iobenguane",
@@ -8374,7 +10353,13 @@
         "#card/c092",
         "Нейробластома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "М-йодбензилгуанидин, 123-I",
+      "number": "ЛП-№(010946)-(РГ-RU)",
+      "inn": "Йобенгуан (123I)"
+    }
   },
   {
     "id": "aminolevulinic-acid",
@@ -8397,7 +10382,13 @@
         "#card/c025",
         "Глиобластома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "АЛАСЕНС®",
+      "number": "ЛП-№(009759)-(РГ-RU)",
+      "inn": "Аминолевулиновая кислота"
+    }
   },
   {
     "id": "pafolacianine",
@@ -8420,7 +10411,10 @@
         "#card/c016",
         "Эпителиальный рак яичника, маточной трубы и первичная перитонеальная карцинома"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "review"
+    }
   },
   {
     "id": "ixabepilone",
@@ -8437,7 +10431,13 @@
     "safety": "До инфузии и в динамике оценить нейропатию и ОАК. При нарушении функции печени не переносить режим монотерапии на комбинацию с капецитабином.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=241f0b1e-8b95-470d-876f-bf1804daaf18",
     "product": "Ixempra · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "match",
+      "trade": "Иксабепилон-АМЕДАРТ",
+      "number": "ЛП-№(008325)-(РГ-RU)",
+      "inn": "Иксабепилон"
+    }
   },
   {
     "id": "imiquimod",
@@ -8454,7 +10454,13 @@
     "safety": "Контроль эрозий, воспаления и остаточной опухоли.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=663e39a9-a29e-473f-89ec-4c7c6bc27b8a",
     "product": "Imiquimod 5% · DailyMed, США",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-17",
+    "grls": {
+      "state": "match",
+      "trade": "Вартоцид®",
+      "number": "ЛП-№(002056)-(РГ-RU)",
+      "inn": "Имихимод"
+    }
   },
   {
     "id": "abatacept",
@@ -8477,7 +10483,13 @@
         "#card/c030",
         "Острый миелоидный лейкоз"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Оренсия®",
+      "number": "ЛП-№(012775)-(РГ-RU)",
+      "inn": "Абатацепт"
+    }
   },
   {
     "id": "siltuximab",
@@ -8500,7 +10512,10 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "emapalumab",
@@ -8523,7 +10538,10 @@
         "./learning-library.html#topic-4",
         "Молекулярные мишени и препараты"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "deferasirox",
@@ -8546,7 +10564,13 @@
         "#card/c108",
         "Миелодиспластические новообразования (МДС)"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Джадену®",
+      "number": "ЛП-№(000251)-(РГ-RU)",
+      "inn": "Деферазирокс"
+    }
   },
   {
     "id": "deferoxamine",
@@ -8569,7 +10593,10 @@
         "#card/c108",
         "Миелодиспластические новообразования (МДС)"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "raloxifene",
@@ -8592,7 +10619,10 @@
         "#card/c004",
         "Рак молочной железы"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "missing"
+    }
   },
   {
     "id": "piperacillin-tazobactam",
@@ -8621,7 +10651,13 @@
         "#regimens/complications/febrile-neutropenia",
         "Фебрильная нейтропения"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "ПИПЕРАЦИЛЛИН+ТАЗОБАКТАМ-ДЖИЭФСИ®",
+      "number": "ЛП-№(001721)-(РГ-RU)",
+      "inn": "Пиперациллин+[Тазобактам]"
+    }
   },
   {
     "id": "meropenem",
@@ -8650,7 +10686,13 @@
         "#regimens/complications/febrile-neutropenia",
         "Фебрильная нейтропения"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Меропенем",
+      "number": "ЛП-№(000766)-(РГ-RU)",
+      "inn": "Меропенем"
+    }
   },
   {
     "id": "methylprednisolone",
@@ -8673,7 +10715,13 @@
         "#regimens/complications/immune-toxicity",
         "Иммунная токсичность"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Метилпреднизолон-Фармасинтез",
+      "number": "ЛП-№(001446)-(РГ-RU)",
+      "inn": "Метилпреднизолон"
+    }
   },
   {
     "id": "infliximab",
@@ -8702,7 +10750,13 @@
         "#regimens/complications/immune-toxicity",
         "Иммунная токсичность"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Инфликсимаб",
+      "number": "ЛП-№(002578)-(РГ-RU)",
+      "inn": "Инфликсимаб"
+    }
   },
   {
     "id": "vedolizumab",
@@ -8731,7 +10785,13 @@
         "#regimens/complications/immune-toxicity",
         "Иммунная токсичность"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Энтивио®",
+      "number": "ЛП-№(000347)-(РГ-RU)",
+      "inn": "Ведолизумаб"
+    }
   },
   {
     "id": "mycophenolate-mofetil",
@@ -8754,6 +10814,12 @@
         "#regimens/complications/immune-toxicity",
         "Иммунная токсичность"
       ]
-    ]
+    ],
+    "grls": {
+      "state": "match",
+      "trade": "Фломирен",
+      "number": "ЛП-№(000234)-(РГ-RU)",
+      "inn": "Микофенолата мофетил"
+    }
   }
 ]

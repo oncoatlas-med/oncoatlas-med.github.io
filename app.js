@@ -556,22 +556,22 @@ function renderStageCriteria(card, stage) {
 
 function renderStageSituations(situations) {
   return (situations ?? []).map(([label, detail]) =>
-    `<p class="notice"><b>${esc(label)}.</b> ${esc(detail)}</p>`).join('');
+    `<p class="notice"><b>${esc(label)}.</b> ${drugText(detail)}</p>`).join('');
 }
 
 function renderNonTnmTreatment(c) {
   const info = NON_TNM_CARD_INFO[c.id];
   const reference = treatmentSource(info.url, 'Источник по классификации и тактике');
   const contexts = (info.contexts ?? []).map(([title, detail]) =>
-    `<div class="notice" style="margin:10px 0"><p><b>${esc(title)}.</b> ${esc(detail)}</p></div>`).join('');
+    `<div class="notice" style="margin:10px 0"><p><b>${esc(title)}.</b> ${drugText(detail)}</p></div>`).join('');
   const surgery = STAGE_SURGERY[c.id]?.I ?? {procedure: CONTEXTUAL_SURGERY[c.id], url: info.url};
   return `<div class="panel"><h2>5. Лечение по клинической ситуации</h2>
-    <p${c.stageOverview ? '' : ' id="card-staging" tabindex="-1"'}><b>${esc(info.heading)}</b></p><p>${esc(info.explanation)}</p><p class="fine">${reference}</p>
+    <p${c.stageOverview ? '' : ' id="card-staging" tabindex="-1"'}><b>${esc(info.heading)}</b></p><p>${drugText(info.explanation)}</p><p class="fine">${reference}</p>
     ${contexts}${cardTakeaway(c, 'I')}${renderTreatmentTabs(renderDrugContent(c.id, 'I'), renderSurgeryContent(surgery))}</div>`;
 }
 function cardTakeaway(card, stage) {
   const text = card.stageDetails?.[stage]?.takeaway ?? (STAGE_MNEMONICS[card.id] ?? REMAINING_MNEMONICS[card.id])?.[stage] ?? card.takeaway;
-  return text ? `<p class="fine"><b>Кратко для запоминания.</b> ${esc(text)}</p>` : '';
+  return text ? `<p class="fine"><b>Кратко для запоминания.</b> ${drugText(text)}</p>` : '';
 }
 
 const CARD_MARKERS = {c085: ['PML::RARA'], c087: ['АФП', 'β-ХГЧ', 'ЛДГ'], c089: ['АФП', 'β-ХГЧ', 'ПСА'], c092: ['ВМК и ГВК']};
@@ -614,8 +614,8 @@ function treatmentStageTabs(card) {
   return `<div class="tabs">${primaryStages.map(treatmentStageButton).join('')}</div>`;
 }
 
-function card(){const c=DATA.find(x=>x.id===state.card);if(!c)return shell('Карточка не найдена','<p>Выберите нозологию в каталоге.</p>','catalog');const f=favs().includes(c.id);return shell(esc(c.title),`<div class="eyebrow">Карточка №${String(c.number).padStart(3,'0')} · ${esc(c.group)}</div><div class="actions">${btn(f?'★ В избранном':'☆ В избранное','toggleFav','',c.id)}${btn('Сохранить PDF','print','secondary')}${stagingCardLink(c.id)}${c.id === 'c029' ? '<a class="btn secondary" href="#scales/r2iss">Рассчитать R2-ISS</a>' : ''}${c.id === 'c009' ? '<a class="btn secondary" href="#calculators/albi">Рассчитать ALBI</a>' : ''}${['c026','c027','c028','c056','c081','c100','c101','c102','c113','c114'].includes(c.id) ? '<a class="btn secondary" href="#scales/deauville">Deauville / Lugano</a>' : ''}</div><div class="panel"><h2>1. Гистотип и локализация</h2><p><b>МКБ‑10:</b> ${esc((c.icd10 ?? []).join(', '))}</p>${c.icd10Note ? `<p class="fine">${esc(c.icd10Note)}</p>` : ''}<p><b>Происхождение:</b> ${esc(c.origin)}</p><p><b>Локализация:</b> ${esc(c.location)}</p></div><div class="panel"><h2 id="molecular" tabindex="-1">2. Молекулярные паттерны</h2><p>${esc(c.molecular).split('; ').join(' · ')}</p>${c.id === 'c090' ? '<p class="fine"><a href="./carcinogenesis.html#knudson">Гипотеза двух ударов Кнудсона</a></p>' : ''}${c.id === 'c001' ? '<p class="fine"><a href="./carcinogenesis.html#clonal-resistance">Клональная эволюция и резистентность</a></p>' : ''}</div><div class="panel"><h2>3. Диагностика</h2><p>${esc(c.diagnostics)}</p>${cardImagingLinks(c.id)}${cardLearningLinks(c)}${['c085','c086','c087','c088','c089','c090','c091','c092','c093','c094'].includes(c.id) ? '<p class="fine"><a href="./learning-library.html#topic-8">Справочник методов диагностики ЗНО</a></p>' : ''}</div><div class="panel"><h2>4. Онкомаркеры${c.markers.includes('продукция:')? ' и гормональная продукция':''}</h2><p>${esc(c.markers)}</p>${cardMarkerLinks(c)}</div>${c.id === 'c038' ? `<div class="panel"><h2>Стадирование · AJCC 9</h2><p>Версия 9 действует с 1 января 2025 года. При использовании AJCC 8 указывайте версию рядом со стадией. IVA по AJCC 8 означала T4 или N3 при M0. В AJCC 9 при M0 эти категории входят в стадию III, а IVA и IVB относятся только к M1.</p><p>${treatmentSource('https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/staging.html', 'Группы стадий AJCC 9 · ACS')} · ${treatmentSource('https://www.facs.org/quality-programs/cancer-programs/education/ajcc-protocol-webinar-on-version-9-staging-system-for-nasopharynx-cancer/', 'Версия и дата вступления в силу · ACS/AJCC')}</p></div>` : ''}${c.id === 'c005' ? `<p class="fine"><a href="#card/c044">Отдельная карточка аденокарциномы прямой кишки</a></p>` : ''}${c.stageOverview?.inTreatment ? '' : renderStagingOverview(c.stageOverview)}${NON_TNM_CARD_INFO[c.id] ? renderNonTnmTreatment(c) : `<div class="panel"><h2>5. ${esc(c.treatmentHeading ?? 'Лечение по стадиям')}${stagingData.other[c.id] === 'Lugano' ? ' · Lugano' : c.id === 'c041' ? ' · FIGO' : ''}</h2>${treatmentStageTabs(c)}${c.stageTreatmentNote && !c.stageOverview?.inTreatment ? `<p class="fine"${stagingData.other[c.id] && !c.stageOverview ? ' id="card-staging" tabindex="-1"' : ''}>${esc(c.stageTreatmentNote)}</p>` : ''}
-${stagingData.other[c.id] === 'Lugano' && !c.stageOverview?.inTreatment ? `<p class="fine"${c.stageOverview ? '' : ' id="card-staging" tabindex="-1"'}>Распространённость определяют по Lugano. При выборе терапии дополнительно учитывают гистотип, объём поражения и факторы риска. ${treatmentSource('https://www.ncbi.nlm.nih.gov/books/NBK66038/table/CDR0000062675__176/', 'Критерии Lugano')}</p>` : ''}<p id="stageContent" tabindex="-1" aria-live="polite"><b>${state.stage}:</b> ${esc(c[state.stage])}</p>${renderStageCriteria(c, state.stage)}${renderStageSituations(c.stageSituations?.[state.stage])}${cardTakeaway(c, state.stage)}${stageExtras(c)}${c.separateRelapse ? `<div class="tabs" style="margin-top:14px">${treatmentStageButton('Рецидив')}</div>` : ''}</div>`}${relatedCardLinks(c)}<div class="notice"><b>Статус:</b> редакционный черновик. Независимая медицинская проверка не проведена.</div>${c.references?.length ? `<div class="sources">Источники по нозологии: ${c.references.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</div>` : ''}<div class="sources">Источники для проверки: ${sources.map(([n,u])=>`<a href="${externalHref(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</div>`,'catalog')}
+function card(){const c=DATA.find(x=>x.id===state.card);if(!c)return shell('Карточка не найдена','<p>Выберите нозологию в каталоге.</p>','catalog');const f=favs().includes(c.id);return shell(esc(c.title),`<div class="eyebrow">Карточка №${String(c.number).padStart(3,'0')} · ${esc(c.group)}</div><div class="actions">${btn(f?'★ В избранном':'☆ В избранное','toggleFav','',c.id)}${btn('Сохранить PDF','print','secondary')}${stagingCardLink(c.id)}${c.id === 'c029' ? '<a class="btn secondary" href="#scales/r2iss">Рассчитать R2-ISS</a>' : ''}${c.id === 'c009' ? '<a class="btn secondary" href="#calculators/albi">Рассчитать ALBI</a>' : ''}${['c026','c027','c028','c056','c081','c100','c101','c102','c113','c114'].includes(c.id) ? '<a class="btn secondary" href="#scales/deauville">Deauville / Lugano</a>' : ''}</div>${therapyFinder(c)}<div class="panel"><h2>1. Гистотип и локализация</h2><p><b>МКБ‑10:</b> ${esc((c.icd10 ?? []).join(', '))}</p>${c.icd10Note ? `<p class="fine">${esc(c.icd10Note)}</p>` : ''}<p><b>Происхождение:</b> ${esc(c.origin)}</p><p><b>Локализация:</b> ${esc(c.location)}</p></div><div class="panel"><h2 id="molecular" tabindex="-1">2. Молекулярные паттерны</h2><p>${esc(c.molecular).split('; ').join(' · ')}</p>${c.id === 'c090' ? '<p class="fine"><a href="./carcinogenesis.html#knudson">Гипотеза двух ударов Кнудсона</a></p>' : ''}${c.id === 'c001' ? '<p class="fine"><a href="./carcinogenesis.html#clonal-resistance">Клональная эволюция и резистентность</a></p>' : ''}</div><div class="panel"><h2>3. Диагностика</h2><p>${esc(c.diagnostics)}</p>${cardImagingLinks(c.id)}${cardLearningLinks(c)}${['c085','c086','c087','c088','c089','c090','c091','c092','c093','c094'].includes(c.id) ? '<p class="fine"><a href="./learning-library.html#topic-8">Справочник методов диагностики ЗНО</a></p>' : ''}</div><div class="panel"><h2>4. Онкомаркеры${c.markers.includes('продукция:')? ' и гормональная продукция':''}</h2><p>${esc(c.markers)}</p>${cardMarkerLinks(c)}</div>${c.id === 'c038' ? `<div class="panel"><h2>Стадирование · AJCC 9</h2><p>Версия 9 действует с 1 января 2025 года. При использовании AJCC 8 указывайте версию рядом со стадией. IVA по AJCC 8 означала T4 или N3 при M0. В AJCC 9 при M0 эти категории входят в стадию III, а IVA и IVB относятся только к M1.</p><p>${treatmentSource('https://www.cancer.org/cancer/types/nasopharyngeal-cancer/detection-diagnosis-staging/staging.html', 'Группы стадий AJCC 9 · ACS')} · ${treatmentSource('https://www.facs.org/quality-programs/cancer-programs/education/ajcc-protocol-webinar-on-version-9-staging-system-for-nasopharynx-cancer/', 'Версия и дата вступления в силу · ACS/AJCC')}</p></div>` : ''}${c.id === 'c005' ? `<p class="fine"><a href="#card/c044">Отдельная карточка аденокарциномы прямой кишки</a></p>` : ''}${c.stageOverview?.inTreatment ? '' : renderStagingOverview(c.stageOverview)}${NON_TNM_CARD_INFO[c.id] ? renderNonTnmTreatment(c) : `<div class="panel"><h2>5. ${esc(c.treatmentHeading ?? 'Лечение по стадиям')}${stagingData.other[c.id] === 'Lugano' ? ' · Lugano' : c.id === 'c041' ? ' · FIGO' : ''}</h2>${treatmentStageTabs(c)}${c.stageTreatmentNote && !c.stageOverview?.inTreatment ? `<p class="fine"${stagingData.other[c.id] && !c.stageOverview ? ' id="card-staging" tabindex="-1"' : ''}>${drugText(c.stageTreatmentNote)}</p>` : ''}
+${stagingData.other[c.id] === 'Lugano' && !c.stageOverview?.inTreatment ? `<p class="fine"${c.stageOverview ? '' : ' id="card-staging" tabindex="-1"'}>Распространённость определяют по Lugano. При выборе терапии дополнительно учитывают гистотип, объём поражения и факторы риска. ${treatmentSource('https://www.ncbi.nlm.nih.gov/books/NBK66038/table/CDR0000062675__176/', 'Критерии Lugano')}</p>` : ''}<p id="stageContent" tabindex="-1" aria-live="polite"><b>${state.stage}:</b> ${drugText(c[state.stage])}</p>${renderStageCriteria(c, state.stage)}${renderStageSituations(c.stageSituations?.[state.stage])}${cardTakeaway(c, state.stage)}${stageExtras(c)}${c.separateRelapse ? `<div class="tabs" style="margin-top:14px">${treatmentStageButton('Рецидив')}</div>` : ''}</div>`}${relatedCardLinks(c)}<div class="notice"><b>Статус:</b> редакционный черновик. Независимая медицинская проверка не проведена.</div>${c.references?.length ? `<div class="sources">Источники по нозологии: ${c.references.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</div>` : ''}<div class="sources">Источники для проверки: ${sources.map(([n,u])=>`<a href="${externalHref(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</div>`,'catalog')}
 
 // Редакционные примеры режимов. Не использовать как индивидуальные назначения.
 const STAGES = ['I', 'II', 'III', 'IV'];
@@ -2576,12 +2576,12 @@ function treatmentSource(url, label) {
 
 function renderRegimen(protocol) {
   return `<article class="notice treatment-regimen" id="regimen-${regimenKey(protocol)}" tabindex="-1" style="margin:10px 0">
-    <p><strong>${esc(protocol.regimen)}</strong></p>
+    <p><strong>${drugText(protocol.regimen)}</strong></p>${protocolStatus(protocol)}
     <p><b>Препараты и дозы</b></p>
-    <ul>${protocol.drugs.map(drug => `<li>${esc(drug)}</li>`).join('')}</ul>
+    <ul>${protocol.drugs.map(drug => `<li>${drugText(drug)}</li>`).join('')}</ul>
     ${protocolDrugLinks(protocol)}
     <p><b>Интервал и длительность.</b> ${esc(protocol.cycle)}</p>
-    <p><b>Условия применения.</b> ${esc(protocol.notes)}</p>
+    <p><b>Условия применения.</b> ${drugText(protocol.notes)}</p>
     ${protocol.contraindications ? `<p><b>Абсолютные противопоказания по указанной инструкции.</b> ${esc(protocol.contraindications)}</p>` : ''}
     ${protocol.safety ? `<p><b>Сопроводительная терапия и мониторинг.</b> ${esc(protocol.safety)}</p>` : ''}
     ${protocol.reviewScope ? `<p class="fine">${esc(protocol.reviewScope)} ${protocol.reviewSources.map(([label, url]) => treatmentSource(url, label)).join(' · ')}</p>` : ''}
@@ -2859,8 +2859,84 @@ for (const drug of DRUG_PROFILES) {
   }
 }
 
+// ГРЛС: совпадение по МНН не доказывает регистрацию показания или взаимозаменяемость.
+const grlsDate = '28.12.2026';
+const grlsLink = '<a href="https://grls.rosminzdrav.ru/grls.aspx" target="_blank" rel="noopener">ГРЛС</a>';
+const grlsLegend = '<p class="fine"><mark class="ru-absent">Нет совпадения</mark> — в выгрузке ' + grlsLink + ' на ' + grlsDate + ' не найдено действующее РУ по проверенному наименованию или форме. Без выделения статус тоже требует сверки. Проверяйте форму, показание и инструкцию.</p>';
+const missingNames = DRUG_PROFILES.filter(d => d.grls?.state === 'missing').map(d => d.name);
+const escapePattern = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const missingPattern = missingNames.length ? new RegExp('(?<![а-яёa-z])(' + missingNames.sort((a,b) => b.length-a.length).map(name => escapePattern(name).replaceAll(' ', '\\s+') + (/[бвгдклмнпрстфх]$/i.test(name) ? '(?:а|у|ом|е)?' : '')).join('|') + ')(?![а-яёa-z])','giu') : null;
+function drugText(value) {
+  if (!missingPattern) return esc(value);
+  return String(value).split(missingPattern).map((s,i) => i%2 ? '<mark class="ru-absent" title="ГРЛС · нет совпадения на ' + grlsDate + '">' + esc(s) + '</mark>' : esc(s)).join('');
+}
+function registryNote(drug) {
+  const r = drug.grls;
+  const msg = r?.state === 'match' ? 'В реестре найдено наименование «' + esc(r.inn) + '». Пример записи в РФ — ' + esc(r.trade) + ', ' + esc(r.number) + '. Сверьте лекарственную форму и зарегистрированное показание.' :
+    r?.state === 'missing' ? '<mark class="ru-absent">Действующее РУ по наименованию или форме не найдено.</mark> ' + (r.other ? 'В РФ есть другая форма — ' + esc(r.other) + '. Автоматическая замена и перенос дозы недопустимы.' : 'Прямой аналог с тем же МНН и формой не подтверждён.') :
+    'Требуется ручная проверка названия, формы и статуса РУ.';
+  return '<p class="fine">' + grlsLink + ' · ' + grlsDate + ' · ' + msg + '</p>';
+}
+function protocolStatus(protocol) {
+  const drugs = [...(DRUG_LINKS_BY_PROTOCOL.get(JSON.stringify(protocol)) ?? [])];
+  return drugs.filter(d => d.grls?.state === 'missing').map(d => '<small class="ru-flag"><mark class="ru-absent">' + esc(d.name) + ' · ГРЛС РФ, нет совпадения</mark>' + (d.grls.other ? ' Другая форма в РФ — ' + esc(d.grls.other) + '. Не взаимозаменять автоматически.' : '') + '</small>').join('');
+}
+
+// Ссылки профилей указывают на те же протоколы, что и каталог. Фильтр не назначает лечение.
+function therapyFinder(c) {
+  const profiles = c.therapyProfiles ?? [];
+  const stages = NON_TNM_CARD_INFO[c.id] ? [] : CARD_STAGES[c.id] ?? STAGES;
+  const options = stages.map(s => '<option value="'+esc(s)+'">'+esc(stageLabel(c,s))+'</option>').join('');
+  const buttons = profiles.map(([name],i) => '<button type="button" data-action="profile" aria-pressed="false" data-value="'+i+'">'+esc(name)+'</button>').join('');
+  return `<section class="panel therapy-finder" aria-label="Быстрый переход к лечению">
+    <h2>Лечение по профилю</h2>
+    ${c.id==='c004' ? '<p class="fine">Инвазивный РМЖ. Уточните гистотип по морфологии (например, неспецифический или дольковый). Вкладки отражают рецепторный профиль. PR± означает любой известный статус PR. При ER−/PR+ перепроверьте ИГХ, при ER 1–10% польза эндокринотерапии менее определённа. HER2 ИГХ 2+ требует ISH. Не используйте эти ветви при DCIS. Для каждой схемы обязательны дополнительные критерии, включая мутации и линию терапии.</p>' : ''}
+    ${profiles.length ? '<div class="therapy-choices" role="group" aria-label="Профиль или клиническая группа">'+buttons+'<button type="button" data-action="profile" aria-pressed="false" data-value="all">Все схемы</button></div>' : '<p class="fine">Отдельных дозовых схем пока нет. Выберите ситуацию для просмотра тактики.</p><div class="therapy-choices" role="group" aria-label="Ситуация">'+stages.map(s => '<button type="button" data-action="profile" aria-pressed="false" data-value="'+esc(s)+'">'+esc(stageLabel(c,s))+'</button>').join('')+'</div>'}
+    ${profiles.length && options ? '<label class="field">Стадия или ситуация<select data-change="therapyFilter" id="therapyContext"><option value="">'+(profiles.length?'Все ситуации':'Выберите ситуацию')+'</option>'+options+'</select></label>' : ''}
+    ${profiles.length ? '<input id="therapySearch" class="search" data-input="therapyFilter" aria-label="Искать в схемах этой опухоли" placeholder="Препарат, маркер или схема…">' : ''}
+    <div id="therapyHits" aria-live="polite"></div>
+    <p class="fine">Навигатор по опубликованным примерам. Уточните линию, предшествующее лечение, критерии отбора и противопоказания. ${c.therapyGuide ? treatmentSource(c.therapyGuide,'RUSSCO 2026') : ''}</p>
+    ${profiles.length ? grlsLegend : ''}
+  </section>`;
+}
+function selectProfile(button) {
+  const active = button.getAttribute('aria-pressed') !== 'true';
+  allNodes('.therapy-choices button').forEach(b => b.setAttribute('aria-pressed',String(active && b === button)));
+  therapyFilter();
+}
+function profileSearch(text) {
+  return normalizeRegimenSearch(text.replace(/(HER2|ER|PR|ALK|ROS1|SSTR|CD\d+)\s*([+−-])/gi,
+    (_,marker,sign) => marker + (sign==='+' ? ' положительный' : ' отрицательный')));
+}
+function therapyFilter() {
+  const c = DATA.find(card => card.id===state.card);
+  const value = $('.therapy-choices [aria-pressed="true"]')?.dataset.value;
+  const selection = c.therapyProfiles?.[value];
+  const stage = $('#therapyContext')?.value || (!c.therapyProfiles ? value : '');
+  const query = profileSearch($('#therapySearch')?.value ?? '');
+  const hits = $('#therapyHits');
+  if (!stage && !query && !value) { hits.innerHTML = ''; return; }
+  if (!c.therapyProfiles) {
+    hits.innerHTML = '<p>'+drugText(c[stage])+'</p>'+renderStageSituations(c.stageSituations?.[stage]);
+    return;
+  }
+  const results = [];
+  for (const row of REGIMEN_INDEX) {
+    if (row.card !== c) continue;
+    const key = regimenKey(row.protocol);
+    if (selection && !selection[1].includes(key)) continue;
+    const labels = c.therapyProfiles.filter(([,keys]) => keys.includes(key)).map(([name])=>name);
+    const text = profileSearch([row.protocol.regimen,...row.protocol.drugs,...labels].join(' '));
+    if (!query.split(' ').every(word => text.includes(word))) continue;
+    const contexts = row.contexts.filter(ctx => !stage || ctx.href.split('/')[2]===stage);
+    if (!contexts.length) continue;
+    results.push('<div class="therapy-hit"><strong>'+drugText(row.protocol.regimen)+'</strong>'+protocolStatus(row.protocol)+'<div class="actions">'+contexts.map(ctx => '<a href="'+esc(ctx.href)+'">'+esc(ctx.label)+' →</a>').join('')+'</div></div>');
+  }
+  hits.innerHTML = results.length ? '<p class="fine">Схем в подборке — '+results.length+'. Откройте ситуацию для просмотра доз и условий.</p>'+results.join('') : '<p>В подборке нет схем с таким сочетанием. Это не означает отсутствия лечения. Сверьте тактику ниже.</p>';
+}
+
 function drugLink(drug) {
-  return `<a href="#regimens/drugs/${esc(drug.id)}">Карточка · ${esc(drug.name)}</a>`;
+  return `<a href="#regimens/drugs/${esc(drug.id)}">Карточка · ${drugText(drug.name)}</a>`;
 }
 
 function protocolDrugLinks(protocol) {
@@ -2951,7 +3027,7 @@ function drugPage() {
   const links = rows.flatMap(row => row.contexts.map(context =>
     [context.href, `${row.card.title} · ${context.label} — ${row.protocol.regimen}`]));
   for (const [href, label] of drug.related ?? []) links.push([href, label]);
-  return `${back}<h1>${esc(drug.name)}</h1>
+  return `${back}<h1>${drugText(drug.name)}</h1>${registryNote(drug)}
     <p class="muted">МНН · ${esc(drug.group)}</p>
     <section class="panel"><h2>Механизм действия</h2><p>${esc(drug.mechanism)}</p></section>
     <p class="fine">Приведены отдельные клинические ситуации и режимы. Регистрационные показания и условия применения зависят от инструкции и страны. Для применения в РФ сверьте инструкцию конкретного препарата в <a href="https://grls.rosminzdrav.ru/">ГРЛС</a>.</p>
@@ -2988,12 +3064,12 @@ function regimenIndexPage() {
     </div>
     <p class="fine">Фильтры «Линия» и «Цель или этап» используют обозначения из названия схемы. Показания уточняйте в карточке.</p>
     <p id="regimenCount" class="muted" role="status"></p>`}
-    <div id="regimenResults"></div>`);
+    ${grlsLegend}<div id="regimenResults"></div>`);
 }
 
 function regimenResult(row) {
   return `<article class="panel regimen-result">
-    <h3>${esc(row.protocol.regimen)}</h3>
+    <h3>${drugText(row.protocol.regimen)}</h3>${protocolStatus(row.protocol)}
     <p class="muted">${esc([row.card.title, ...row.lines, ...row.purposes].join(' · '))}</p>
     <div class="actions">${row.contexts.map(context =>
       `<a class="btn secondary" href="${esc(context.href)}">${esc(context.label)}</a>`).join('')}</div>
@@ -3020,7 +3096,7 @@ function filterRegimenIndex() {
       });
     }).sort((a, b) => a.name.localeCompare(b.name, 'ru'));
     results.innerHTML = matches.map(drug =>
-      `<a class="item drug-card-link" href="#regimens/drugs/${esc(drug.id)}"><strong>${esc(drug.name)}</strong><span aria-hidden="true">→</span></a>`
+      `<a class="item drug-card-link" href="#regimens/drugs/${esc(drug.id)}"><strong>${drugText(drug.name)}</strong><span aria-hidden="true">→</span></a>`
     ).join('') || '<p role="status">Препараты не найдены. <a href="#regimens">Искать в схемах лечения</a></p>';
     return;
   }
@@ -4614,11 +4690,11 @@ function stageExtras(c, stage = state.stage) {
 
 function renderDrugContent(id, stage, intro, drugNote = STAGE_DRUG_NOTES[id]?.[stage]) {
   const regimens = regimensFor(id, stage);
-  return `${intro ? `<p>${esc(intro[0])} ${treatmentSource(intro[1], 'Источник')}</p>` : ''}
-    ${regimens.length && drugNote ? `<p>${esc(drugNote[0])} ${treatmentSource(drugNote[1], 'Источник')}</p>` : ''}
+  return `${intro ? `<p>${drugText(intro[0])} ${treatmentSource(intro[1], 'Источник')}</p>` : ''}
+    ${regimens.length && drugNote ? `<p>${drugText(drugNote[0])} ${treatmentSource(drugNote[1], 'Источник')}</p>` : ''}
     ${regimens.length
-      ? `<p class="fine">Опубликованные режимы для клинической сверки. Применимость и регистрация зависят от показания и страны.</p>${regimens.map(renderRegimen).join('')}`
-      : `<div class="notice" style="margin:10px 0">${drugNote ? `${esc(drugNote[0])} ${treatmentSource(drugNote[1], 'Источник')}` : 'Дозовый протокол для этой ситуации в карточке отсутствует. См. описание лечебной тактики и источники.'}</div>`}`;
+      ? `<p class="fine">Опубликованные режимы для клинической сверки. Применимость и регистрация зависят от показания и страны.</p>${grlsLegend}${regimens.map(renderRegimen).join('')}`
+      : `<div class="notice" style="margin:10px 0">${drugNote ? `${drugText(drugNote[0])} ${treatmentSource(drugNote[1], 'Источник')}` : 'Дозовый протокол для этой ситуации в карточке отсутствует. См. описание лечебной тактики и источники.'}</div>`}`;
 }
 
 function renderSurgeryContent(surgery) {
@@ -6224,11 +6300,22 @@ const clickActions = new Map(Object.entries({
   view: button => view(button.dataset.value, button.dataset.id),
   toggleFav: button => toggleFav(button.dataset.value),
   print: () => window.print(),
+  profile: selectProfile,
   setStage: button => setStage(button.dataset.value),
   setTreatmentTab: button => setTreatmentTab(button.dataset.value),
   dismissDisclaimer: button => button.closest('.entry-disclaimer')?.remove(),
 }));
 document.addEventListener('click', event => {
+  const direct = event.target.closest('.therapy-hit a');
+  if (direct && direct.hash === location.hash) {
+    const target = document.getElementById('regimen-' + direct.hash.split('/').pop());
+    if (target) {
+      event.preventDefault();
+      target.focus();
+      target.scrollIntoView({block:'start'});
+    }
+    return;
+  }
   const button = event.target.closest('button[data-action]');
   if (button) clickActions.get(button.dataset.action)?.(button);
 });
@@ -6239,7 +6326,7 @@ const fieldActions = new Map(Object.entries({
   filterMarkers: field => filterMarkers(field.value),
   filterImagingRads: field => filterImagingRads(field.value),
   filterCtcae: field => filterCtcae(field.value),
-  listCards, filterRegimenIndex, filterStaging, updateDeauville, updateAnthracyclines,
+  therapyFilter, listCards, filterRegimenIndex, filterStaging, updateDeauville, updateAnthracyclines,
   updateMascc, updateCisne, updateR2iss, khorana, child, imdc,
 }));
 for (const type of ['input', 'change']) {

@@ -63,3 +63,15 @@ button:focus-visible,a:focus-visible{outline:2px solid #555;outline-offset:3px}
 .drug-card-link{text-decoration:none;gap:12px;overflow-wrap:anywhere}
 .drug-schemes{padding-left:1.2em;line-height:1.5;overflow-wrap:anywhere}
 .drug-schemes li{margin:12px 0}
+
+.therapy-finder h2{margin-top:0}
+.therapy-choices{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.therapy-choices button{background:#f7f8f8;border:1px solid #d7dada;color:#222;border-radius:12px;font:inherit;font-size:.92rem;padding:9px 12px;cursor:pointer;overflow-wrap:anywhere;max-width:100%}
+.therapy-choices button[aria-pressed=true]{background:#202523;color:#fff;border-color:#202523}
+.therapy-finder select,.therapy-finder input{width:100%;max-width:100%;min-width:0}
+.therapy-hit{padding:12px 0;border-top:1px solid #ddd;overflow-wrap:anywhere}
+.therapy-hit .actions{gap:14px;margin:8px 0 0}
+.therapy-hit a{padding:5px 0}
+.ru-absent{background:#f5edbc;color:#493f1b;border-radius:3px;padding:0 .12em;box-decoration-break:clone}
+.ru-flag{display:block;margin:6px 0;line-height:1.5}
+@media print{.therapy-finder{display:none}.ru-absent{print-color-adjust:exact}}
