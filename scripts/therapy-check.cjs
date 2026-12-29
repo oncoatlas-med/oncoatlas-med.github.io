@@ -59,8 +59,10 @@ if(process.argv.includes('--browser'))(async()=>{
        function visit(i,a){
          if(i===rules.length){
            scenarios++;
-           treatmentInput=a;
-           const steps=courseSteps(c,stage,a);
+           const hr=a.hr?.match(/^ER([+−]) PR([+−])$/);
+           treatmentInput=hr?{...a,er:hr[1],pr:hr[2]}:a;
+           const steps=courseSteps(c,stage,treatmentInput);
+           if(steps.some(([label,body])=>!label||!body||typeof body!=='string'))failures.push(c.id+' '+stage+' invalid step');
            if(steps.length>1){
              paths.add(c.id+':'+stage);
              covered.add(c.id);
@@ -85,6 +87,7 @@ if(process.argv.includes('--browser'))(async()=>{
          if(activeFields(c,stage,a).includes(f))for(const value of optionsFor(c,stage,f))visit(i+1,{...a,[f.id]:value});
        }
        visit(0,{});
+       if(!paths.has(c.id+':'+stage))failures.push('no pathway '+c.id+':'+stage);
        for(const p of available){
          if(!seen.has(regimenKey(p)))failures.push(c.id+' '+stage+' unreachable '+p.regimen);
          directProtocol=regimenKey(p);
@@ -116,6 +119,17 @@ if(process.argv.includes('--browser'))(async()=>{
      [7,'II',{op:'Резектабельна',hist:'Аденокарцинома'},/FLOT/,/Тислелизумаб/],
      [11,'III',{op:'Нерезектабельна'},null,/./],
      [24,'III',{kit:'PDGFRA D842V'},null,/иматиниб/i],
+     [10,'III',{op:'Резектабельна'},/BILCAP/,/TOPAZ/],
+     [10,'III',{op:'Нерезектабельна'},/TOPAZ/,/BILCAP/],
+     [16,'III',{hist:'Серозный high-grade',debulk:'Вероятно полное удаление'},/GOG-0218/,/Нирапариб/],
+     [16,'III',{hist:'Серозный high-grade',debulk:'Полное удаление маловероятно'},/Паклитаксел/i,/GOG-0218/],
+     [36,'II',{op:'Резектабельна'},null,/MAPS|KEYNOTE-483/],
+     [36,'III',{op:'Нерезектабельна'},/KEYNOTE-483/,/Хирургическая резекция/],
+     [48,'I',{nodes:'Нет этих признаков'},null,/цисплатин/i],
+     [84,'IV',{op:'Возможна полная резекция'},null,/ифосфамид/i],
+     [103,'Классическая или эндемическая',{form:'Эндемическая'},null,/доксорубицин/i],
+     [108,'Низкий риск',{del5q:'Отрицательный',rs:'Отрицательный'},/Иметелстат/,/Леналидомид|Луспатерцепт/],
+     [114,'II',{cd20:'Отрицательный'},null,/Ритуксимаб/],
      [7,'IV',{hist:'Плоскоклеточный рак'},/Тислелизумаб/,/FOLFOX/],
      [8,'IV',{dna:'Соматический BRCA1/2 или PALB2'},/цисплатин/i,/олапариб/i],
      [10,'IV',{fgfr:'Положительный'},/Пемигатиниб/,/Занидатамаб/],
@@ -224,7 +238,8 @@ if(process.argv.includes('--browser'))(async()=>{
  await set('op','Резектабельна');
  assert.match(await page.locator('.course').innerText(),/Нефрэктомия/);
  await set('op','Нерезектабельна');
- assert.equal(await page.locator('.course li').count(),0);
+ assert.doesNotMatch(await page.locator('.course').innerText(),/Нефрэктомия/);
+ assert.match(await page.locator('.course').innerText(),/неоперабельном процессе/);
  assert.equal(await titles(),'');
  await go('c016','III');
  await set('hist','Серозный high-grade');
@@ -237,7 +252,8 @@ if(process.argv.includes('--browser'))(async()=>{
  assert.match(await page.locator('.course li').last().innerText(),/Нирапариб/);
  await set('hist','Серозный low-grade');
  assert.equal(await page.locator('[data-field=debulk]').count(),0);
- assert.equal(await page.locator('.course li').count(),0);
+ assert.match(await page.locator('.course').innerText(),/эндокринной поддержки/);
+ assert.doesNotMatch(await titles(),/Нирапариб|GOG-0218/);
  await go('c012','II');
  await set('op','Резектабельна');
  assert.match(await page.locator('.course aside').innerText(),/тримодальная/);
