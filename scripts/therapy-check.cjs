@@ -42,6 +42,7 @@ if(process.argv.includes('--browser'))(async()=>{
  const result=await page.evaluate(()=>{
    const failures=[];
    let scenarios=0, contexts=0;
+   const paths=new Set(), covered=new Set(), routeKeys=new Set(), linkedKeys=new Set();
    for(const c of DATA) {
      state.card=c.id;
      const rules=treatmentRules[c.id]??[];
@@ -58,6 +59,21 @@ if(process.argv.includes('--browser'))(async()=>{
        function visit(i,a){
          if(i===rules.length){
            scenarios++;
+           treatmentInput=a;
+           const steps=courseSteps(c,stage,a);
+           if(steps.length>1){
+             paths.add(c.id+':'+stage);
+             covered.add(c.id);
+           }
+           if(clinicalCourses[c.id])for(const [title,description,keys=[]] of clinicalCourses[c.id](stage,a)){
+             if(!title||!description)failures.push(c.id+' empty step');
+             for(const key of keys){
+               const ref=c.id+':'+key;
+               routeKeys.add(ref);
+               if(eligibleProtocols(c,stage,a).some(p=>regimenKey(p)===key))linkedKeys.add(ref);
+             }
+           }
+           treatmentInput={};
            for(const p of eligibleProtocols(c,stage,a)){
              if(!available.includes(p))failures.push(c.id+' wrong stage');
              seen.add(regimenKey(p));
@@ -95,6 +111,11 @@ if(process.argv.includes('--browser'))(async()=>{
      [5,'IV',{ras:'RAS mut'},null,/Панитумумаб|Тукатиниб/],
      [6,'IV',{her:'Положительный',cps:'≥1'},/Пембролизумаб/,/Золбетуксимаб/],
      [6,'IV',{her:'Отрицательный',cldn:'Положительный'},/Золбетуксимаб/,/трастузумаб/i],
+     [3,'II',{extent:'Ограниченная',local:'Показана радикальная ХЛТ'},/ADRIATIC/,/Адъювантная/],
+     [7,'III',{op:'Нерезектабельна',hist:'Аденокарцинома'},null,/FLOT/],
+     [7,'II',{op:'Резектабельна',hist:'Аденокарцинома'},/FLOT/,/Тислелизумаб/],
+     [11,'III',{op:'Нерезектабельна'},null,/./],
+     [24,'III',{kit:'PDGFRA D842V'},null,/иматиниб/i],
      [7,'IV',{hist:'Плоскоклеточный рак'},/Тислелизумаб/,/FOLFOX/],
      [8,'IV',{dna:'Соматический BRCA1/2 или PALB2'},/цисплатин/i,/олапариб/i],
      [10,'IV',{fgfr:'Положительный'},/Пемигатиниб/,/Занидатамаб/],
@@ -123,7 +144,8 @@ if(process.argv.includes('--browser'))(async()=>{
      const titles=eligibleProtocols(c,s,a).map(p=>p.regimen).join(' ');
      if((include&&!include.test(titles))||exclude.test(titles))failures.push(c.id+' '+s+' '+JSON.stringify(a)+' '+titles.slice(0,80));
    }
-   return {failures,contexts,scenarios,fixtures:checks.length,ruleCards:Object.keys(treatmentRules).length};
+   for(const ref of routeKeys)if(!linkedKeys.has(ref))failures.push('unreachable step '+ref);
+   return {failures,contexts,scenarios,paths:paths.size,covered:covered.size,routeKeys:routeKeys.size,fixtures:checks.length,ruleCards:Object.keys(treatmentRules).length};
  });
  console.log(result);
  assert.deepEqual(result.failures,[]);
@@ -198,6 +220,43 @@ if(process.argv.includes('--browser'))(async()=>{
  await set('mmr','dMMR / MSI-H');
  assert.match(await titles(),/KEYNOTE-177/);
  assert.doesNotMatch(await titles(),/FOLFOXIRI/);
+ await go('c011','III');
+ await set('op','Резектабельна');
+ assert.match(await page.locator('.course').innerText(),/Нефрэктомия/);
+ await set('op','Нерезектабельна');
+ assert.equal(await page.locator('.course li').count(),0);
+ assert.equal(await titles(),'');
+ await go('c016','III');
+ await set('hist','Серозный high-grade');
+ await set('debulk','Вероятно полное удаление');
+ assert.equal(await page.locator('.course li').count(),3);
+ await set('debulk','Полное удаление маловероятно');
+ assert.equal(await page.locator('.course li').count(),4);
+ assert.match(await page.locator('.course li').first().innerText(),/неоадъювантную/);
+ await set('hrd','Положительный');
+ assert.match(await page.locator('.course li').last().innerText(),/Нирапариб/);
+ await set('hist','Серозный low-grade');
+ assert.equal(await page.locator('[data-field=debulk]').count(),0);
+ assert.equal(await page.locator('.course li').count(),0);
+ await go('c012','II');
+ await set('op','Резектабельна');
+ assert.match(await page.locator('.course aside').innerText(),/тримодальная/);
+ await set('op','Нерезектабельна');
+ assert.equal(await page.locator('.course .step-link').count(),0);
+ await go('c003','II');
+ await set('extent','Ограниченная');
+ await set('local','Показана радикальная ХЛТ');
+ assert.match(await titles(),/ADRIATIC/);
+ await set('local','cT1–2 N0, возможна резекция');
+ assert.doesNotMatch(await titles(),/ADRIATIC/);
+ await set('extent','Распространённая');
+ assert.equal(await page.locator('[data-field=local]').count(),0);
+ await go('c017','IV');
+ await set('m','IVB · M1');
+ await set('cps','≥1');
+ assert.match(await page.locator('.course li').last().innerText(),/KEYNOTE-826/);
+ await set('m','IVA · без M1');
+ assert.doesNotMatch(await page.locator('.course').innerText(),/KEYNOTE-826/);
  await go('c106','Резектабельная');
  await set('hist','Аденокистозная');
  assert.match(await page.locator('#stageContent').innerText(),/периневральн/);
