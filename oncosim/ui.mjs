@@ -1,0 +1,760 @@
+import { MockSimulationProvider } from './api.mjs'
+import { diseases, starts } from './patient.mjs'
+import {
+  questions,
+  tests,
+  procedures,
+  modalities,
+  hypotheses,
+  arms,
+  historyTypes,
+  loadAtlas,
+} from './catalog.mjs'
+import { describe } from './engine.mjs'
+import { supported } from './rules.mjs'
+
+const api = new MockSimulationProvider(),
+  $ = (q) => document.querySelector(q)
+const root = $('#root'),
+  dialog = $('dialog'),
+  panel = $('#panel')
+let s,
+  records,
+  atlas = [],
+  busy = false,
+  page = 'visit',
+  timer
+const h = (x) =>
+  String(x ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('>', '&gt;')
+const btn = (id, label, cls = '') =>
+  `<button type="button" data-go="${id}" class="${cls}">${label}</button>`
+const field = (key, title, list, val) =>
+  `<label>${title}<select name="${key}">${list.map((v) => `<option ${v == val ? 'selected' : ''}>${h(v)}</option>`).join('')}</select></label>`
+const num = (key, title, val, min = 1, max = 100, step = 1) =>
+  `<label>${title}<input type="number" name="${key}" required min="${min}" max="${max}" step="${step}" value="${val}"></label>`
+const form = (id, html, label = 'Сохранить') =>
+  `<form id="${id}">${html}<button class="primary wide">${label}</button></form>`
+const modes = ['Учебный', 'Экзаменационный']
+function popup(title, html) {
+  document.body.append($('#error'))
+  $('#error').hidden = true
+  panel.innerHTML =
+    '<div class="row"><h2>' +
+    title +
+    '</h2>' +
+    btn('close', 'Закрыть', 'plain') +
+    '</div>' +
+    html
+  if (!dialog.open) dialog.showModal()
+  dialog.scrollTop = 0
+}
+function error(e) {
+  const el = $('#error')
+  ;(dialog.open ? panel : document.body).append(el)
+  el.hidden = false
+  el.textContent = e.message || e
+  clearTimeout(timer)
+  timer = setTimeout(() => (el.hidden = true), 4400)
+}
+const icon = (n) =>
+  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="' +
+  [
+    'M4 4h16v12H9l-5 4z M8 8h8M8 12h4',
+    'M5 3v7a5 5 0 0010 0V3M4 3h3m6 0h3M10 15v1a5 5 0 0010 0v-3M18 10a2 2 0 104 0 2 2 0 10-4 0',
+    'M8 3h8m-6 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',
+    'M4 18L18 4m-3-1 6 6M3 21l4-1L19 8l-3-3L4 17z',
+    'M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5',
+    'M8 11a4 4 0 100-8 4 4 0 100 8M1 21a7 7 0 0114 0m0-17a4 4 0 010 7m2 3q5 1 5 7',
+    'M5 12l7-7a5 5 0 017 7l-7 7a5 5 0 01-7-7M9 8l7 7',
+    'M2 12h5l3-8 4 16 3-8h5',
+    'M5 21V4h14v17zM9 9h6M9 13h6M9 17h3',
+  ][n] +
+  '"/></svg>'
+async function menu() {
+  records = await api.list()
+  s = null
+  page = 'visit'
+  const unfinished = records.filter((x) => x.score == null)
+  $('#status').textContent = 'Симулятор'
+  root.innerHTML = `<section class="hero"><div><small>ОНКОАТЛАС &nbsp; / &nbsp; КЛИНИЧЕСКАЯ ПРАКТИКА</small><h1>Виртуальный<br>онкологический пациент</h1><p>Проведите консультацию, соберите доказательства, составьте план лечения и проследите за состоянием пациента.</p><div class="buttons">${btn('new', '＋ Новый пациент', 'primary')}${unfinished.length ? btn('open:' + unfinished[0].id, 'Продолжить случай →') : ''}</div></div><img src="patient.webp" alt=""></section>
+ <div class="menu">${btn('history', icon(8) + 'История прохождений <b>' + records.length + ' ›</b>')}${btn('stats', icon(7) + 'Статистика <b>›</b>')}</div>
+ <section class="note"><strong>Версия 0.1</strong> &nbsp; РМЖ — от первого обращения до наблюдения. НМРЛ и рак ободочной кишки — диагностика и стадирование. Случаи сохраняются только в этом браузере.</section>`
+}
+function newCase() {
+  popup(
+    'Новый пациент',
+    form(
+      'newcase',
+      field('choice', 'Нозология', ['Случайная', ...diseases], diseases[0]) +
+        field('start', 'Начальная ситуация', starts) +
+        field('mode', 'Режим', modes) +
+        '<p>В учебном режиме доступны подсказки. На экзамене разбор откроется после завершения.</p><details><summary>Повторить по seed</summary>' +
+        num(
+          'seed',
+          'Число для воспроизведения',
+          crypto.getRandomValues(new Uint32Array(1))[0],
+          0,
+          4294967295,
+        ) +
+        '</details>',
+      'Начать консультацию',
+    ),
+  )
+}
+const card = (e) =>
+  `<article><small>День ${e.day} · ${historyTypes[e.group]}</small><b>${h(e.title)}</b>${h(e.text)}</article>`
+function chart() {
+  if (!s.chart.length) return ''
+  const top = Math.max(1, ...s.chart.map((v) => v.mm))
+  return (
+    '<h3>Сумма диаметров, мм</h3><table><thead><tr><th>День</th><th>мм</th><th>Динамика</th></tr></thead><tbody>' +
+    s.chart
+      .map(
+        (v) =>
+          '<tr><td>' +
+          v.day +
+          '</td><td>' +
+          v.mm +
+          '</td><td><meter max="' +
+          top +
+          '" value="' +
+          v.mm +
+          '"></meter></td></tr>',
+      )
+      .join('') +
+    '</tbody></table>'
+  )
+}
+const journal = () => s.log.slice().reverse().map(card).join('')
+const toolNames = [
+  'Опрос пациента',
+  'Осмотр',
+  'Исследования',
+  'Биопсия и морфология',
+  'Диагноз и TNM',
+  'Специалисты',
+  'План лечения',
+  'Контроль и помощь',
+]
+const tools = ['ask', 'exam', 'lab', 'bio', 'dx', 'consult', 'plan', 'control']
+const hint = () =>
+  !s.asked.length
+    ? 'Начните с жалоб и влияния симптомов на активность.'
+    : !s.known.exam
+      ? 'Сопоставьте анамнез с данными осмотра.'
+      : !s.tissue
+        ? 'Локализуйте очаг и выберите способ получения ткани.'
+        : !s.known.hist
+          ? 'Проверьте, направлен ли материал на гистологию.'
+          : !s.diagnosis
+            ? 'Каких данных не хватает для оценки распространённости и биологии опухоли?'
+            : 'Проверьте полноту данных перед консилиумом и план контроля.'
+function workspace() {
+  dialog.close()
+  document.body.append($('#error'))
+  window.scrollTo(0, 0)
+  if (s.result) return review()
+  $('#status').textContent = modes[s.mode] + ' · День ' + s.day
+  const events = s.log.filter((e) => e.group === 2 || e.group === 5)
+  const last = s.log.at(-1)
+  const attention = s.urgent || s.reading
+  root.innerHTML = `<div class="row heading">${btn('menu', '‹ Меню', 'plain')}<small>✓ Сохранено на устройстве</small>${btn('finish', 'Завершить случай', 'plain')}</div>
+ <div class="mobile">${['Карта', 'Приём', 'Инструменты'].map((t, i) => btn('tab:' + i, t, page === ['file', 'visit', 'tools'][i] ? 'selected' : '')).join('')}</div>
+ <div class="desk ${page}">
+ <section class="file"><h2>${icon(8)} Карта пациента</h2><h3>${h(s.name)}</h3><p>${s.asked.includes(0) ? h(s.log.find((e) => e.title === questions[0]).text) : 'Возраст не уточнён'} · Женщина</p>
+ <div class="note">${h(s.log[0].text)}</div>
+ ${s.diff.length ? '<h4>Гипотезы</h4>' + h(s.diff.join(', ')) : ''}
+ ${
+   s.asked.length
+     ? '<details><summary>Анамнез · ' +
+       s.asked.length +
+       '</summary>' +
+       s.log
+         .filter((e) => e.group === 1)
+         .map(card)
+         .join('') +
+       '</details>'
+     : ''
+ }
+ ${s.diagnosis ? card(s.log.findLast((e) => e.title === 'Клиническое заключение')) : ''}
+ <h4>Результаты · ${events.length}</h4>${events.slice(-2).reverse().map(card).join('') || '<p>Заключений пока нет</p>'}
+ ${btn('journal', 'Вся карта и журнал →', 'wide')}${chart()}</section>
+ <section class="visit"><h2>${icon(0)} Консультация</h2>
+ <div class="conversation"><img src="patient.webp" alt="Пациентка на консультации"><div>
+ <small>${h(s.name)}</small><div class="bubble">${h(s.log[0].text)}</div>
+ ${last.group === 1 ? '<div class="bubble mine">' + h(last.title) + '</div><div class="bubble">' + h(last.text) + '</div>' : ''}
+ ${btn('ask', 'Задать вопрос ›', 'wide')}</div></div>
+ ${last.group > 1 ? card(last) : ''}
+ ${
+   attention
+     ? '<div class="urgent">' +
+       btn(
+         s.urgent ? 'triage' : 'read',
+         s.urgent
+           ? 'Срочно • оценить осложнение'
+           : 'Интерпретировать результат',
+         'primary wide',
+       ) +
+       '</div>'
+     : '<div class="next">' +
+       (s.waiting.length
+         ? '<p>Ожидается • ' + s.waiting.join(', ') + '</p>'
+         : '') +
+       (s.active ? '<p>Выполняется лечебный план</p>' : '') +
+       (s.hasNext
+         ? btn('next', 'Перейти к следующему событию →', 'primary wide')
+         : '<p>Выберите действие в инструментах врача</p>') +
+       '</div>'
+ }
+ ${s.mode ? '' : '<details><summary>Подсказка преподавателя</summary><p>' + h(s.advice || hint()) + '</p></details>'}</section>
+ <section class="tools"><h2>${icon(4)} Инструменты</h2>${tools.map((id, i) => btn(id, icon(i) + toolNames[i] + '<b>›</b>', 'tool')).join('')}
+ <p>${s.diagnosticOnly ? 'Лечение не моделируется.' : 'Данные учебного случая'}</p>
+ ${btn('refs', 'Шкалы и калькуляторы ↗', 'plain')}</section></div>`
+}
+function review() {
+  const r = s.result
+  $('#status').textContent = 'Разбор случая'
+  root.innerHTML =
+    '<section class="review">' +
+    btn('menu', '‹ Главное меню', 'plain') +
+    '<h1>Разбор случая · ' +
+    r.score +
+    '%</h1><small>Выполнение учебных критериев • seed ' +
+    s.seed +
+    '</small><p>' +
+    h(r.profile) +
+    '</p><h2>Клинические решения</h2>' +
+    r.criteria
+      .map(
+        ([x, y]) =>
+          '<article>' +
+          (y ? '✓ Выполнено' : '○ Не подтверждено') +
+          ' — ' +
+          x +
+          '</article>',
+      )
+      .join('') +
+    '<h2>Проверка безопасности</h2>' +
+    h(
+      r.flags.join('. ') ||
+        'Срабатываний нет. Проверка неполная и не подтверждает безопасность.',
+    ) +
+    '<h2>Возможная тактика</h2>' +
+    r.alternative +
+    chart() +
+    '<p>Баллы не зависят от исхода. Невыполненные этапы при раннем завершении остаются незачтёнными.</p>' +
+    btn('refs', 'Источники и ограничения') +
+    '<details><summary>Все решения и результаты</summary>' +
+    journal() +
+    '</details></section>'
+}
+function diagnosis() {
+  const d = s.diagnosis || {}
+  popup(
+    'Диагноз и стадирование',
+    form(
+      'diff',
+      hypotheses
+        .map(
+          (x) =>
+            '<label class="check"><input type="checkbox" name="hyp" value="' +
+            x +
+            '" ' +
+            (s.diff.includes(x) ? 'checked' : '') +
+            '>' +
+            x +
+            '</label>',
+        )
+        .join(''),
+      'Зафиксировать гипотезы',
+    ) +
+      '<h3>Исходный клинический диагноз</h3>' +
+      form(
+        'diagnose',
+        field('dx', 'Нозология', hypotheses, d.dx) +
+          field(
+            'hist',
+            'Гистология',
+            [
+              'Не определена',
+              'Карцинома неспециального типа',
+              'Дольковая карцинома',
+              'Аденокарцинома',
+              'Плоскоклеточная карцинома',
+            ],
+            d.hist,
+          ) +
+          field(
+            'phenotype',
+            'Фенотип',
+            [
+              'Не определён',
+              'HR+ HER2−',
+              'HR+ HER2+',
+              'HR− HER2+',
+              'Тройной негативный',
+              'Не применимо',
+            ],
+            d.phenotype,
+          ) +
+          '<div class="grid">' +
+          ['T', 'N', 'M']
+            .map((k, i) =>
+              field(
+                k,
+                k,
+                [
+                  ['X', '0', '1', '2', '2a', '2b', '3', '4'],
+                  ['X', '0', '1', '2', '3'],
+                  ['X', '0', '1'],
+                ][i],
+                d[k],
+              ),
+            )
+            .join('') +
+          '</div>' +
+          field(
+            'stage',
+            'Анатомическая стадия',
+            [
+              'Не определена',
+              'IA',
+              'IB',
+              'IIA',
+              'IIB',
+              'IIIA',
+              'IIIB',
+              'IIIC',
+              'IV',
+            ],
+            d.stage,
+          ) +
+          field('ecog', 'ECOG', ['Не оценён', 0, 1, 2, 3, 4], d.ecog) +
+          field('arm', 'Резектабельность', ['Не оценена', ...arms], d.arm),
+      ),
+  )
+}
+const adjust = () =>
+  num('percent', 'Доля от плановой дозы, %', 100, 1, 100) +
+  num('delay', 'Отсрочка, дней', 0, 0, 60) +
+  field('support', 'Сопровождение', [
+    'Без сопровождения',
+    'Антиеметики',
+    'Антиеметики и Г-КСФ',
+    'Г-КСФ',
+  ])
+function plan() {
+  if (s.diagnosticOnly)
+    return popup(
+      'План лечения',
+      'В этой диагностической модели лечение не поддерживается. Доступны обследование, заключение, консилиум и разбор.',
+    )
+  popup(
+    'План лечения',
+    (s.active
+      ? '<p>Активный этап</p>' +
+        s.current.map((x) => '<article>' + h(x) + '</article>').join('') +
+        (s.canAdjust ? btn('adjust', 'Коррекция цикла') : '') +
+        btn('stop', 'Остановить план')
+      : '') +
+      s.plan
+        .map(
+          (a, i) =>
+            (i
+              ? '<center>' +
+                (a.parallel ? '＋ одновременно' : '↓') +
+                '</center>'
+              : '') +
+            '<article><b>' +
+            modalities[a.type] +
+            '</b>' +
+            h(describe(a)) +
+            '<div class="buttons">' +
+            (i
+              ? btn('up:' + i, '↑') +
+                btn(
+                  'parallel:' + i,
+                  a.parallel ? 'Последовательно' : 'Параллельно',
+                )
+              : '') +
+            (i < s.plan.length - 1 ? btn('down:' + i, '↓') : '') +
+            btn('remove:' + i, 'Удалить') +
+            '</div></article>',
+        )
+        .join('') +
+      '<h3>Добавить этап</h3>' +
+      modalities.map((x, i) => btn('add:' + i, '＋ ' + x, 'wide')).join('') +
+      '<p>Параллельный запуск возможен для ЛТ и системного этапа. Совместимость автоматически не проверяется.</p>' +
+      (s.plan.length && !s.active
+        ? btn('run', 'Запустить план', 'primary wide')
+        : ''),
+  )
+}
+function add(i) {
+  const body = [
+    field('label', 'Каталог', ['Схемы', 'Препараты']) +
+      '<label>Поиск<input id="search" placeholder="Название или МНН"></label><label>Выбор<select required name="id"></select></label><p id="details"></p>' +
+      '<label>Плановая доза и единицы по компонентам<input required maxlength="350" pattern=".*[0-9].*" title="Укажите числовую дозу с единицами" name="dose" placeholder="Учебная запись без персональных данных"></label>' +
+      num('line', 'Линия', s.line || 1, 1, 20) +
+      num('cycles', 'Число циклов', 1, 1, 40) +
+      num('interval', 'Интервал, дней', 21, 7, 90) +
+      adjust(),
+    field('op', 'Операция', procedures) +
+      field('volume', 'Объём', [
+        'Сектор с краями',
+        'Вся железа',
+        'Железа с сохранением кожи',
+      ]) +
+      field('axilla', 'Лимфодиссекция', [
+        'Без вмешательства',
+        'БСЛУ',
+        'Аксиллярная диссекция',
+      ]) +
+      field('recon', 'Реконструкция', [
+        'Без реконструкции',
+        'Имплант',
+        'Аутологичная',
+      ]) +
+      '<p>Лобэктомия и колэктомия вне модели.</p>',
+    field('method', 'Метод', ['3D-CRT', 'IMRT', 'VMAT']) +
+      field('goal', 'Цель', ['Адъювантная', 'Паллиативная', 'Радикальная']) +
+      field('field', 'Область', [
+        'Молочная железа',
+        'Грудная стенка',
+        'Железа и регионарные узлы',
+        'Кости',
+      ]) +
+      num('rod', 'РОД, Гр', '', 0.1, 30, 0.01) +
+      num('sod', 'СОД, Гр', '', 0.1, 100, 0.01) +
+      num('fractions', 'Число фракций', '', 1, 70),
+  ]
+  popup(
+    modalities[i],
+    form(
+      'add',
+      '<input type="hidden" name="type" value="' + i + '">' + body[i],
+      'Добавить в план',
+    ),
+  )
+  if (i === 0) {
+    const f = $('#add'),
+      sel = f.elements.id
+    function detail() {
+      const a = atlas.find((x) => x.id === sel.value)
+      $('#details').textContent = a
+        ? (supported(a) ? 'Демо-модель. ' : 'Ответ не поддерживается. ') +
+          a.details
+        : 'Нет совпадений'
+      f.querySelector('button').disabled = !a || !supported(a)
+    }
+    function refresh() {
+      const term = $('#search').value.toLowerCase()
+      sel.innerHTML = atlas
+        .filter(
+          (x) =>
+            x.kind === f.elements.label.value &&
+            x.name.toLowerCase().includes(term),
+        )
+        .map(
+          (x) => '<option value="' + h(x.id) + '">' + h(x.name) + '</option>',
+        )
+        .join('')
+      detail()
+    }
+    $('#search').oninput = f.elements.label.onchange = refresh
+    sel.onchange = detail
+    refresh()
+  }
+}
+const orders = (keys) =>
+  keys
+    .split(' ')
+    .map((k) =>
+      btn(
+        'order:' + k,
+        tests[k][0] +
+          (s.waiting.includes(tests[k][0]) ? ' · назначено' : '  ＋'),
+        'wide',
+      ),
+    )
+    .join('')
+async function send(action, key, value, again = false) {
+  s = await api.send(s.id, s.revision, { action, key, value })
+  page = 'visit'
+  workspace()
+  if (again) plan()
+}
+async function click(id) {
+  const [cmd, k] = id.split(':'),
+    i = +k
+  switch (cmd) {
+    case 'menu':
+      await menu()
+      break
+    case 'close':
+      dialog.close()
+      break
+    case 'new':
+      newCase()
+      break
+    case 'open':
+      s = await api.get(k)
+      workspace()
+      break
+    case 'history':
+      popup(
+        'История прохождений',
+        records
+          .map((v) =>
+            btn(
+              'open:' + v.id,
+              h(v.name) +
+                ' · ' +
+                modes[v.mode] +
+                ' · день ' +
+                v.day +
+                ' · ' +
+                (v.score == null ? 'Продолжить' : v.score + '%') +
+                '<br><small>' +
+                new Date(v.updated).toLocaleString('ru') +
+                '</small>',
+              'wide',
+            ),
+          )
+          .join('') || 'Случаев пока нет.',
+      )
+      break
+    case 'stats': {
+      const done = records.filter((v) => v.score != null)
+      popup(
+        'Статистика',
+        'Начато — ' +
+          records.length +
+          ' · завершено — ' +
+          done.length +
+          modes
+            .map((x, i) => {
+              const a = done.filter((v) => v.mode === i)
+              return (
+                '<p>' +
+                x +
+                ' · ' +
+                a.length +
+                ' случаев. Средняя оценка ' +
+                (a.length
+                  ? Math.round(a.reduce((t, v) => t + v.score, 0) / a.length) +
+                    '%'
+                  : '—') +
+                '</p>'
+              )
+            })
+            .join(''),
+      )
+      break
+    }
+    case 'tab':
+      page = ['file', 'visit', 'tools'][i]
+      workspace()
+      break
+    case 'journal':
+      popup('Карта и журнал', chart() + journal())
+      break
+    case 'ask':
+      popup(
+        'Опрос пациента',
+        questions
+          .map((x, j) =>
+            btn('question:' + j, (s.asked.includes(j) ? '✓ ' : '') + x, 'wide'),
+          )
+          .join(''),
+      )
+      break
+    case 'question':
+      return send('ask', i)
+    case 'exam':
+      return send('order', 'exam')
+    case 'lab':
+      popup(
+        'Исследования',
+        '<h3>Лаборатория</h3>' +
+          orders('cbc chem') +
+          '<h3>Визуализация</h3>' +
+          orders('echo mam us ct') +
+          '<h3>Эндоскопия</h3>' +
+          orders('colon bronch gast'),
+      )
+      break
+    case 'bio':
+      popup(
+        'Биопсия и морфология',
+        orders('core node lung bowel liver') +
+          '<h3>Анализ материала</h3>' +
+          orders('hist ihc genes'),
+      )
+      break
+    case 'consult':
+      popup('Специалисты', orders('surgeon radio cardio board'))
+      break
+    case 'control':
+      popup(
+        'Динамика и поддержка',
+        orders(s.diagnosticOnly ? 'restage pall' : 'restage follow pall') +
+          chart(),
+      )
+      break
+    case 'order':
+      return send('order', k)
+    case 'dx':
+      diagnosis()
+      break
+    case 'plan':
+      plan()
+      break
+    case 'add':
+      if (!i && !atlas.length) atlas = await loadAtlas()
+      add(i)
+      break
+    case 'up':
+    case 'down':
+    case 'remove':
+    case 'parallel':
+      return send('change', i, cmd, true)
+    case 'adjust':
+      popup('Коррекция предстоящего цикла', form('adjust', adjust()))
+      break
+    case 'stop':
+      popup(
+        'Смена тактики',
+        '<p>Удалить невыполненные этапы? Полученные результаты сохранятся.</p>' +
+          btn('cancelPlan', 'Остановить лечение'),
+      )
+      break
+    case 'cancelPlan':
+      return send('stop')
+    case 'run':
+    case 'next':
+      return send(cmd)
+    case 'read':
+      popup(
+        'RECIST 1.1 • таргетные очаги',
+        card(s.log.at(-1)) +
+          ['CR', 'PR', 'SD', 'PD', 'NE']
+            .map((x) => btn('score:' + x, x, 'wide'))
+            .join(''),
+      )
+      break
+    case 'score':
+      return send('read', null, k)
+    case 'triage':
+      popup(
+        'Неотложное состояние',
+        card(s.log.at(-1)) +
+          form(
+            'triage',
+            field('grade', 'CTCAE v5.0', [1, 2, 3, 4]) +
+              field('help', 'Решение', [
+                'Плановый визит',
+                'Срочная госпитализация',
+                'Продолжение цикла',
+              ]),
+          ),
+      )
+      break
+    case 'finish':
+      popup(
+        'Завершить случай?',
+        '<p>Продолжить его после разбора будет нельзя.</p>' +
+          btn('done', 'Получить разбор', 'primary'),
+      )
+      break
+    case 'done':
+      return send('finish')
+    case 'refs':
+      popup(
+        'ОнкоАтлас',
+        '<p>Справочные инструменты открываются отдельно.</p>' +
+          [
+            ['scales/ecog', 'ECOG'],
+            ['calculators/recist', 'RECIST 1.1'],
+            ['calculators/bsa', 'Площадь тела'],
+            [
+              'scales/ctcae',
+              'CTCAE v6.0 • в симуляции для лихорадки используется v5.0',
+            ],
+          ]
+            .map(
+              ([url, name]) =>
+                '<p><a href="../#' +
+                url +
+                '" target="_blank" rel="noopener">' +
+                name +
+                ' ↗</a></p>',
+            )
+            .join('') +
+          '<a href="https://github.com/oncoatlas-med/oncoatlas-med.github.io/tree/main/oncosim#readme" target="_blank" rel="noopener">Источники и ограничения ↗</a>',
+      )
+      break
+  }
+}
+async function submit(f) {
+  const data = new FormData(f),
+    a = Object.fromEntries(data)
+  for (const input of f.querySelectorAll(
+    'input[type=number],input[type=hidden]',
+  ))
+    a[input.name] = Number(input.value)
+  if (f.getAttribute('id') === 'newcase') {
+    s = await api.start({
+      choice: diseases.indexOf(a.choice),
+      start: starts.indexOf(a.start),
+      mode: modes.indexOf(a.mode),
+      seed: a.seed,
+    })
+    workspace()
+    return
+  }
+  if (f.getAttribute('id') === 'diagnose')
+    a.tnm = 'T' + a.T + 'N' + a.N + 'M' + a.M
+  if (f.getAttribute('id') === 'add' && a.type === 0) {
+    const item = atlas.find((x) => x.id === a.id)
+    a.name = item.name
+    a.reg = item.details.includes('Есть совпадение')
+  }
+  return send(
+    f.getAttribute('id'),
+    null,
+    f.getAttribute('id') === 'diff' ? data.getAll('hyp') : a,
+    f.getAttribute('id') === 'add',
+  )
+}
+async function safely(fn) {
+  if (busy) return
+  busy = true
+  try {
+    await fn()
+  } catch (e) {
+    error(e)
+  } finally {
+    busy = false
+  }
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-go]')
+  if (b) safely(() => click(b.dataset.go))
+})
+document.addEventListener('submit', (e) => {
+  e.preventDefault()
+  safely(() => submit(e.target))
+})
+dialog.onclose = () => {
+  const el = $('#error')
+  if (el) {
+    el.hidden = true
+    document.body.append(el)
+  }
+}
+safely(menu)
