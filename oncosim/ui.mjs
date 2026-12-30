@@ -1,3 +1,4 @@
+import { profiles } from './profiles.mjs'
 import { MockSimulationProvider } from './api.mjs'
 import { diseases, starts } from './patient.mjs'
 import {
@@ -74,15 +75,17 @@ const icon = (n) =>
     'M5 21V4h14v17zM9 9h6M9 13h6M9 17h3',
   ][n] +
   '"/></svg>'
+const portrait = i => `<span class="portrait face${i}" role="img" aria-label="Аватар ${i+1}"></span>`
+const portraits = Array.from({length:9}, (_,i) => portrait(i))
 async function menu() {
   records = await api.list()
   s = null
   page = 'visit'
   const unfinished = records.filter((x) => x.score == null)
   $('#status').textContent = 'Симулятор'
-  root.innerHTML = `<section class="hero"><div><small>ОНКОАТЛАС &nbsp; / &nbsp; КЛИНИЧЕСКАЯ ПРАКТИКА</small><h1>Виртуальный<br>онкологический пациент</h1><p>Проведите консультацию, соберите доказательства, составьте план лечения и проследите за состоянием пациента.</p><div class="buttons">${btn('new', '＋ Новый пациент', 'primary')}${unfinished.length ? btn('open:' + unfinished[0].id, 'Продолжить случай →') : ''}</div></div><img src="patient.webp" alt=""></section>
+  root.innerHTML = `<section class="hero"><div><small>ОНКОАТЛАС &nbsp; / &nbsp; КЛИНИЧЕСКАЯ ПРАКТИКА</small><h1>Виртуальный<br>онкологический пациент</h1><p>Проведите консультацию, соберите доказательства, составьте план лечения и проследите за состоянием пациента.</p><div class="buttons">${btn('new', '＋ Новый пациент', 'primary')}${unfinished.length ? btn('open:' + unfinished[0].id, 'Продолжить случай →') : ''}</div></div><aside class="faces">${portraits.join("")}</aside></section>
  <div class="menu">${btn('history', icon(8) + 'История прохождений <b>' + records.length + ' ›</b>')}${btn('stats', icon(7) + 'Статистика <b>›</b>')}</div>
- <section class="note"><strong>Версия 0.1</strong> &nbsp; РМЖ — от первого обращения до наблюдения. НМРЛ и рак ободочной кишки — диагностика и стадирование. Случаи сохраняются только в этом браузере.</section>`
+ <section class="note"><strong>Версия 0.2</strong> &nbsp; РМЖ — от первого обращения до наблюдения. Ещё 6 нозологий — диагностика, стадирование и разбор. Случаи сохраняются только в этом браузере.</section>`
 }
 function newCase() {
   popup(
@@ -92,6 +95,9 @@ function newCase() {
       field('choice', 'Нозология', ['Случайная', ...diseases], diseases[0]) +
         field('start', 'Начальная ситуация', starts) +
         field('mode', 'Режим', modes) +
+        '<details><summary>Портрет пациентки · 9 вариантов</summary><label class="check"><input type="radio" name="avatar" value="-1" checked>Автоматически</label><div class="faces">' +
+        portraits.map((face,i) => `<label><input type="radio" name="avatar" value="${i}" aria-label="Портрет ${i+1}">${face}</label>`).join('') +
+        '</div></details>' +
         '<p>В учебном режиме доступны подсказки. На экзамене разбор откроется после завершения.</p><details><summary>Повторить по seed</summary>' +
         num(
           'seed',
@@ -104,6 +110,12 @@ function newCase() {
       'Начать консультацию',
     ),
   )
+  const choice = panel.querySelector('[name=choice]'), start = panel.querySelector('[name=start]')
+  choice.onchange = () => {
+    const extra = profiles.find(p => p.dx === choice.value)
+    start.options[2].disabled = !!extra && !extra.screening
+    if (start.selectedOptions[0].disabled) start.selectedIndex = 0
+  }
 }
 const card = (e) =>
   `<article><small>День ${e.day} · ${historyTypes[e.group]}</small><b>${h(e.title)}</b>${h(e.text)}</article>`
@@ -139,8 +151,9 @@ const toolNames = [
   'Специалисты',
   'План лечения',
   'Контроль и помощь',
+  'Заметки врача',
 ]
-const tools = ['ask', 'exam', 'lab', 'bio', 'dx', 'consult', 'plan', 'control']
+const tools = ['ask', 'exam', 'lab', 'bio', 'dx', 'consult', 'plan', 'control', 'notes']
 const hint = () =>
   !s.asked.length
     ? 'Начните с жалоб и влияния симптомов на активность.'
@@ -184,7 +197,7 @@ function workspace() {
  <h4>Результаты · ${events.length}</h4>${events.slice(-2).reverse().map(card).join('') || '<p>Заключений пока нет</p>'}
  ${btn('journal', 'Вся карта и журнал →', 'wide')}${chart()}</section>
  <section class="visit"><h2>${icon(0)} Консультация</h2>
- <div class="conversation"><img src="patient.webp" alt="Пациентка на консультации"><div>
+ <div class="conversation">${portrait(s.avatar)}<div>
  <small>${h(s.name)}</small><div class="bubble">${h(s.log[0].text)}</div>
  ${last.group === 1 ? '<div class="bubble mine">' + h(last.title) + '</div><div class="bubble">' + h(last.text) + '</div>' : ''}
  ${btn('ask', 'Задать вопрос ›', 'wide')}</div></div>
@@ -285,6 +298,7 @@ function diagnosis() {
               'Дольковая карцинома',
               'Аденокарцинома',
               'Плоскоклеточная карцинома',
+              'Уротелиальная карцинома',
             ],
             d.hist,
           ) +
@@ -324,6 +338,7 @@ function diagnosis() {
               'Не определена',
               'IA',
               'IB',
+              'II',
               'IIA',
               'IIB',
               'IIIA',
@@ -477,7 +492,8 @@ const orders = (keys) =>
       btn(
         'order:' + k,
         tests[k][0] +
-          (s.waiting.includes(tests[k][0]) ? ' · назначено' : '  ＋'),
+          (s.waiting.includes(tests[k][0]) ? ' · назначено' :
+            (s.known[k] ? ' · повторить' : '') + (tests[k][1] ? ' · ' + tests[k][1] + ' дн.' : ' · сразу') + ' ＋'),
         'wide',
       ),
     )
@@ -577,27 +593,43 @@ async function click(id) {
       return send('ask', i)
     case 'exam':
       return send('order', 'exam')
+    case 'notes':
+      popup('Заметки врача', form('note', '<label>Наблюдения и план<textarea name="note" maxlength="1500" required rows="5" placeholder="Только данные учебного случая"></textarea></label>') +
+        s.log.filter(e => e.title === 'Заметка врача').reverse().map(card).join(''))
+      break
     case 'lab':
       popup(
         'Исследования',
-        '<h3>Лаборатория</h3>' +
-          orders('cbc chem') +
-          '<h3>Визуализация</h3>' +
-          orders('echo mam us ct') +
-          '<h3>Эндоскопия</h3>' +
-          orders('colon bronch gast'),
+        '<input type="search" aria-label="Найти исследование" placeholder="Поиск по названию">' +
+        Object.entries({
+          'Лаборатория': 'cbc chem urine coag ferritin cea ca19',
+          'Осмотр и функциональная диагностика': 'dre spirometry echo',
+          'Визуализация': 'mam us ct abdo pelvis panct',
+          'Эндоскопия': 'colon bronch gast eus cysto',
+        }).map(([name, keys]) => '<div class="group"><h3>' + name + '</h3>' + orders(keys) + '</div>').join('') +
+        '<p id="empty" hidden>Исследование не найдено</p>',
       )
+      panel.querySelector('input').oninput = e => {
+        const norm = x => x.toLowerCase().replaceAll('ca','са').replace(/[^а-яёa-z0-9]/g, '')
+        const q = norm(e.target.value)
+        for (const group of panel.querySelectorAll('.group')) {
+          for (const b of group.querySelectorAll('button'))
+            b.hidden = !norm(b.textContent).includes(q)
+          group.hidden = !group.querySelector('button:not([hidden])')
+        }
+        $('#empty').hidden = !!panel.querySelector('.group:not([hidden])')
+      }
       break
     case 'bio':
       popup(
         'Биопсия и морфология',
-        orders('core node lung bowel liver') +
+        orders('core node lung bowel liver gastric fnb turb') +
           '<h3>Анализ материала</h3>' +
           orders('hist ihc genes'),
       )
       break
     case 'consult':
-      popup('Специалисты', orders('surgeon radio cardio board'))
+      popup('Специалисты', orders('surgeon radio cardio uro colorectal gastro board'))
       break
     case 'control':
       popup(
@@ -713,6 +745,7 @@ async function submit(f) {
       start: starts.indexOf(a.start),
       mode: modes.indexOf(a.mode),
       seed: a.seed,
+      avatar: Number(a.avatar),
     })
     workspace()
     return

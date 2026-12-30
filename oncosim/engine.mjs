@@ -1,3 +1,4 @@
+import { ready } from './profiles.mjs'
 import { draw, patient, starts } from './patient.mjs'
 import { questions, tests, procedures, modalities } from './catalog.mjs'
 import { report, reply, burden } from './documents.mjs'
@@ -17,7 +18,7 @@ function resetBase(s) {
   s.base = s.nadir = s.local + s.distant
   s.newLesion = false
 }
-export function create({ seed, choice, start, mode, id }) {
+export function create({ seed, choice, start, mode, id, avatar }) {
   const s = {
     id,
     seed,
@@ -41,6 +42,7 @@ export function create({ seed, choice, start, mode, id }) {
     readings: 0,
   }
   const p = (s.p = patient(s, choice, start))
+  s.avatar = Number.isInteger(avatar) && avatar >= 0 && avatar < 9 ? avatar : seed % 9
   s.local = p.mm
   s.nodes = p.n
   s.distant = p.m ? 24 : 0
@@ -83,6 +85,7 @@ export function visible(s) {
     result,
     urgent,
     line,
+    avatar: s.avatar ?? s.seed % 9,
     name: s.p.name,
     diagnosticOnly: !!s.known.hist && !!s.p.site,
     advice: s.mode ? null : s.advice,
@@ -322,7 +325,7 @@ function next(s) {
   else {
     const doc = report(s, k)
     s.known[k] = true
-    if (k === 'board' && s.known.hist && s.known.ct && s.known.ihc)
+    if (k === 'board' && ready(s))
       s.boardReady = true
     if (k === 'pall') s.supported = true
     log(s, tests[k][0], doc, 2)
@@ -341,6 +344,10 @@ export function act(s, { action, key, value: a }) {
       'Сначала интерпретируйте контроль',
     )
   switch (action) {
+    case 'note':
+      check(typeof a.note === 'string' && a.note.trim() && a.note.length <= 1500, 'Введите заметку до 1500 символов')
+      log(s, 'Заметка врача', a.note.trim(), 3)
+      break
     case 'ask':
       check(questions[key], 'Нет вопроса')
       if (!s.asked.includes(key)) s.asked.push(key)

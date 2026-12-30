@@ -1,9 +1,10 @@
+import { profiles, profile } from './profiles.mjs'
 // Stable draws are independent of wall clock, session id and storage operations.
 export function draw(s) {
   s.rng = (Math.imul(1664525, s.rng) + 1013904223) >>> 0
   return s.rng / 4294967296
 }
-export const diseases = ['Рак молочной железы', 'НМРЛ', 'Рак ободочной кишки']
+export const diseases = ['Рак молочной железы', 'НМРЛ', 'Рак ободочной кишки', ...profiles.map(x => x.dx)]
 export const starts = [
   'Жалобы',
   'Случайная находка',
@@ -12,16 +13,18 @@ export const starts = [
 ]
 export function patient(s, choice, start) {
   const pick = (a) => a[Math.floor(draw(s) * a.length)]
-  const site = choice < 0 ? pick([0, 1, 2]) : choice
+  const site = choice < 0 ? pick(diseases.map((_, i) => i).filter(i => start !== 2 || i < 3 || profile({site:i}).screening)) : choice
+  const extra = profile({site})
+  if (start === 2 && extra && !extra.screening) throw Error('Скрининг не предусмотрен в этом случае')
   const age = pick([52, 55, 58, 61, 64, 68])
   const side = pick(['правой', 'левой'])
-  const loc = [
+  const loc = extra?.loc ?? [
     side + ' молочной железы, верхненаружный квадрант',
     'верхней доли правого лёгкого',
     'сигмовидной кишки',
   ][site]
   const [mm, n, m, stage] =
-    site === 1
+    extra ? [extra.mm, 0, 0, extra.stage] : site === 1
       ? [36, 0, 0, 'IB']
       : site === 2
         ? [32, 0, 0, 'IIA']
@@ -55,7 +58,7 @@ export function patient(s, choice, start) {
     'CDX2 и SATB2 положительны, экспрессия белков MMR сохранена',
   ][site]
   const genes =
-    site === 1
+    extra ? extra.genes : site === 1
       ? 'EGFR del19 выявлена, ALK без перестройки'
       : site === 2
         ? 'KRAS G12D, BRAF V600E не выявлен'
@@ -65,10 +68,10 @@ export function patient(s, choice, start) {
           ]) +
           '. В опухоли PIK3CA H1047R ' +
           pick(['выявлен', 'не выявлен'])
-  const ecog = m ? 1 : pick([0, 1])
+  const ecog = !extra && m ? 1 : pick([0, 1])
   const symptom = [
     'нащупала уплотнение в ' + side + ' груди',
-    'меня беспокоит сухой кашель',
+    'кашляю без мокроты',
     'заметила кровь в стуле',
   ][site]
   const complaint =
@@ -120,5 +123,10 @@ export function patient(s, choice, start) {
     height: pick([159, 164, 170]),
     growth: draw(s),
     sensitivity: draw(s),
+    ...(extra && {
+      loc: extra.loc, mm: extra.mm, n: 0, m: 0, t: extra.t, stage: extra.stage,
+      hist: extra.hist, subtype: extra.hist, ihc: extra.ihc, genes: extra.genes,
+      complaint: [extra.symptom, extra.finding, extra.screening, 'У меня есть заключение по опухоли. Что дальше?'][start],
+    }),
   }
 }

@@ -153,3 +153,53 @@ console.log(
   'relapses,',
   ...outcomes,
 )
+
+import { profiles } from './profiles.mjs'
+import { arms, questions, tests } from './catalog.mjs'
+import { report, reply } from './documents.mjs'
+let count = 0
+for (const [i, extra] of profiles.entries()) {
+  for (const start of [0,1,2,3]) for (const mode of [0,1]) {
+    const opts = {choice: i+3, start, mode, avatar: 8, seed: 41}
+    if (start === 2 && !extra.screening) {
+      assert.throws(() => create(opts))
+      continue
+    }
+    const s = create(opts)
+    assert.equal(visible(s).avatar, 8)
+    assert.equal(s.p.complaint, s.log[0].text)
+    questions.forEach((_,j) => assert(reply(s,j)))
+    for (const k of Object.keys(tests)) {
+      if (!['restage','follow'].includes(k)) assert(report(structuredClone(s),k),k)
+    }
+    const order = key => {
+      act(s, {action:'order',key})
+      if (tests[key][1]) act(s,{action:'next'})
+    }
+    act(s,{action:'note',value:{note:'Проверка'}})
+    for (const key of [1,4]) act(s,{action:'ask',key})
+    order('exam')
+    if (start !== 3) {
+      order('core')
+      assert.throws(()=>order('hist'))
+      order(extra.biopsy)
+      order('hist')
+    }
+    order('ct')
+    order('board')
+    assert(!s.boardReady)
+    order(extra.study)
+    order('board')
+    assert(s.boardReady)
+    act(s,{action:'diff',value:[extra.dx,'НМРЛ']})
+    act(s,{action:'diagnose',value:{
+      dx:extra.dx, hist:i===3?'Уротелиальная карцинома':'Аденокарцинома',
+      phenotype:'Не применимо', tnm:'T'+extra.t+'N0M0',
+      stage:extra.stage, ecog:String(s.p.ecog), arm:arms[0],
+    }})
+    act(s,{action:'finish'})
+    assert.equal(s.result.score,100,JSON.stringify(s.result.criteria))
+    count++
+  }
+}
+console.log(count,'new diagnostic paths')

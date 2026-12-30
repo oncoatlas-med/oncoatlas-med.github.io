@@ -515,3 +515,38 @@ table {
 meter {
   width: 100%;
 }
+.faces {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  max-width:340px;
+  margin:12px auto;
+}
+.hero .faces {width:82%; margin:30px auto}
+.portrait {
+  display:block;
+  width:100%;
+  aspect-ratio:1;
+  background: #e3faf5 url(avatars.webp) 0 0 / 300% 300% no-repeat;
+  border-radius:50%;
+}
+.face1 {background-position:50% 0}
+.face2 {background-position:100% 0}
+.face3 {background-position:0 50%}
+.face4 {background-position:50% 50%}
+.face5 {background-position:100% 50%}
+.face6 {background-position:0 100%}
+.face7 {background-position:50% 100%}
+.face8 {background-position:100% 100%}
+.faces label {position:relative;cursor:pointer;margin:0}
+.faces input {position:absolute;opacity:0}
+.faces input:checked + span {outline:3px solid #117a75}
+.faces input:focus-visible + span {outline:3px dashed #235abb}
+textarea, input[type=search] {width:100%;padding:12px;font:inherit;border:1px solid var(--line);border-radius:12px}
+article {overflow-wrap:anywhere;white-space:pre-line}
+.group[hidden],.group button[hidden] {display:none}
+@media(max-width:650px) {
+  .hero .faces {grid-row:1;display:flex;width:70%;margin:20px auto 0}
+  .hero .portrait:nth-child(n+4){display:none}
+  .hero .portrait {width:30%}
+}

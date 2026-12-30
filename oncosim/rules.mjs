@@ -1,3 +1,4 @@
+import { profile, ready } from './profiles.mjs'
 import { diseases } from './patient.mjs'
 import { arms } from './catalog.mjs'
 import { truth } from './documents.mjs'
@@ -115,9 +116,8 @@ export function assess(s) {
       k.hist && !s.flags.includes('Нет морфологической верификации'),
     ],
     [
-      'Распространённость и ИГХ до лечения',
-      k.ct &&
-        k.ihc &&
+      profile(p) ? 'Стадирование и профильное исследование' : 'Распространённость и ИГХ до лечения',
+      (profile(p) ? ready(s) : k.ct && k.ihc) &&
         !s.flags.some((x) => /распространённость|рецепторный/.test(x)),
     ],
     ['Нозология', d.dx === diseases[p.site]],
@@ -125,7 +125,7 @@ export function assess(s) {
       'Гистотип',
       d.hist ===
         (p.site
-          ? 'Аденокарцинома'
+          ? (p.site === 6 ? 'Уротелиальная карцинома' : 'Аденокарцинома')
           : p.hist.includes('дольковая')
             ? 'Дольковая карцинома'
             : 'Карцинома неспециального типа'),
@@ -165,7 +165,7 @@ export function assess(s) {
     criteria: criteria.map(([x, y]) => [x, !!y]),
     flags: [...new Set(s.flags)],
     alternative: p.site
-      ? 'Сопоставьте локализацию с морфологией и глубиной инвазии. Лечение вне модели.'
+      ? (profile(p)?.evidence || '') + ' Сопоставьте локализацию с морфологией и глубиной инвазии. Лечение вне модели.'
       : (p.m
           ? 'При M1 обсуждают системное лечение по подтипу и раннюю симптоматическую поддержку.'
           : p.stage === 'IA'
