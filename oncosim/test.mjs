@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { create, visible, act } from './engine.mjs'
+import { create, visible, act, restoreOrders } from './engine.mjs'
 import { recist } from './rules.mjs'
 import { procedures } from './catalog.mjs'
 let stages = new Set(),
@@ -206,6 +206,7 @@ function run(opts) {
   }
   order(s,'board')
   assert(!s.boardReady)
+  assert(!visible(s).course.choices)
   for (const key of required(p))if(!s.known[key])order(s,key)
   order(s,'board')
   assert(s.boardReady)
@@ -314,17 +315,17 @@ for(const choice of diseases.keys()){
     assert.equal(!!s.known.ihc,start===5)
     assert(s.known.cbc && s.log.every(e=>e.text && !e.text.includes('undefined')))
     assert(!visible(s).metrics)
-    call(s,'batch',null,['exam','ions','ions','ldh','brain'])
+    call(s,'batch',null,['exam','ct','ct','echo','skeletal'])
     assert.equal(visible(s).calendar.length,3)
     assert.equal(visible(s).metrics.bmi,(s.p.weight/(s.p.height/100)**2).toFixed(1))
     assert.equal(visible(s).metrics.bsa,Math.sqrt(s.p.weight*s.p.height/3600).toFixed(2))
     const before=structuredClone(s)
-    assert.throws(()=>call(s,'batch',null,['ecg','brain']))
+    assert.throws(()=>call(s,'batch',null,['hepatic','skeletal']))
     assert.deepEqual(s,before)
-    call(s,'withdraw','brain')
-    assert.throws(()=>call(s,'withdraw','brain'))
+    call(s,'withdraw','skeletal')
+    assert.throws(()=>call(s,'withdraw','skeletal'))
     while(s.queue.length)call(s,'next')
-    assert(s.known.ions && s.known.ldh && !s.known.brain)
+    assert(s.known.ct && s.known.echo && !s.known.skeletal)
   }
 }
 let scenarios=0
@@ -349,7 +350,7 @@ console.log('Additional M+ settings',scenarios)
 if(process.argv.includes('--report')){
   const {writeFileSync}=await import('node:fs')
   const lines=[
-    '# OncoSim 0.5 · Проверка процедурных случаев','',
+    '# OncoSim 0.5.2 · Проверка процедурных случаев','',
     'Команда для повторного запуска из корня проекта — `node oncosim/test.mjs --report`.','',
     'Все числа показывают прохождения симулятора. Частоты исходов заданы программно и не являются оценками прогноза или эффективности лечения.','',
     'На каждую из восьми нозологий приходится 48 значений seed (0–47) в каждой группе распространённости. Варианты старта и режима чередуются. Врач выбирает предусмотренные сценарием решения. Контроль недопустимых действий проводится на копиях состояния.','',
@@ -359,8 +360,21 @@ if(process.argv.includes('--report')){
     '',
     'Изменение размеров отражает первый контроль при M+. Осложнение учитывается в этих же случаях и может сочетаться с любым ответом. В группе M0 учитывается только подтверждённое метастатическое поражение после нового очага. У пациентов на активном наблюдении при раке простаты отдельно получено повышений группы ISUP — '+stats[7].upgraded+'.','',
     'Дополнительно проверено '+scenarios+' допустимых сочетаний локализации метастазов и событий при M+. Все девять нозологий проверены для двух новых стартов, отмены, пакетных назначений и расчётов. Подтверждение и исключение обеих неотложных гипотез проверены отдельно.','',
-    'Дополнительно проверены 1 000 случаев РМЖ, 450 случайных сочетаний пола и нозологии, согласованность маркеров, недостающие данные для консилиума, повтор исходного профиля и восстановление очереди событий после сериализации.','',
+    'Дополнительно проверены 1 000 случаев РМЖ, 450 случайных сочетаний пола и нозологии, согласованность маркеров, полнота обследования перед лечением, повтор исходного профиля и восстановление очереди событий после сериализации.','',
     'Это проверка программной логики. Для учебного внедрения требуются клиническая валидация и сверка с региональными рекомендациями.'
   ]
   writeFileSync(new URL('./SIMULATION.md',import.meta.url),lines.join('\n')+'\n')
+}
+
+{
+  const s=create({seed:42,choice:1,start:3,extent:1,mode:0})
+  for(const key of ['nutrition', 'nephro', 'colorectal', 'gastro', 'cardio', 'pall', 'brain', 'ecg', 'ions', 'ldh', 'urine', 'coag', 'ferritin', 'cea', 'ca19', 'bronch']){
+    assert(!Object.hasOwn(tests,key))
+    assert.throws(()=>call(s,'order',key))
+    assert.throws(()=>call(s,'batch',null,['ct',key]))
+    s.queue.push({key,day:1})
+  }
+  s.queue.push({key:'board',day:2},{key:'ct',day:3},{key:'course',day:9})
+  restoreOrders(s)
+  assert.deepEqual(s.queue.map(e=>e.key),['board','ct','course'])
 }

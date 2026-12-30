@@ -375,9 +375,14 @@ function next(s) {
     s.known[k] = true
     if (k === 'board' && ready(s))
       s.boardReady = true
-    if (k === 'pall') s.supported = true
     log(s, tests[k][0], doc, 2)
   }
+}
+// Filter pending orders retired in 0.5.2 without changing historical reports.
+const retired = new Set(['nutrition', 'nephro', 'colorectal', 'gastro', 'cardio', 'pall', 'brain', 'ecg', 'ions', 'ldh', 'urine', 'coag', 'ferritin', 'cea', 'ca19', 'bronch'])
+export function restoreOrders(s) {
+  s.queue = s.queue.filter(e => !retired.has(e.key))
+  return s
 }
 export function act(s, { action, key, value: a }) {
   check(!s.result, 'Случай завершён')
@@ -439,7 +444,7 @@ export function act(s, { action, key, value: a }) {
       if (key === 'prostate') check(s.known.mpmri, 'Для навигации нужна МРТ простаты')
       if (key === 'renal') check(s.known.renalct, 'Сначала уточните мишень на многофазной КТ')
       if (s.p.site && (s.progress || s.queue.some(e => e.key === 'course')))
-        check(key === 'pall' || key === 'genes' || key === 'ihc', 'После начала этапа контроль доступен в плане лечения')
+        check(key === 'genes' || key === 'ihc', 'После начала этапа контроль доступен в плане лечения')
       if (s.p.site && s.known.hist && key === 'restage') throw Error('Контроль включён в этапы плана лечения')
       check(!s.queue.some((e) => e.key === key), 'Уже назначено')
       if (key === 'hist') check(s.tissue, 'Нет материала биопсии')

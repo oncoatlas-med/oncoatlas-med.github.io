@@ -1,5 +1,5 @@
 import { transaction } from './storage.mjs'
-import { create, act, visible } from './engine.mjs'
+import { create, act, visible, restoreOrders } from './engine.mjs'
 
 export class MockSimulationProvider {
   list() {
@@ -43,6 +43,7 @@ export class MockSimulationProvider {
         try {
           const s = q.result
           if (!s) throw Error('Нет сохранения')
+          restoreOrders(s)
           if (command) {
             if (s.revision !== revision)
               throw Error(

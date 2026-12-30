@@ -89,7 +89,7 @@ async function menu() {
   $('#status').textContent = 'Симулятор'
   root.innerHTML = `<section class="hero"><div><small>ОНКОАТЛАС &nbsp; / &nbsp; КЛИНИЧЕСКАЯ ПРАКТИКА</small><h1>Виртуальный<br>онкологический пациент</h1><p>Проведите консультацию, соберите доказательства, составьте план лечения и проследите за состоянием пациента.</p><div class="buttons">${btn('new', '＋ Новый пациент', 'primary')}${unfinished.length ? btn('open:' + unfinished[0].id, 'Продолжить случай →') : ''}</div></div><aside class="faces">${portraits.map((x,i)=>i%2?portrait(i,true):x).join('')}</aside></section>
  <div class="menu">${btn('history', icon(8) + 'История прохождений <b>' + records.length + ' ›</b>')}${btn('stats', icon(7) + 'Статистика <b>›</b>')}</div>
- <section class="note"><strong>Версия 0.5</strong> &nbsp; 9 нозологий • Процедурные случаи с выбором распространённости. Биология опухоли и результаты контроля зависят от параметров случая. Случаи сохраняются только в этом браузере.</section>`
+ <section class="note"><strong>Версия 0.5.2</strong> &nbsp; 9 нозологий • Процедурные случаи с выбором распространённости. Биология опухоли и результаты контроля зависят от параметров случая. Случаи сохраняются только в этом браузере.</section>`
 }
 function newCase() {
   popup(
@@ -193,14 +193,14 @@ const toolNames = [
   'Исследования',
   'Биопсия и морфология',
   'Диагноз и TNM',
-  'Специалисты',
+  'Запросить консилиум',
   'План лечения',
-  'Контроль и помощь',
+  'Контроль и наблюдение',
   'Заметки врача',
   'Назначения и сроки',
   'Расчёты и результаты',
 ]
-const tools = ['ask', 'exam', 'lab', 'bio', 'dx', 'consult', 'plan', 'control', 'notes', 'calendar', 'metrics']
+const tools = ['ask', 'exam', 'lab', 'bio', 'dx', 'order:board', 'plan', 'control', 'notes', 'calendar', 'metrics']
 const hint = () =>
   s.course?.info || (s.course?.choices ? 'Сопоставьте результаты в карте и выберите следующий этап в плане лечения.' : !s.asked.length
     ? 'Начните с жалоб и влияния симптомов на активность.'
@@ -274,7 +274,7 @@ function workspace() {
        '</div>'
  }
  ${s.mode ? '' : '<details><summary>Подсказка преподавателя</summary><p>' + h(s.advice || hint()) + '</p></details>'}</section>
- <section class="tools"><h2>${icon(4)} Инструменты</h2>${tools.map((id, i) => btn(id, icon(i) + toolNames[i] + '<b>›</b>', 'tool')).join('')}
+ <section class="tools"><h2>${icon(4)} Инструменты</h2>${tools.map((id, i) => btn(id, icon(i) + (id === 'order:board' && s.waiting.includes(tests.board[0]) ? 'Консилиум назначен' : toolNames[i]) + '<b>›</b>', 'tool')).join('')}
  <p>${s.course?.total ? 'Тактика · выполнено ' + s.course.index + ' из ' + s.course.total : 'Данные учебного случая'}</p>
  ${btn('refs', 'Шкалы и калькуляторы ↗', 'plain')}</section></div>`
 }
@@ -418,11 +418,14 @@ const adjust = () =>
     'Г-КСФ',
   ])
 function plan() {
+  const referrals = s.course?.index || s.waiting.length > s.calendar.length ? '' :
+    '<details><summary>Профильные консультации</summary>' + orders('surgeon radio uro') + '</details>'
+
   if (!s.known.hist && (s.male || s.procedural))
-    return popup('План лечения','Для выбора тактики получите морфологическое заключение.')
+    return popup('План лечения',referrals + 'Для выбора тактики получите морфологическое заключение.')
   if (s.course) {
     const v = s.course
-    return popup('План лечения',
+    return popup('План лечения', referrals +
       (v.total ? '<p>Выполнено этапов ' + v.index + ' из ' + v.total + '</p>' +
       '<progress class="trajectory" max="' + v.total + '" value="' + v.index + '"></progress>' : '') +
       (v.index ? '<details><summary>Предыдущие этапы</summary>' +
@@ -433,7 +436,7 @@ function plan() {
       '<p>Варианты тактики ограничены условиями случая. Сроки и вероятности условны.</p>')
   }
   popup(
-    'План лечения',
+    'План лечения', referrals +
     (s.active
       ? '<p>Активный этап</p>' +
         s.current.map((x) => '<article>' + h(x) + '</article>').join('') +
@@ -707,13 +710,10 @@ async function click(id) {
           orders('hist ihc genes'),
       )
       break
-    case 'consult':
-      popup('Специалисты', orders('surgeon radio cardio uro colorectal gastro nephro nutrition board'))
-      break
     case 'control':
       popup(
-        'Динамика и поддержка',
-        (s.course ? btn('plan','Контроль в плане лечения','wide') + orders('pall') : orders('restage follow pall')) +
+        'Контроль и наблюдение',
+        (s.course ? btn('plan','Контроль в плане лечения','wide') : orders('restage follow')) +
           chart(),
       )
       break
@@ -883,10 +883,10 @@ safely(menu)
 
 function groups(){
   return {
-    'Лаборатория':'cbc chem urine coag ions ldh ferritin cea ca19'+(s.male?' psa':''),
-    'Осмотр и функциональная диагностика':'dre spirometry ecg echo',
-    'Визуализация':'mam us ct abdo pelvis panct renalct hepatic brain skeletal spine'+(s.male?' mpmri':''),
-    'Эндоскопия':'colon bronch gast eus cysto'
+    'Лаборатория':'cbc chem'+(s.male?' psa':''),
+    'Осмотр и функциональная диагностика':'dre spirometry echo',
+    'Визуализация':'mam us ct abdo pelvis panct renalct hepatic skeletal spine'+(s.male?' mpmri':''),
+    'Эндоскопия':'colon gast eus cysto'
   }
 }
 function calendar(){
