@@ -1,3 +1,4 @@
+import { configure } from './scenarios.mjs'
 import { courseView, step } from './course.mjs'
 import { ready } from './profiles.mjs'
 import { draw, patient, starts } from './patient.mjs'
@@ -19,11 +20,11 @@ function resetBase(s) {
   s.base = s.nadir = s.local + s.distant
   s.newLesion = false
 }
-export function create({ seed, choice, start, mode, id, avatar, sex, extent = 0 }) {
+export function create({ seed, choice, start, mode, id, avatar, sex, extent = 0, options={}, generation=5 }) {
   const s = {
     id,
     seed,
-    initial: {seed,choice,start,mode,avatar,sex,extent},
+    initial: {seed,choice,start,mode,avatar,sex,extent,options,generation},
     rng: seed,
     start,
     mode,
@@ -44,16 +45,28 @@ export function create({ seed, choice, start, mode, id, avatar, sex, extent = 0 
     readings: 0,
   }
   const p = (s.p = patient(s, choice, start, sex, extent))
+  if(generation>=5) configure(p,seed,options)
   s.avatar = Number.isInteger(avatar) && avatar >= 0 && avatar < 9 ? avatar : seed % 9
   s.local = p.mm
   s.nodes = p.n
-  s.distant = p.m ? (p.liver ?? 24) : 0
+  s.distant = p.m ? (p.target ?? p.liver ?? 24) : 0
   s.met = !!p.m
   resetBase(s)
   log(s, starts[start], p.complaint, 0)
-  if (start === 3) {
+  if(start===4 || start===5){
+    const incoming=['mam','ct','colon','gast','colon','panct','cysto','mpmri','renalct'][p.site]
+    for(const k of ['cbc',p.site===7?'psa':'chem',incoming]){
+      s.known[k]=true
+      log(s,'Из направления • '+tests[k][0],report(s,k),2)
+    }
+  }
+  if (start === 3 || start===5) {
     s.tissue = s.known.hist = true
     log(s, 'Выписка', report(s, 'hist'), 2)
+    if(start===5){
+      s.known.ihc=true
+      log(s,'Из направления • '+tests.ihc[0],report(s,'ihc'),2)
+    }
   }
   return s
 }
@@ -99,11 +112,16 @@ export function visible(s) {
       .filter((e) => ['treat', 'radiation', 'path'].includes(e.key))
       .map((e) => describe(e.a)),
     reading: !!s.pending,
+    metrics:s.known.exam ? {height:s.p.height,weight:s.p.weight,
+      bmi:(s.p.weight/(s.p.height/100)**2).toFixed(1),
+      bsa:Math.sqrt(s.p.height*s.p.weight/3600).toFixed(2)} : null,
+    calendar:s.queue.filter(e=>Object.hasOwn(tests,e.key)).map(e=>({key:e.key,day:e.day})),
+    urgentVisit: !!(s.alert && !s.alertHandled),
     waiting: s.queue.filter(e => tests[e.key] || e.key === 'course').map(e => e.key === 'course' ? 'Этап тактики · день ' + e.day : tests[e.key][0]),
     hasNext: s.queue.length > 0,
     tissue: s.tissue,
     seed: result ? s.seed : undefined,
-    replay: result ? s.initial : undefined,
+    replay: result && s.initial ? {generation:4,...s.initial} : undefined,
   })
 }
 function check(ok, msg) {
@@ -363,6 +381,8 @@ function next(s) {
 }
 export function act(s, { action, key, value: a }) {
   check(!s.result, 'Случай завершён')
+  if(s.alert && !s.alertHandled)
+    check(['course','finish','note','ask'].includes(action),'Сначала оцените внеплановое обращение')
   if (s.urgent)
     check(
       ['triage', 'finish'].includes(action),
@@ -374,6 +394,20 @@ export function act(s, { action, key, value: a }) {
       'Сначала интерпретируйте контроль',
     )
   switch (action) {
+    case 'batch': {
+      check(Array.isArray(a) && a.length && a.every(k=>Object.hasOwn(tests,k)),'Выберите исследования')
+      const trial=structuredClone(s)
+      for(const k of new Set(a))act(trial,{action:'order',key:k})
+      Object.assign(s,trial)
+      break
+    }
+    case 'withdraw': {
+      const pos=s.queue.findIndex(e=>e.key===key)
+      check(pos>=0 && Object.hasOwn(tests,key),'Отмена недоступна')
+      s.queue.splice(pos,1)
+      log(s,'Назначение отменено',tests[key][0])
+      break
+    }
     case 'course': {
       const view = courseView(s), item = step(s)
       check(view?.choices?.includes(key), 'Этап недоступен')
@@ -384,8 +418,9 @@ export function act(s, { action, key, value: a }) {
         log(s, 'Решение отложено', s.mode ? 'Этап не выполнен. Выберите другую тактику.' : item.reason)
         break
       }
-      queue(s, 'course', item.days + (key===item.alternate?4:0), {choice:key})
       log(s, 'План • этап ' + (view.index + 1), key, 4)
+      queue(s, 'course', item.days + (key===item.alternate?4:0), {choice:key})
+      if(item.days===0) next(s)
       break
     }
     case 'note':
@@ -398,7 +433,8 @@ export function act(s, { action, key, value: a }) {
       log(s, questions[key], reply(s, key), 1)
       break
     case 'order':
-      check(tests[key], 'Нет исследования')
+      check(Object.hasOwn(tests,key), 'Нет исследования')
+      check(!s.alert || s.alertResolved,'Сначала завершите внеплановый этап')
       if (['psa','mpmri','prostate'].includes(key)) check(s.p.male, 'В этом случае исследование неприменимо')
       if (key === 'prostate') check(s.known.mpmri, 'Для навигации нужна МРТ простаты')
       if (key === 'renal') check(s.known.renalct, 'Сначала уточните мишень на многофазной КТ')
@@ -575,7 +611,7 @@ export function act(s, { action, key, value: a }) {
       break
     }
     case 'finish':
-      if (s.pending || s.urgent)
+      if (s.pending || s.urgent || (s.alert && !s.alertHandled))
         s.flags.push('Случай завершён без оценки последнего события')
       s.result = assess(s)
       break

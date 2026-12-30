@@ -1,3 +1,4 @@
+import { ages,spread,incidents,renal } from './scenarios.mjs'
 import { extents } from './generator.mjs'
 import { profiles } from './profiles.mjs'
 import { MockSimulationProvider } from './api.mjs'
@@ -74,6 +75,8 @@ const icon = (n) =>
     'M5 12l7-7a5 5 0 017 7l-7 7a5 5 0 01-7-7M9 8l7 7',
     'M2 12h5l3-8 4 16 3-8h5',
     'M5 21V4h14v17zM9 9h6M9 13h6M9 17h3',
+    'M3 5h18v16H3zM7 3v5m10-5v5M3 10h18M8 15h8',
+    'M5 3h14v18H5zM8 7h8M8 12h2m4 0h2M8 16h2m4 0h2',
   ][n] +
   '"/></svg>'
 const portrait = (i, male=false) => `<span class="portrait face${i}${male?' male':''}" role="img" aria-label="Аватар ${i+1}"></span>`
@@ -86,7 +89,7 @@ async function menu() {
   $('#status').textContent = 'Симулятор'
   root.innerHTML = `<section class="hero"><div><small>ОНКОАТЛАС &nbsp; / &nbsp; КЛИНИЧЕСКАЯ ПРАКТИКА</small><h1>Виртуальный<br>онкологический пациент</h1><p>Проведите консультацию, соберите доказательства, составьте план лечения и проследите за состоянием пациента.</p><div class="buttons">${btn('new', '＋ Новый пациент', 'primary')}${unfinished.length ? btn('open:' + unfinished[0].id, 'Продолжить случай →') : ''}</div></div><aside class="faces">${portraits.map((x,i)=>i%2?portrait(i,true):x).join('')}</aside></section>
  <div class="menu">${btn('history', icon(8) + 'История прохождений <b>' + records.length + ' ›</b>')}${btn('stats', icon(7) + 'Статистика <b>›</b>')}</div>
- <section class="note"><strong>Версия 0.4</strong> &nbsp; 9 нозологий • Процедурные случаи с выбором распространённости. Биология опухоли и результаты контроля зависят от параметров случая. Случаи сохраняются только в этом браузере.</section>`
+ <section class="note"><strong>Версия 0.5</strong> &nbsp; 9 нозологий • Процедурные случаи с выбором распространённости. Биология опухоли и результаты контроля зависят от параметров случая. Случаи сохраняются только в этом браузере.</section>`
 }
 function newCase() {
   popup(
@@ -98,6 +101,11 @@ function newCase() {
         field('start', 'Начальная ситуация', starts) +
         field('extent','Распространённость',extents) +
         field('mode', 'Режим', modes) +
+        field('ageBand','Возраст',ages) +
+        '<div id="variants">' + field('kidney','Функция почек',renal) +
+        '<div id="metOptions">'+field('organ','Локализация метастазов',spread)+
+        field('incident','После первого контроля',incidents)+'</div></div>' +
+        '<small id="variantHint"></small>' +
         '<details><summary>Выбрать портрет</summary><label class="check"><input type="radio" name="avatar" value="-1" checked>Автоматически</label><div class="faces">' +
         portraits.map((face,i) => `<label><input type="radio" name="avatar" value="${i}" aria-label="Портрет ${i+1}">${face}</label>`).join('') +
         '</div></details>' +
@@ -116,11 +124,28 @@ function newCase() {
   const choice = panel.querySelector('[name=choice]'), start = panel.querySelector('[name=start]')
   const sex = panel.querySelector('[name=sex]')
   const seed = panel.querySelector('[name=seed]')
+  const {extent,organ,incident,kidney}=panel.querySelector('form').elements
   function sync(e) {
+
     if (e?.target === sex && ((sex.selectedIndex === 1 && choice.selectedIndex === 1) ||
         (sex.selectedIndex === 2 && choice.selectedIndex === 8))) choice.selectedIndex = 0
     choice.options[1].disabled = sex.selectedIndex === 1
     choice.options[8].disabled = sex.selectedIndex === 2
+    const specific = choice.selectedIndex>1
+    const show = specific && extent.selectedIndex===3
+    panel.querySelector('#variants').hidden=!specific
+    panel.querySelector('#metOptions').hidden=!show
+    panel.querySelector('#variantHint').textContent=!specific ?
+      'Выберите конкретную нозологию кроме РМЖ для настройки функции почек и вариантов M+.' :
+      show?'Неврологический сценарий связан с поражением костей.':'Для выбора локализации метастазов и внепланового события установите M+.'
+    if(!specific)kidney.selectedIndex=0
+    if(!show)organ.selectedIndex=incident.selectedIndex=0
+    organ.options[2].disabled=choice.selectedIndex===2
+    if(organ.selectedOptions[0].disabled)organ.selectedIndex=0
+    if(incident.selectedIndex===3){
+      if(e?.target===organ && organ.selectedIndex!==3)incident.selectedIndex=0
+      else organ.selectedIndex=3
+    }
     const auto = sex.selectedIndex === 0
     const male = sex.selectedIndex === 1 || (auto && (choice.selectedIndex === 8 ||
         (choice.selectedIndex > 1 && Number(seed.value)%2 === 1)))
@@ -134,7 +159,7 @@ function newCase() {
     start.options[2].disabled = !!extra && !extra.screening
     if (start.selectedOptions[0].disabled) start.selectedIndex = 0
   }
-  choice.onchange = sex.onchange = seed.oninput = sync
+  choice.onchange = sex.onchange = extent.onchange = organ.onchange = incident.onchange = seed.oninput = sync
   sync()
 }
 const card = (e) =>
@@ -143,7 +168,7 @@ function chart() {
   if (!s.chart.length) return ''
   const top = Math.max(1, ...s.chart.map((v) => v.mm))
   return (
-    (s.procedural?'<h3>Отслеживаемые очаги, мм</h3><p>Сумма размеров первичного очага и одного очага печени. Учебная динамика, без оценки по RECIST.</p>':'<h3>Сумма диаметров, мм</h3>') + '<table><thead><tr><th>День</th><th>мм</th><th>Динамика</th></tr></thead><tbody>' +
+    (s.procedural?'<h3>Отслеживаемые очаги, мм</h3><p>Первичный очаг и один измеряемый отдалённый очаг при его наличии. Костные очаги без мягкотканного компонента не суммируются. Учебная динамика, без оценки по RECIST.</p>':'<h3>Сумма диаметров, мм</h3>') + '<table><thead><tr><th>День</th><th>мм</th><th>Динамика</th></tr></thead><tbody>' +
     s.chart
       .map(
         (v) =>
@@ -172,8 +197,10 @@ const toolNames = [
   'План лечения',
   'Контроль и помощь',
   'Заметки врача',
+  'Назначения и сроки',
+  'Расчёты и результаты',
 ]
-const tools = ['ask', 'exam', 'lab', 'bio', 'dx', 'consult', 'plan', 'control', 'notes']
+const tools = ['ask', 'exam', 'lab', 'bio', 'dx', 'consult', 'plan', 'control', 'notes', 'calendar', 'metrics']
 const hint = () =>
   s.course?.info || (s.course?.choices ? 'Сопоставьте результаты в карте и выберите следующий этап в плане лечения.' : !s.asked.length
     ? 'Начните с жалоб и влияния симптомов на активность.'
@@ -223,6 +250,7 @@ function workspace() {
  ${btn('ask', 'Задать вопрос ›', 'wide')}</div></div>
  ${last.group > 1 ? card(last) : ''}
  ${
+   s.urgentVisit ? '<div class="urgent">'+btn('plan','Срочно • оценить симптомы','primary wide')+'</div>' :
    attention
      ? '<div class="urgent">' +
        btn(
@@ -235,7 +263,7 @@ function workspace() {
        '</div>'
      : '<div class="next">' +
        (s.waiting.length
-         ? '<p>Ожидается • ' + s.waiting.join(', ') + '</p>'
+         ? '<p>Ожидается • ' + s.waiting.join(', ') + '</p>' + (s.calendar.length?btn('calendar','Сроки и отмена','plain'):'')
          : '') +
        (s.active ? '<p>Выполняется лечебный план</p>' : '') +
        (s.hasNext
@@ -640,15 +668,23 @@ async function click(id) {
       popup('Заметки врача', form('note', '<label>Наблюдения и план<textarea name="note" maxlength="1500" required rows="5" placeholder="Только данные учебного случая"></textarea></label>') +
         s.log.filter(e => e.title === 'Заметка врача').reverse().map(card).join(''))
       break
+    case 'calendar':
+      calendar()
+      break
+    case 'withdraw':
+      await send('withdraw',k)
+      calendar()
+      break
+    case 'metrics':
+      metrics()
+      break
     case 'lab':
       popup(
         'Исследования',
+        btn('calendar','Назначить несколько исследований','wide') +
         '<input type="search" aria-label="Найти исследование" placeholder="Поиск по названию">' +
         Object.entries({
-          'Лаборатория': 'cbc chem urine coag ferritin cea ca19' + (s.male?' psa':''),
-          'Осмотр и функциональная диагностика': 'dre spirometry echo',
-          'Визуализация': 'mam us ct abdo pelvis panct renalct' + (s.male?' mpmri':''),
-          'Эндоскопия': 'colon bronch gast eus cysto',
+          ...groups(),
         }).map(([name, keys]) => '<div class="group"><h3>' + name + '</h3>' + orders(keys) + '</div>').join('') +
         '<p id="empty" hidden>Исследование не найдено</p>',
       )
@@ -672,7 +708,7 @@ async function click(id) {
       )
       break
     case 'consult':
-      popup('Специалисты', orders('surgeon radio cardio uro colorectal gastro board'))
+      popup('Специалисты', orders('surgeon radio cardio uro colorectal gastro nephro nutrition board'))
       break
     case 'control':
       popup(
@@ -791,10 +827,16 @@ async function submit(f) {
       mode: modes.indexOf(a.mode),
       seed: a.seed,
       extent: extents.indexOf(a.extent),
+      options:{ageBand:ages.indexOf(a.ageBand),organ:spread.indexOf(a.organ),event:incidents.indexOf(a.incident),kidney:renal.indexOf(a.kidney)},
       avatar: Number(a.avatar),
       sex: a.sex === 'Мужчина' ? 'male' : a.sex === 'Женщина' ? 'female' : 'auto',
     })
     workspace()
+    return
+  }
+  if(f.id==='batch'){
+    await send('batch',null,data.getAll('test'))
+    calendar()
     return
   }
   if (f.getAttribute('id') === 'diagnose')
@@ -838,3 +880,52 @@ dialog.onclose = () => {
   }
 }
 safely(menu)
+
+function groups(){
+  return {
+    'Лаборатория':'cbc chem urine coag ions ldh ferritin cea ca19'+(s.male?' psa':''),
+    'Осмотр и функциональная диагностика':'dre spirometry ecg echo',
+    'Визуализация':'mam us ct abdo pelvis panct renalct hepatic brain skeletal spine'+(s.male?' mpmri':''),
+    'Эндоскопия':'colon bronch gast eus cysto'
+  }
+}
+function calendar(){
+  const due=s.calendar.map(({key,day})=>
+    '<div class="due"><div><small>День '+day+'</small><br>'+h(tests[key][0])+'</div>'+btn('withdraw:'+key,'Отменить','plain')+'</div>').join('')
+  const items=Object.entries(groups()).map(([name,keys])=>
+    '<details><summary>'+name+'</summary>'+keys.split(' ').map(k=>{
+      const pending=s.calendar.some(x=>x.key===k)
+      return '<label class="check"><input type="checkbox" name="test" value="'+k+'" '+(pending?'disabled':'')+'>'+
+        h(tests[k][0])+' <small>· '+(pending?'назначено':(s.known[k]?'повтор · ':'')+'день '+(s.day+tests[k][1]))+'</small></label>'
+    }).join('')+'</details>').join('')
+  popup('Назначения и сроки',
+    '<h3>Сегодня · день '+s.day+'</h3>'+(due||'<p>Ожидаемых исследований нет.</p>')+
+    (s.urgentVisit || s.course?.index || s.waiting.length>s.calendar.length && s.course ?
+      '<p>Продолжите этап в плане лечения.</p>'+btn('plan','План лечения','wide'):
+      '<h3>Пакет исследований</h3>'+form('batch',items,'Назначить выбранные')))
+  const f=panel.querySelector('#batch')
+  if(f){
+    const refresh=()=>{
+      const n=f.querySelectorAll('input:checked').length
+      f.querySelector('button').disabled=!n
+      f.querySelector('button').textContent='Назначить выбранные · '+n
+    }
+    f.onchange=refresh
+    refresh()
+  }
+}
+function metrics(){
+  const m=s.metrics
+  const history=s.log.filter(e=>e.group===2||e.group===5).reverse()
+  const title=x=>x.title.replace(/^Из направления • /,'')
+  const names=[...new Set(history.map(title))]
+  popup('Расчёты и результаты',
+    (m?'<div class="measures"><article><small>ИМТ</small><b>'+m.bmi+' кг/м²</b></article><article><small>Площадь тела</small><b>'+m.bsa+' м²</b></article></div>'+
+      '<p>Исходный осмотр · '+m.height+' см, '+m.weight+' кг. Площадь поверхности тела рассчитана по формуле Мостеллера.</p>':
+      '<p>Для расчётов нужны рост и масса тела.</p>'+btn('exam','Выполнить осмотр','wide'))+
+    chart()+(history.length?field('filter','Сравнить результаты',['Все результаты',...names])+'<div id="results"></div>':'<p>Результатов пока нет.</p>'))
+  const picker=panel.querySelector('[name=filter]')
+  if(!picker)return
+  picker.onchange=()=>{panel.querySelector('#results').innerHTML=history.filter(x=>!picker.selectedIndex||title(x)===picker.value).map(card).join('')}
+  picker.onchange()
+}

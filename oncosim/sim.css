@@ -553,3 +553,9 @@ article {overflow-wrap:anywhere;white-space:pre-line}
 .portrait.male {background-image:url(men.webp)}
 .faces[hidden] {display:none}
 .trajectory {width:100%;accent-color:#107c79}
+.due {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.measures {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#batch button {position:sticky;bottom:0}
+#batch button:disabled {background:#53677c;color:white}
+#batch .check {padding:6px 0}
+#variants[hidden],#metOptions[hidden]{display:none}

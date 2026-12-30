@@ -161,13 +161,21 @@ function run(opts) {
   assert.equal(p.stage,expected[i][opts.extent-1])
   assert.equal(!!p.m,opts.extent===3)
   assert.equal(p.n || p.m, +(opts.extent>1))
-  assert.equal(s.distant,p.liver)
+  assert.equal(s.distant,p.target??p.liver)
   assert.equal(visible(s).avatar,opts.avatar)
   assert(p.hist && p.ihc && p.genes)
   add(i,p.mm+'-'+p.hist+'-'+p.stage)
   if(opts.seed===0 && p.m)streams.add(p.responseNoise)
   const ct=report(s,'ct')
-  assert.equal(ct.includes('метастазы во всех'),!!p.m)
+  assert.equal(ct.includes('метастазы во всех'),p.organ===1)
+  assert.equal(ct.includes('обоих лёгких'),p.organ===2)
+  assert.equal(ct.includes('грудных позвонках'),p.organ===3)
+  if(p.m) {
+    add('organs',p.organ)
+    assert.equal(report(s,'liver').includes('Метастаз,'),p.organ===1)
+    if(p.site===7) assert.equal(p.mCode,p.organ===3?'1b':'1c')
+    if(p.site===1) assert.notEqual(p.organ,2)
+  }
   assert(!ct.includes('подмышеч'))
   if(i!==7)assert(ct.includes(p.mm+' мм'))
   if(i===7)assert(p.male && report(s,'psa').includes(p.psa+' нг/мл'))
@@ -188,7 +196,7 @@ function run(opts) {
   }
   call(s,'ask',1);call(s,'ask',4);order(s,'exam')
   call(s,'note',null,{note:'Проверка'})
-  if(opts.start!==3){
+  if(opts.start!==3 && opts.start!==5){
     order(s,'core')
     assert.throws(()=>order(s,'hist'))
     if(i===7) order(s,'mpmri')
@@ -207,7 +215,7 @@ function run(opts) {
     phenotype:'Не применимо',tnm:tnm(p),stage:p.stage,ecog:String(p.ecog),arm:arms[p.m?2:0]})
   let j=0
   while(step(s)){
-    assert(++j<=7)
+    assert(++j<=8)
     const item=step(s), v=visible(s).course
     assert(item.label && v.choices.includes(item.label),i+' '+j)
     if(opts.seed<5){
@@ -216,10 +224,21 @@ function run(opts) {
       assert(copy.missed.includes(j-1) && !copy.queue.length)
     }
     const day=s.day
+    if(item.days===0){
+      assert(visible(s).urgentVisit)
+      assert.throws(()=>call(s,'order','cbc'))
+      assert.throws(()=>call(s,'next'))
+      assert(reply(s,1).includes(p.incident===3?'Ноги':'дышать'))
+    }
     if(item.alternate && opts.seed%2) {
       assert(v.choices.includes(item.alternate))
       call(s,'course',item.alternate)
     } else call(s,'course',item.label)
+    if(item.days===0){
+      assert(s.alertHandled && !s.queue.length)
+      assert.equal(s.day,day)
+      continue
+    }
     assert.throws(()=>call(s,'course',item.label))
     const restored=JSON.parse(JSON.stringify(s))
     call(s,'next')
@@ -232,6 +251,11 @@ function run(opts) {
   if(p.m){
     add('responses',s.response);add('line',s.line);add('toxicity',!!s.recovered)
     assert.equal(s.chart.length,3)
+    assert.equal(s.chart[0].mm,p.mm+p.target)
+    if(p.incident>1) {
+      assert(s.alertResolved)
+      add('emergency',p.incident+'-'+p.confirmed)
+    }
   }else if(i===7 && !p.n)add('upgrade',s.upgrade)
   else {
     add('relapse',s.relapse)
@@ -256,7 +280,7 @@ function run(opts) {
   count++
 }
 for(let choice=1;choice<=8;choice++)for(let extent=1;extent<=3;extent++)for(let seed=0;seed<48;seed++){
-  const start=seed%4
+  const start=seed%6
   const opts={choice,extent,seed,mode:(seed>>2)%2,start,sex:choice===7||seed%3?'male':'female',avatar:seed%9}
   if(start===2 && choice>2 && !profile({site:choice}).screening){
     assert.throws(()=>create(opts));opts.start=1
@@ -281,10 +305,51 @@ for(const [k,v] of sets) {
   assert(v.size>=(typeof k==='number'?15:k==='responses'?3:2))
 }
 console.log({count,breast:1000,alerts,relapses,randomSex:450})
+
+assert.equal(sets.get('emergency').size,4)
+for(const choice of diseases.keys()){
+  for(const start of [4,5]){
+    const s=create({seed:12,choice,start,extent:1,mode:0})
+    assert.equal(!!s.known.hist,start===5)
+    assert.equal(!!s.known.ihc,start===5)
+    assert(s.known.cbc && s.log.every(e=>e.text && !e.text.includes('undefined')))
+    assert(!visible(s).metrics)
+    call(s,'batch',null,['exam','ions','ions','ldh','brain'])
+    assert.equal(visible(s).calendar.length,3)
+    assert.equal(visible(s).metrics.bmi,(s.p.weight/(s.p.height/100)**2).toFixed(1))
+    assert.equal(visible(s).metrics.bsa,Math.sqrt(s.p.weight*s.p.height/3600).toFixed(2))
+    const before=structuredClone(s)
+    assert.throws(()=>call(s,'batch',null,['ecg','brain']))
+    assert.deepEqual(s,before)
+    call(s,'withdraw','brain')
+    assert.throws(()=>call(s,'withdraw','brain'))
+    while(s.queue.length)call(s,'next')
+    assert(s.known.ions && s.known.ldh && !s.known.brain)
+  }
+}
+let scenarios=0
+for(let choice=1;choice<=8;choice++)for(let organ=1;organ<=3;organ++){
+  for(let event=1;event<=3;event++){
+    const config={seed:17,choice,start:5,extent:3,mode:1,options:{organ,event,kidney:2,ageBand:3}}
+    if((choice===1&&organ===2)||(event===3&&organ!==3)){
+      assert.throws(()=>create(config));continue
+    }
+    const s=create(config)
+    assert.equal(s.p.organ,organ)
+    assert.equal(s.p.incident,event)
+    assert(s.p.kidneyRisk && s.p.age>=70 && s.p.age<80)
+    assert.equal(report(s,'skeletal').includes('Множественные'),organ===3)
+    assert.equal(report(s,'hepatic').includes('вторичные'),organ===1)
+    assert.equal(report(s,'abdo').includes('Множественные'),organ===1)
+    assert.deepEqual(create({...config,options:{...config.options,event:1}}).p.mm,s.p.mm)
+    scenarios++
+  }
+}
+console.log('Additional M+ settings',scenarios)
 if(process.argv.includes('--report')){
   const {writeFileSync}=await import('node:fs')
   const lines=[
-    '# OncoSim 0.4 · Проверка процедурных случаев','',
+    '# OncoSim 0.5 · Проверка процедурных случаев','',
     'Команда для повторного запуска из корня проекта — `node oncosim/test.mjs --report`.','',
     'Все числа показывают прохождения симулятора. Частоты исходов заданы программно и не являются оценками прогноза или эффективности лечения.','',
     'На каждую из восьми нозологий приходится 48 значений seed (0–47) в каждой группе распространённости. Варианты старта и режима чередуются. Врач выбирает предусмотренные сценарием решения. Контроль недопустимых действий проводится на копиях состояния.','',
@@ -293,6 +358,7 @@ if(process.argv.includes('--report')){
     ...stats.slice(1).map((r,i)=>[diseases[i+1],r.localized,r.nodes,r.met,r.shrink,r.stable,r.grow,r.safety,r.recurrence].join(' | ')).map(x=>'| '+x+' |'),
     '',
     'Изменение размеров отражает первый контроль при M+. Осложнение учитывается в этих же случаях и может сочетаться с любым ответом. В группе M0 учитывается только подтверждённое метастатическое поражение после нового очага. У пациентов на активном наблюдении при раке простаты отдельно получено повышений группы ISUP — '+stats[7].upgraded+'.','',
+    'Дополнительно проверено '+scenarios+' допустимых сочетаний локализации метастазов и событий при M+. Все девять нозологий проверены для двух новых стартов, отмены, пакетных назначений и расчётов. Подтверждение и исключение обеих неотложных гипотез проверены отдельно.','',
     'Дополнительно проверены 1 000 случаев РМЖ, 450 случайных сочетаний пола и нозологии, согласованность маркеров, недостающие данные для консилиума, повтор исходного профиля и восстановление очереди событий после сериализации.','',
     'Это проверка программной логики. Для учебного внедрения требуются клиническая валидация и сверка с региональными рекомендациями.'
   ]

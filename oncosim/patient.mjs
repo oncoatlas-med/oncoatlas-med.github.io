@@ -11,6 +11,8 @@ export const starts = [
   'Случайная находка',
   'Скрининг',
   'Установленный диагноз',
+  'Направление с исследованиями',
+  'Второе мнение',
 ]
 export function patient(s, choice, start, sex = 'auto', extent = 0) {
   const pick = (a) => a[Math.floor(draw(s) * a.length)]
@@ -143,6 +145,8 @@ export function patient(s, choice, start, sex = 'auto', extent = 0) {
       complaint: [extra.symptom, extra.finding, extra.screening, 'У меня есть заключение по опухоли. Что дальше?'][start],
     }),
   }
+  if(start===4)data.complaint='Меня направили с результатами обследования. Нужно ли уточнить характер образования?'
+  if(start===5)data.complaint='Хочу получить второе мнение до начала лечения. Все выписки со мной.'
   if (male) {
     data.family = data.family.replace('слышала','слышал')
     data.complaint = data.complaint.replace('заметила','заметил').replace('принесла','принёс').replace('видела','видел')

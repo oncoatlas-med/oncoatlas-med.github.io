@@ -1,9 +1,10 @@
+import {emergency,reassessment} from './scenarios.mjs'
 // Explicit teaching transitions. Coefficients choose contrasting outcomes, not clinical risks.
 const stage = (prompt,label,other,reason,days,run,alternate) =>
   ({prompt,label,other,reason,days,run,alternate})
 const num = n => n.toFixed(1).replace('.',',')
 const track = s => {
-  if (!s.chart.length) s.chart.push({day:0,mm:s.p.mm+s.p.liver})
+  if (!s.chart.length) s.chart.push({day:0,mm:s.p.mm+(s.p.target??s.p.liver)})
   s.chart.push({day:s.day,mm:s.local+s.distant})
 }
 const eventRisk = s => 0.14 + s.p.growth*0.22 + (s.p.n?0.12:0)
@@ -37,12 +38,16 @@ function response(x) {
   const score=0.55*p.sensitivity+0.45*p.responseNoise-0.25*p.growth
   const ratio=score<0.17?1.31:score<0.44?0.94:0.58
   x.local=Math.round(p.mm*ratio)
-  x.distant=Math.round(p.liver*ratio)
+  x.distant=Math.round((p.target??p.liver)*ratio)
   x.pd=ratio>1
   x.response=x.pd?'Рост измеряемых очагов':ratio<0.7?'Уменьшение измеряемых очагов':'Стабильные размеры'
   track(x)
-  return 'Первичный очаг '+p.mm+' → '+x.local+' мм, выбранный очаг печени '+p.liver+' → '+x.distant+
-    ' мм. '+(x.pd?'Новый очаг в печени 14 мм.':'Новых очагов нет.')+' Упрощённое сравнение двух очагов.'
+  x.alert=p.incident>1
+  const place=p.organ===2?'в лёгких':p.organ===3?'в костях':'в печени'
+  const distant=p.organ===3?'Костные очаги без измеримого мягкотканного компонента, в сумму не входят.':
+    'Контрольный очаг '+place+' '+(p.target??p.liver)+' → '+x.distant+' мм.'
+  return 'Первичный очаг '+p.mm+' → '+x.local+' мм. '+distant+' '+
+    (x.pd?'Новый очаг '+place+'.':'Новых очагов нет.')+(x.alert?' Внеплановое обращение. '+emergency(x).prompt:'')
 }
 function systemic(s,i) {
   const p=s.p
@@ -50,7 +55,7 @@ function systemic(s,i) {
     stage('По условию нет экстренных показаний к операции. Какова исходная цель?',
       'Контроль распространённой болезни, симптомов и качества жизни',
       'Радикальная операция только на первичной опухоли как единственное лечение',
-      'Множественные поражения печени невозможно полностью удалить по условию.',3,
+      'Множественные отдалённые очаги невозможно полностью удалить по условию.',3,
       (x,key)=>{x.supported=true;x.enhanced=key.startsWith('Расширенная')
         return (x.enhanced?'Проведены оценка коморбидности, дополнительная коррекция питания и планирование раннего контроля. ':'Оценены симптомы, питание и предпочтения. ')+(p.ecog===2?'После коррекции обратимых нарушений ECOG улучшился до 1. ':'')+'Пациент согласен обсуждать активную терапию.'},
       'Расширенная подготовка с командой поддержки и последующим системным лечением'),
@@ -67,7 +72,7 @@ function systemic(s,i) {
     stage('Как интерпретировать контроль?',s.pd?'Подтвердить прогрессирование и пересмотреть линию терапии':
       'При сохранённой переносимости продолжить согласованный план с контролем',
       s.pd?'Игнорировать подтверждённый рост и новые очаги':'Считать отсутствие полного ответа доказанным прогрессированием',
-      'Сравните оба диаметра и наличие новых очагов.',14,x=>{
+      'Сопоставьте измерения, новые очаги и клиническую динамику.',14,x=>{
         if(x.pd) x.line=2
         x.cycles++
         return x.response+'. '+(x.pd?'Прогрессирование подтверждено на консилиуме. После пересмотра профиля начата вторая линия.':'Сохранена первая линия.')
@@ -77,7 +82,7 @@ function systemic(s,i) {
         const factor=(x.pd?p.pathNoise:p.relapseNoise)<eventRisk(x)?1.28:0.81
         x.local=Math.round(x.local*factor);x.distant=Math.round(x.distant*factor);track(x)
         x.pd=factor>1
-        return 'Линия '+x.line+'. Первичный очаг '+x.local+' мм, контрольный очаг печени '+x.distant+' мм. '+(x.pd?'Возобновился рост. Необходим пересмотр тактики.':'Контрольные очаги уменьшились. Продолжается наблюдение за токсичностью.')
+        return 'Линия '+x.line+'. Первичный очаг '+x.local+' мм. '+(p.organ===3?'Костные изменения оцениваются отдельно. ':'Контрольный очаг '+(p.organ===2?'в лёгких':'в печени')+' '+x.distant+' мм. ')+(x.pd?'Возобновился рост. Необходим пересмотр тактики.':'Контрольные очаги уменьшились. Продолжается наблюдение за токсичностью.')
       })
   ]
   return options[i]
@@ -202,13 +207,21 @@ function regionalProstate(s,i) {
 export function lengthOf(s) {
   const p=s.p
   if(!p.proc)return p.site===7?4:3
-  return (p.m?5:4+Number(pre(p))) + Number(!!(s.complication||s.recovered))
+  return (p.m?5:4+Number(pre(p))) + (s.alert?2:0) + (s.p.proc>=5 && s.relapse && s.pd?1:0) + Number(!!(s.complication||s.recovered))
 }
 export function decision(s) {
   const p=s.p
   if(s.complication)return safety(s)
-  let i=(s.progress||0)-Number(!!s.recovered)
-  if(i>=lengthOf(s)-Number(!!s.recovered))return
+  if(s.alert && !s.alertHandled)return emergency(s)
+  if(s.alert && !s.alertResolved)return reassessment(s)
+  let i=(s.progress||0)-Number(!!s.recovered)-(s.alertResolved?2:0)
+  if((s.progress||0)>=lengthOf(s))return
+  if(p.proc>=5 && s.relapse && s.pd)
+    return stage('Биопсия подтвердила метастаз в печени. Как изменить план?',
+      'Проверить распространённость, повторно оценить биомаркеры и обсудить локальные и системные варианты',
+      'Сохранить план наблюдения без переоценки после подтверждения метастаза',
+      'После подтверждения рецидива важны число и резектабельность очагов, предшествующее лечение и общее состояние.',7,
+      x=>{x.met=true;return 'Повторное стадирование завершено. Единственный подтверждённый очаг печени передан на обсуждение профильному консилиуму.'})
   if(p.m)return systemic(s,i)
   if(p.site===7)return p.n?regionalProstate(s,i):surveillance(s,i)
   if(pre(p)){

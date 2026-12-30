@@ -1,12 +1,21 @@
 import { profile, ready } from './profiles.mjs'
+import { extraReport } from './scenarios.mjs'
 import { findings, required, tnm } from './generator.mjs'
 import { tests } from './catalog.mjs'
 import { diseases } from './patient.mjs'
+const ageLabel = age => age+' '+(age%100>=11 && age%100<=14?'лет':age%10===1?'год':[2,3,4].includes(age%10)?'года':'лет')
 export function reply(s, i) {
   const p = s.p
+  if(s.alert && !s.alertHandled){
+    if(i===1)return p.incident===3?'Ноги внезапно стали слабыми, болит спина, не получается помочиться.':'Трудно дышать, при вдохе боль в груди.'
+    if(i===2)return 'Это началось сегодня.'
+    if(i===12)return p.incident===3?'Сильная боль в грудном отделе спины.':'Болит при глубоком вдохе.'
+    if(i===15 && p.incident===3)return 'Не могу помочиться.'
+    if(i===3)return 'Сейчас даже встать трудно.'
+  }
   if (p.male && i === 8) return 'Вопрос неприменим.'
   const answer = [
-    p.age + ' лет.',
+    ageLabel(p.age)+'.',
     p.complaint,
     s.start === 0
       ? 'Около ' + p.duration + ' недель до первого визита.'
@@ -55,6 +64,8 @@ export function report(s, k) {
     b = p.site === 0,
     l = p.site === 1,
     c = p.site === 2
+  const extraResult=extraReport(s,k)
+  if(extraResult)return extraResult
   if (p.proc) {
     const generated = findings(s,k)
     if (generated) return generated
@@ -257,7 +268,7 @@ export function truth(p) {
   return [
     p.name,
     p.male ? 'мужчина' : 'женщина',
-    p.age + ' лет',
+    ageLabel(p.age),
     p.history,
     'ECOG ' + p.ecog,
     diseases[p.site],
