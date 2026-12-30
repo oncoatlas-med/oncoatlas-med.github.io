@@ -142,7 +142,13 @@ for (let choice = 1; choice <= 2; choice++) {
     act(s, { action: 'order', key })
     act(s, { action: 'next' })
   }
-  assert(visible(s).diagnosticOnly)
+  assert(visible(s).course)
+  for (const key of ['board','genes']) {
+    act(s,{action:'order',key})
+    act(s,{action:'next'})
+  }
+  act(s,{action:'diagnose',value:{dx:'Проверка'}})
+  complete(s)
   assert.throws(() => act(s, { action: 'add', value: drug }))
 }
 console.log(
@@ -154,6 +160,23 @@ console.log(
   ...outcomes,
 )
 
+import { step as currentStep } from './course.mjs'
+function complete(s) {
+  const total = visible(s).course.total
+  for(let i=0;i<total;i++) {
+    const item = currentStep(s), v = visible(s).course
+    assert(v.choices.includes(item.label))
+    const copy = structuredClone(s)
+    act(copy,{action:'course',key:item.other})
+    assert(copy.missed.includes(i))
+    assert(!copy.queue.length)
+    act(s,{action:'course',key:item.label})
+    assert.throws(()=>act(s,{action:'course',key:item.label}))
+    act(s,{action:'next'})
+    assert.equal(s.progress,i+1)
+  }
+  assert(!visible(s).course.choices)
+}
 import { profiles } from './profiles.mjs'
 import { arms, questions, tests } from './catalog.mjs'
 import { report, reply } from './documents.mjs'
@@ -179,27 +202,69 @@ for (const [i, extra] of profiles.entries()) {
     act(s,{action:'note',value:{note:'Проверка'}})
     for (const key of [1,4]) act(s,{action:'ask',key})
     order('exam')
+    if (i===4) {order('psa');order('mpmri')}
+    if (i===5) order('renalct')
     if (start !== 3) {
       order('core')
       assert.throws(()=>order('hist'))
       order(extra.biopsy)
       order('hist')
     }
-    order('ct')
+    if (i!==4 && i!==5) order('ct')
     order('board')
     assert(!s.boardReady)
-    order(extra.study)
+    order(i===4?'dre':i===5?'ct':extra.study)
     order('board')
     assert(s.boardReady)
     act(s,{action:'diff',value:[extra.dx,'НМРЛ']})
     act(s,{action:'diagnose',value:{
-      dx:extra.dx, hist:i===3?'Уротелиальная карцинома':'Аденокарцинома',
+      dx:extra.dx, hist:i===5?'Светлоклеточный ПКР':i===3?'Уротелиальная карцинома':'Аденокарцинома',
       phenotype:'Не применимо', tnm:'T'+extra.t+'N0M0',
       stage:extra.stage, ecog:String(s.p.ecog), arm:arms[0],
     }})
+    complete(s)
     act(s,{action:'finish'})
     assert.equal(s.result.score,100,JSON.stringify(s.result.criteria))
     count++
   }
 }
 console.log(count,'new diagnostic paths')
+const variants = new Set()
+for (let seed=0;seed<150;seed++) {
+  for(const sex of ['male','female','auto']) {
+    const s = create({choice:-1,sex,seed,start:seed%4,mode:0})
+    assert(s.p.site !== 0 || !s.p.male)
+    assert(s.p.site !== 7 || s.p.male)
+    if(sex!=='auto') assert.equal(s.p.male,sex==='male')
+    assert.equal(s.p.male,visible(s).male)
+    if(s.p.male) for (let j=0;j<questions.length;j++)
+      assert(!/замечала|видела|лечилась|курила|принесла|слышала|сама\.|заметила/.test(reply(s,j)),reply(s,j))
+  }
+  const s = create({choice:7,seed,start:3,mode:1})
+  assert(s.p.male)
+  for (const key of ['psa','mpmri','dre','board']) {
+    act(s,{action:'order',key})
+    if (tests[key][1]) act(s,{action:'next'})
+  }
+  act(s,{action:'diagnose',value:{dx:profiles[4].dx}})
+  complete(s)
+  variants.add(s.upgrade)
+}
+assert.equal(variants.size,2)
+assert.throws(()=>create({choice:0,sex:'male',seed:1,start:0}))
+assert.throws(()=>create({choice:7,sex:'female',seed:1,start:0}))
+console.log('450 random profiles, 150 prostate follow-ups, both biopsy outcomes')
+const nodes = new Set()
+for (let seed=0;seed<80;seed++) {
+  const s=create({seed,choice:2,start:3,mode:0})
+  for(const key of ['ct','ihc','board']){
+    act(s,{action:'order',key})
+    act(s,{action:'next'})
+  }
+  act(s,{action:'diagnose',value:{dx:'Рак ободочной кишки'}})
+  complete(s)
+  assert.equal(s.log.some(e=>e.text.includes('Пересмотреть стадию')),s.nodePositive)
+  nodes.add(s.nodePositive)
+}
+assert.equal(nodes.size,2)
+console.log('80 colon cases with both nodal outcomes')

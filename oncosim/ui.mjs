@@ -75,7 +75,7 @@ const icon = (n) =>
     'M5 21V4h14v17zM9 9h6M9 13h6M9 17h3',
   ][n] +
   '"/></svg>'
-const portrait = i => `<span class="portrait face${i}" role="img" aria-label="Аватар ${i+1}"></span>`
+const portrait = (i, male=false) => `<span class="portrait face${i}${male?' male':''}" role="img" aria-label="Аватар ${i+1}"></span>`
 const portraits = Array.from({length:9}, (_,i) => portrait(i))
 async function menu() {
   records = await api.list()
@@ -83,19 +83,20 @@ async function menu() {
   page = 'visit'
   const unfinished = records.filter((x) => x.score == null)
   $('#status').textContent = 'Симулятор'
-  root.innerHTML = `<section class="hero"><div><small>ОНКОАТЛАС &nbsp; / &nbsp; КЛИНИЧЕСКАЯ ПРАКТИКА</small><h1>Виртуальный<br>онкологический пациент</h1><p>Проведите консультацию, соберите доказательства, составьте план лечения и проследите за состоянием пациента.</p><div class="buttons">${btn('new', '＋ Новый пациент', 'primary')}${unfinished.length ? btn('open:' + unfinished[0].id, 'Продолжить случай →') : ''}</div></div><aside class="faces">${portraits.join("")}</aside></section>
+  root.innerHTML = `<section class="hero"><div><small>ОНКОАТЛАС &nbsp; / &nbsp; КЛИНИЧЕСКАЯ ПРАКТИКА</small><h1>Виртуальный<br>онкологический пациент</h1><p>Проведите консультацию, соберите доказательства, составьте план лечения и проследите за состоянием пациента.</p><div class="buttons">${btn('new', '＋ Новый пациент', 'primary')}${unfinished.length ? btn('open:' + unfinished[0].id, 'Продолжить случай →') : ''}</div></div><aside class="faces">${portraits.map((x,i)=>i%2?portrait(i,true):x).join('')}</aside></section>
  <div class="menu">${btn('history', icon(8) + 'История прохождений <b>' + records.length + ' ›</b>')}${btn('stats', icon(7) + 'Статистика <b>›</b>')}</div>
- <section class="note"><strong>Версия 0.2</strong> &nbsp; РМЖ — от первого обращения до наблюдения. Ещё 6 нозологий — диагностика, стадирование и разбор. Случаи сохраняются только в этом браузере.</section>`
+ <section class="note"><strong>Версия 0.3</strong> &nbsp; РМЖ — от первого обращения до наблюдения. Ещё 8 нозологий — диагностика, выбор тактики и контроль по этапам. Случаи сохраняются только в этом браузере.</section>`
 }
 function newCase() {
   popup(
     'Новый пациент',
     form(
       'newcase',
+      field('sex', 'Пол пациента', ['Автоматически','Мужчина','Женщина']) +
       field('choice', 'Нозология', ['Случайная', ...diseases], diseases[0]) +
         field('start', 'Начальная ситуация', starts) +
         field('mode', 'Режим', modes) +
-        '<details><summary>Портрет пациентки · 9 вариантов</summary><label class="check"><input type="radio" name="avatar" value="-1" checked>Автоматически</label><div class="faces">' +
+        '<details><summary>Выбрать портрет</summary><label class="check"><input type="radio" name="avatar" value="-1" checked>Автоматически</label><div class="faces">' +
         portraits.map((face,i) => `<label><input type="radio" name="avatar" value="${i}" aria-label="Портрет ${i+1}">${face}</label>`).join('') +
         '</div></details>' +
         '<p>В учебном режиме доступны подсказки. На экзамене разбор откроется после завершения.</p><details><summary>Повторить по seed</summary>' +
@@ -111,11 +112,28 @@ function newCase() {
     ),
   )
   const choice = panel.querySelector('[name=choice]'), start = panel.querySelector('[name=start]')
-  choice.onchange = () => {
+  const sex = panel.querySelector('[name=sex]')
+  const seed = panel.querySelector('[name=seed]')
+  function sync(e) {
+    if (e?.target === sex && ((sex.selectedIndex === 1 && choice.selectedIndex === 1) ||
+        (sex.selectedIndex === 2 && choice.selectedIndex === 8))) choice.selectedIndex = 0
+    choice.options[1].disabled = sex.selectedIndex === 1
+    choice.options[8].disabled = sex.selectedIndex === 2
+    const auto = sex.selectedIndex === 0
+    const male = sex.selectedIndex === 1 || (auto && (choice.selectedIndex === 8 ||
+        (choice.selectedIndex > 1 && Number(seed.value)%2 === 1)))
+    const unknown = auto && choice.selectedIndex === 0
+    panel.querySelector('.faces').hidden = unknown
+    panel.querySelector('summary').textContent = unknown ? 'Для выбора портрета укажите пол или нозологию' :
+      'Портрет · ' + (male ? 'мужчина' : 'женщина') + ' · 9 вариантов'
+    if (unknown) panel.querySelector('[name=avatar]').checked = true
+    panel.querySelectorAll('.portrait').forEach(x => x.classList.toggle('male', male))
     const extra = profiles.find(p => p.dx === choice.value)
     start.options[2].disabled = !!extra && !extra.screening
     if (start.selectedOptions[0].disabled) start.selectedIndex = 0
   }
+  choice.onchange = sex.onchange = seed.oninput = sync
+  sync()
 }
 const card = (e) =>
   `<article><small>День ${e.day} · ${historyTypes[e.group]}</small><b>${h(e.title)}</b>${h(e.text)}</article>`
@@ -155,7 +173,7 @@ const toolNames = [
 ]
 const tools = ['ask', 'exam', 'lab', 'bio', 'dx', 'consult', 'plan', 'control', 'notes']
 const hint = () =>
-  !s.asked.length
+  s.course?.info || (!s.asked.length
     ? 'Начните с жалоб и влияния симптомов на активность.'
     : !s.known.exam
       ? 'Сопоставьте анамнез с данными осмотра.'
@@ -165,7 +183,7 @@ const hint = () =>
           ? 'Проверьте, направлен ли материал на гистологию.'
           : !s.diagnosis
             ? 'Каких данных не хватает для оценки распространённости и биологии опухоли?'
-            : 'Проверьте полноту данных перед консилиумом и план контроля.'
+            : 'Проверьте полноту данных перед консилиумом и план контроля.')
 function workspace() {
   dialog.close()
   document.body.append($('#error'))
@@ -178,7 +196,7 @@ function workspace() {
   root.innerHTML = `<div class="row heading">${btn('menu', '‹ Меню', 'plain')}<small>✓ Сохранено на устройстве</small>${btn('finish', 'Завершить случай', 'plain')}</div>
  <div class="mobile">${['Карта', 'Приём', 'Инструменты'].map((t, i) => btn('tab:' + i, t, page === ['file', 'visit', 'tools'][i] ? 'selected' : '')).join('')}</div>
  <div class="desk ${page}">
- <section class="file"><h2>${icon(8)} Карта пациента</h2><h3>${h(s.name)}</h3><p>${s.asked.includes(0) ? h(s.log.find((e) => e.title === questions[0]).text) : 'Возраст не уточнён'} · Женщина</p>
+ <section class="file"><h2>${icon(8)} Карта пациента</h2><h3>${h(s.name)}</h3><p>${s.asked.includes(0) ? h(s.log.find((e) => e.title === questions[0]).text) : 'Возраст не уточнён'} · ${s.male ? 'Мужчина':'Женщина'}</p>
  <div class="note">${h(s.log[0].text)}</div>
  ${s.diff.length ? '<h4>Гипотезы</h4>' + h(s.diff.join(', ')) : ''}
  ${
@@ -197,7 +215,7 @@ function workspace() {
  <h4>Результаты · ${events.length}</h4>${events.slice(-2).reverse().map(card).join('') || '<p>Заключений пока нет</p>'}
  ${btn('journal', 'Вся карта и журнал →', 'wide')}${chart()}</section>
  <section class="visit"><h2>${icon(0)} Консультация</h2>
- <div class="conversation">${portrait(s.avatar)}<div>
+ <div class="conversation">${portrait(s.avatar,s.male)}<div>
  <small>${h(s.name)}</small><div class="bubble">${h(s.log[0].text)}</div>
  ${last.group === 1 ? '<div class="bubble mine">' + h(last.title) + '</div><div class="bubble">' + h(last.text) + '</div>' : ''}
  ${btn('ask', 'Задать вопрос ›', 'wide')}</div></div>
@@ -220,12 +238,14 @@ function workspace() {
        (s.active ? '<p>Выполняется лечебный план</p>' : '') +
        (s.hasNext
          ? btn('next', 'Перейти к следующему событию →', 'primary wide')
+         : s.course?.choices ? btn('plan','Выбрать тактику →','primary wide')
+         : s.course?.index === s.course?.total && s.course ? btn('finish','Перейти к разбору','primary wide')
          : '<p>Выберите действие в инструментах врача</p>') +
        '</div>'
  }
  ${s.mode ? '' : '<details><summary>Подсказка преподавателя</summary><p>' + h(s.advice || hint()) + '</p></details>'}</section>
  <section class="tools"><h2>${icon(4)} Инструменты</h2>${tools.map((id, i) => btn(id, icon(i) + toolNames[i] + '<b>›</b>', 'tool')).join('')}
- <p>${s.diagnosticOnly ? 'Лечение не моделируется.' : 'Данные учебного случая'}</p>
+ <p>${s.course ? 'Тактика · выполнено ' + s.course.index + ' из ' + s.course.total : 'Данные учебного случая'}</p>
  ${btn('refs', 'Шкалы и калькуляторы ↗', 'plain')}</section></div>`
 }
 function review() {
@@ -299,6 +319,7 @@ function diagnosis() {
               'Аденокарцинома',
               'Плоскоклеточная карцинома',
               'Уротелиальная карцинома',
+              'Светлоклеточный ПКР',
             ],
             d.hist,
           ) +
@@ -322,7 +343,7 @@ function diagnosis() {
                 k,
                 k,
                 [
-                  ['X', '0', '1', '2', '2a', '2b', '3', '4'],
+                  ['X', '0', '1', '1a', '1c', '2', '2a', '2b', '3', '4'],
                   ['X', '0', '1', '2', '3'],
                   ['X', '0', '1'],
                 ][i],
@@ -336,6 +357,7 @@ function diagnosis() {
             'Анатомическая стадия',
             [
               'Не определена',
+              'I',
               'IA',
               'IB',
               'II',
@@ -363,11 +385,18 @@ const adjust = () =>
     'Г-КСФ',
   ])
 function plan() {
-  if (s.diagnosticOnly)
-    return popup(
-      'План лечения',
-      'В этой диагностической модели лечение не поддерживается. Доступны обследование, заключение, консилиум и разбор.',
-    )
+  if (!s.known.hist && s.male)
+    return popup('План лечения','Для выбора тактики получите морфологическое заключение.')
+  if (s.course) {
+    const v = s.course
+    return popup('План лечения',
+      '<p>Выполнено этапов ' + v.index + ' из ' + v.total + '</p>' +
+      '<progress class="trajectory" max="' + v.total + '" value="' + v.index + '"></progress>' +
+      s.log.filter(e => e.title.startsWith('Результат этапа')).map(card).join('') +
+      '<h3>' + h(v.info || v.prompt) + '</h3>' +
+      (v.choices || []).map((x,i) => btn('course:'+i,h(x),'wide')).join('') +
+      '<p>Учебная ветвь охватывает один клинический вариант. Сроки условны.</p>')
+  }
   popup(
     'План лечения',
     (s.active
@@ -584,7 +613,7 @@ async function click(id) {
         'Опрос пациента',
         questions
           .map((x, j) =>
-            btn('question:' + j, (s.asked.includes(j) ? '✓ ' : '') + x, 'wide'),
+            j === 8 && s.male ? '' : btn('question:' + j, (s.asked.includes(j) ? '✓ ' : '') + x, 'wide'),
           )
           .join(''),
       )
@@ -602,9 +631,9 @@ async function click(id) {
         'Исследования',
         '<input type="search" aria-label="Найти исследование" placeholder="Поиск по названию">' +
         Object.entries({
-          'Лаборатория': 'cbc chem urine coag ferritin cea ca19',
+          'Лаборатория': 'cbc chem urine coag ferritin cea ca19' + (s.male?' psa':''),
           'Осмотр и функциональная диагностика': 'dre spirometry echo',
-          'Визуализация': 'mam us ct abdo pelvis panct',
+          'Визуализация': 'mam us ct abdo pelvis panct renalct' + (s.male?' mpmri':''),
           'Эндоскопия': 'colon bronch gast eus cysto',
         }).map(([name, keys]) => '<div class="group"><h3>' + name + '</h3>' + orders(keys) + '</div>').join('') +
         '<p id="empty" hidden>Исследование не найдено</p>',
@@ -623,7 +652,7 @@ async function click(id) {
     case 'bio':
       popup(
         'Биопсия и морфология',
-        orders('core node lung bowel liver gastric fnb turb') +
+        orders('core node lung bowel liver gastric fnb turb renal' + (s.male?' prostate':'')) +
           '<h3>Анализ материала</h3>' +
           orders('hist ihc genes'),
       )
@@ -634,7 +663,7 @@ async function click(id) {
     case 'control':
       popup(
         'Динамика и поддержка',
-        orders(s.diagnosticOnly ? 'restage pall' : 'restage follow pall') +
+        (s.course ? btn('plan','Контроль в плане лечения','wide') + orders('pall') : orders('restage follow pall')) +
           chart(),
       )
       break
@@ -643,6 +672,8 @@ async function click(id) {
     case 'dx':
       diagnosis()
       break
+    case 'course':
+      return send('course', s.course.choices[i])
     case 'plan':
       plan()
       break
@@ -746,6 +777,7 @@ async function submit(f) {
       mode: modes.indexOf(a.mode),
       seed: a.seed,
       avatar: Number(a.avatar),
+      sex: a.sex === 'Мужчина' ? 'male' : a.sex === 'Женщина' ? 'female' : 'auto',
     })
     workspace()
     return

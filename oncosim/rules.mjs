@@ -125,7 +125,7 @@ export function assess(s) {
       'Гистотип',
       d.hist ===
         (p.site
-          ? (p.site === 6 ? 'Уротелиальная карцинома' : 'Аденокарцинома')
+          ? (p.site === 8 ? 'Светлоклеточный ПКР' : p.site === 6 ? 'Уротелиальная карцинома' : 'Аденокарцинома')
           : p.hist.includes('дольковая')
             ? 'Дольковая карцинома'
             : 'Карцинома неспециального типа'),
@@ -137,6 +137,13 @@ export function assess(s) {
     ['Резектабельность по модели', d.arm === arms[p.m ? 2 : 0]],
     ['Консилиум по полным данным', s.boardReady],
   ]
+  if (p.site) {
+    const total = p.site === 7 ? 4 : 3
+    for (let i = 0; i < total; i++) criteria.push([
+      'Тактика • этап ' + (i + 1) + ' выполнен с первой попытки',
+      s.progress > i && !s.missed?.includes(i)
+    ])
+  }
   if (!p.site) {
     if (p.m) criteria.push(['Системная терапия при диссеминации', s.cycles > 0])
     else criteria.push(['Локальный этап при M0', s.operated])
@@ -165,7 +172,7 @@ export function assess(s) {
     criteria: criteria.map(([x, y]) => [x, !!y]),
     flags: [...new Set(s.flags)],
     alternative: p.site
-      ? (profile(p)?.evidence || '') + ' Сопоставьте локализацию с морфологией и глубиной инвазии. Лечение вне модели.'
+      ? (profile(p)?.evidence || '') + ' Сопоставьте исходную стадию с последующими результатами. Сценарий охватывает один путь ведения.'
       : (p.m
           ? 'При M1 обсуждают системное лечение по подтипу и раннюю симптоматическую поддержку.'
           : p.stage === 'IA'

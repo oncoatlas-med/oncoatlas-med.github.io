@@ -1,3 +1,4 @@
+import { courseView, step } from './course.mjs'
 import { ready } from './profiles.mjs'
 import { draw, patient, starts } from './patient.mjs'
 import { questions, tests, procedures, modalities } from './catalog.mjs'
@@ -18,7 +19,7 @@ function resetBase(s) {
   s.base = s.nadir = s.local + s.distant
   s.newLesion = false
 }
-export function create({ seed, choice, start, mode, id, avatar }) {
+export function create({ seed, choice, start, mode, id, avatar, sex }) {
   const s = {
     id,
     seed,
@@ -41,7 +42,7 @@ export function create({ seed, choice, start, mode, id, avatar }) {
     matches: 0,
     readings: 0,
   }
-  const p = (s.p = patient(s, choice, start))
+  const p = (s.p = patient(s, choice, start, sex))
   s.avatar = Number.isInteger(avatar) && avatar >= 0 && avatar < 9 ? avatar : seed % 9
   s.local = p.mm
   s.nodes = p.n
@@ -87,7 +88,8 @@ export function visible(s) {
     line,
     avatar: s.avatar ?? s.seed % 9,
     name: s.p.name,
-    diagnosticOnly: !!s.known.hist && !!s.p.site,
+    male: !!s.p.male,
+    course: courseView(s),
     advice: s.mode ? null : s.advice,
     active: !!s.active,
     canAdjust: s.queue.some((e) => e.key === 'treat' && e.a.type === 0),
@@ -95,7 +97,7 @@ export function visible(s) {
       .filter((e) => ['treat', 'radiation', 'path'].includes(e.key))
       .map((e) => describe(e.a)),
     reading: !!s.pending,
-    waiting: s.queue.filter((e) => tests[e.key]).map((e) => tests[e.key][0]),
+    waiting: s.queue.filter(e => tests[e.key] || e.key === 'course').map(e => e.key === 'course' ? 'Этап тактики · день ' + e.day : tests[e.key][0]),
     hasNext: s.queue.length > 0,
     tissue: s.tissue,
     seed: result ? s.seed : undefined,
@@ -273,7 +275,27 @@ function next(s) {
   const e = s.queue.shift(),
     k = e.key
   s.day = e.day
-  if (k === 'urgent') {
+  if (k === 'course') {
+    const item = step(s)
+    let result = item.result
+    if (item.op) {
+      s.operated = true
+      s.local = 0
+    }
+    if (s.p.site === 2 && !s.progress) {
+      s.nodePositive = draw(s) < 0.5
+      if (s.nodePositive) result = 'После резекции сигмовидной кишки pT3N1a, cM0, R0. Метастаз 5 мм в 1 из 19 лимфоузлов, G2, pMMR.'
+    }
+    if (s.p.site === 7 && s.progress === 2) {
+      s.upgrade = draw(s) < 0.5
+      result += s.upgrade ? ' Очаг увеличился до 14 мм. Глисон 4+3, ISUP 3.' :
+        ' Очаг стабилен. Глисон 3+3, ISUP 1, объём поражения прежний.'
+    }
+    if ([4,6].includes(s.p.site) && !s.progress) s.cycles = 1
+    if (s.p.site === 4 && !s.progress) s.hadRT = true
+    s.progress = (s.progress || 0) + 1
+    log(s, 'Результат этапа ' + s.progress, result, 5)
+  } else if (k === 'urgent') {
     s.urgent = true
     s.emergencies++
     log(
@@ -344,6 +366,20 @@ export function act(s, { action, key, value: a }) {
       'Сначала интерпретируйте контроль',
     )
   switch (action) {
+    case 'course': {
+      const view = courseView(s), item = step(s)
+      check(view?.choices?.includes(key), 'Этап недоступен')
+      check(!s.queue.length, 'Сначала получите ожидаемые результаты')
+      if (key !== item.label) {
+        s.missed = [...new Set([...(s.missed || []), view.index])]
+        s.flags.push(key + ' — ' + item.reason)
+        log(s, 'Решение отложено', s.mode ? 'Этап не выполнен. Выберите другую тактику.' : item.reason)
+        break
+      }
+      queue(s, 'course', item.days)
+      log(s, 'План • этап ' + (view.index + 1), key, 4)
+      break
+    }
     case 'note':
       check(typeof a.note === 'string' && a.note.trim() && a.note.length <= 1500, 'Введите заметку до 1500 символов')
       log(s, 'Заметка врача', a.note.trim(), 3)
@@ -355,6 +391,12 @@ export function act(s, { action, key, value: a }) {
       break
     case 'order':
       check(tests[key], 'Нет исследования')
+      if (['psa','mpmri','prostate'].includes(key)) check(s.p.male, 'В этом случае исследование неприменимо')
+      if (key === 'prostate') check(s.known.mpmri, 'Для навигации нужна МРТ простаты')
+      if (key === 'renal') check(s.known.renalct, 'Сначала уточните мишень на многофазной КТ')
+      if (s.p.site && (s.progress || s.queue.some(e => e.key === 'course')))
+        check(key === 'pall' || key === 'genes' || key === 'ihc', 'После начала этапа контроль доступен в плане лечения')
+      if (s.p.site && s.known.hist && key === 'restage') throw Error('Контроль включён в этапы плана лечения')
       check(!s.queue.some((e) => e.key === key), 'Уже назначено')
       if (key === 'hist') check(s.tissue, 'Нет материала биопсии')
       if (['ihc', 'genes'].includes(key))
@@ -362,7 +404,7 @@ export function act(s, { action, key, value: a }) {
       if (key === 'follow') {
         check(
           !s.p.site,
-          'Для этого случая доступны только диагностика и разбор',
+          'Контроль включён в этапы плана лечения',
         )
         check(!s.active, 'Сначала завершите активный этап')
       }
@@ -395,7 +437,7 @@ export function act(s, { action, key, value: a }) {
       )
       break
     case 'add':
-      check(!s.p.site, 'Только диагностическая модель')
+      check(!s.p.site, 'Откройте этапы плана после морфологической верификации')
       if (a.type === 0)
         check(supported(a), 'Нет модели ответа для этой позиции')
       if (a.type === 1)

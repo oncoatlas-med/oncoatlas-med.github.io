@@ -550,3 +550,6 @@ article {overflow-wrap:anywhere;white-space:pre-line}
   .hero .portrait:nth-child(n+4){display:none}
   .hero .portrait {width:30%}
 }
+.portrait.male {background-image:url(men.webp)}
+.faces[hidden] {display:none}
+.trajectory {width:100%;accent-color:#107c79}

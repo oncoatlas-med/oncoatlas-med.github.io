@@ -11,9 +11,14 @@ export const starts = [
   'Скрининг',
   'Установленный диагноз',
 ]
-export function patient(s, choice, start) {
+export function patient(s, choice, start, sex = 'auto') {
   const pick = (a) => a[Math.floor(draw(s) * a.length)]
-  const site = choice < 0 ? pick(diseases.map((_, i) => i).filter(i => start !== 2 || i < 3 || profile({site:i}).screening)) : choice
+  const pool = diseases.map((_, i) => i).filter(i =>
+    !(sex === 'male' && i === 0) && !(sex === 'female' && i === 7) &&
+    (start !== 2 || i < 3 || profile({site:i}).screening))
+  const site = choice < 0 ? pick(pool) : choice
+  if (!pool.includes(site)) throw Error('Проверьте пол, нозологию и начальную ситуацию')
+  const male = site === 7 || (site !== 0 && (sex === 'male' || (sex === 'auto' && (s.seed & 1) === 1)))
   const extra = profile({site})
   if (start === 2 && extra && !extra.screening) throw Error('Скрининг не предусмотрен в этом случае')
   const age = pick([52, 55, 58, 61, 64, 68])
@@ -90,8 +95,8 @@ export function patient(s, choice, start) {
               'Тест кала на скрытую кровь положительный.',
             ][site]
           : 'Я принесла заключение после биопсии. Что дальше?'
-  return {
-    site,
+  const data = {
+    male, site,
     age,
     side,
     loc,
@@ -108,7 +113,8 @@ export function patient(s, choice, start) {
     genes,
     ecog,
     complaint,
-    name:
+    name: male ? pick(['Алексей','Игорь','Сергей','Михаил','Павел','Виктор']) + ' ' +
+      pick(['Петрович','Андреевич','Иванович','Алексеевич']) :
       pick(['Ирина', 'Вера', 'Марина', 'Елена', 'Наталья']) +
       ' ' +
       pick(['Петровна', 'Викторовна', 'Игоревна', 'Алексеевна']),
@@ -119,8 +125,8 @@ export function patient(s, choice, start) {
       'Хронических болезней нет, лекарств не принимаю.',
     ]),
     family: pick(['У мамы был рак яичника.', 'У близких о раке не слышала.']),
-    weight: pick([60, 68, 75, 82]),
-    height: pick([159, 164, 170]),
+    weight: pick(male ? [71,79,84,90] : [60,68,75,82]),
+    height: pick(male ? [170,176,182] : [159,164,170]),
     growth: draw(s),
     sensitivity: draw(s),
     ...(extra && {
@@ -129,4 +135,9 @@ export function patient(s, choice, start) {
       complaint: [extra.symptom, extra.finding, extra.screening, 'У меня есть заключение по опухоли. Что дальше?'][start],
     }),
   }
+  if (male) {
+    data.family = data.family.replace('слышала','слышал')
+    data.complaint = data.complaint.replace('заметила','заметил').replace('принесла','принёс').replace('видела','видел')
+  }
+  return data
 }
