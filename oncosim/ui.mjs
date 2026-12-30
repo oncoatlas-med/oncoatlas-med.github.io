@@ -1,3 +1,4 @@
+import { extents } from './generator.mjs'
 import { profiles } from './profiles.mjs'
 import { MockSimulationProvider } from './api.mjs'
 import { diseases, starts } from './patient.mjs'
@@ -85,7 +86,7 @@ async function menu() {
   $('#status').textContent = 'Симулятор'
   root.innerHTML = `<section class="hero"><div><small>ОНКОАТЛАС &nbsp; / &nbsp; КЛИНИЧЕСКАЯ ПРАКТИКА</small><h1>Виртуальный<br>онкологический пациент</h1><p>Проведите консультацию, соберите доказательства, составьте план лечения и проследите за состоянием пациента.</p><div class="buttons">${btn('new', '＋ Новый пациент', 'primary')}${unfinished.length ? btn('open:' + unfinished[0].id, 'Продолжить случай →') : ''}</div></div><aside class="faces">${portraits.map((x,i)=>i%2?portrait(i,true):x).join('')}</aside></section>
  <div class="menu">${btn('history', icon(8) + 'История прохождений <b>' + records.length + ' ›</b>')}${btn('stats', icon(7) + 'Статистика <b>›</b>')}</div>
- <section class="note"><strong>Версия 0.3</strong> &nbsp; РМЖ — от первого обращения до наблюдения. Ещё 8 нозологий — диагностика, выбор тактики и контроль по этапам. Случаи сохраняются только в этом браузере.</section>`
+ <section class="note"><strong>Версия 0.4</strong> &nbsp; 9 нозологий • Процедурные случаи с выбором распространённости. Биология опухоли и результаты контроля зависят от параметров случая. Случаи сохраняются только в этом браузере.</section>`
 }
 function newCase() {
   popup(
@@ -95,6 +96,7 @@ function newCase() {
       field('sex', 'Пол пациента', ['Автоматически','Мужчина','Женщина']) +
       field('choice', 'Нозология', ['Случайная', ...diseases], diseases[0]) +
         field('start', 'Начальная ситуация', starts) +
+        field('extent','Распространённость',extents) +
         field('mode', 'Режим', modes) +
         '<details><summary>Выбрать портрет</summary><label class="check"><input type="radio" name="avatar" value="-1" checked>Автоматически</label><div class="faces">' +
         portraits.map((face,i) => `<label><input type="radio" name="avatar" value="${i}" aria-label="Портрет ${i+1}">${face}</label>`).join('') +
@@ -141,7 +143,7 @@ function chart() {
   if (!s.chart.length) return ''
   const top = Math.max(1, ...s.chart.map((v) => v.mm))
   return (
-    '<h3>Сумма диаметров, мм</h3><table><thead><tr><th>День</th><th>мм</th><th>Динамика</th></tr></thead><tbody>' +
+    (s.procedural?'<h3>Отслеживаемые очаги, мм</h3><p>Сумма размеров первичного очага и одного очага печени. Учебная динамика, без оценки по RECIST.</p>':'<h3>Сумма диаметров, мм</h3>') + '<table><thead><tr><th>День</th><th>мм</th><th>Динамика</th></tr></thead><tbody>' +
     s.chart
       .map(
         (v) =>
@@ -173,7 +175,7 @@ const toolNames = [
 ]
 const tools = ['ask', 'exam', 'lab', 'bio', 'dx', 'consult', 'plan', 'control', 'notes']
 const hint = () =>
-  s.course?.info || (!s.asked.length
+  s.course?.info || (s.course?.choices ? 'Сопоставьте результаты в карте и выберите следующий этап в плане лечения.' : !s.asked.length
     ? 'Начните с жалоб и влияния симптомов на активность.'
     : !s.known.exam
       ? 'Сопоставьте анамнез с данными осмотра.'
@@ -239,13 +241,13 @@ function workspace() {
        (s.hasNext
          ? btn('next', 'Перейти к следующему событию →', 'primary wide')
          : s.course?.choices ? btn('plan','Выбрать тактику →','primary wide')
-         : s.course?.index === s.course?.total && s.course ? btn('finish','Перейти к разбору','primary wide')
+         : s.course && s.course.index === s.course.total ? btn('finish','Перейти к разбору','primary wide')
          : '<p>Выберите действие в инструментах врача</p>') +
        '</div>'
  }
  ${s.mode ? '' : '<details><summary>Подсказка преподавателя</summary><p>' + h(s.advice || hint()) + '</p></details>'}</section>
  <section class="tools"><h2>${icon(4)} Инструменты</h2>${tools.map((id, i) => btn(id, icon(i) + toolNames[i] + '<b>›</b>', 'tool')).join('')}
- <p>${s.course ? 'Тактика · выполнено ' + s.course.index + ' из ' + s.course.total : 'Данные учебного случая'}</p>
+ <p>${s.course?.total ? 'Тактика · выполнено ' + s.course.index + ' из ' + s.course.total : 'Данные учебного случая'}</p>
  ${btn('refs', 'Шкалы и калькуляторы ↗', 'plain')}</section></div>`
 }
 function review() {
@@ -254,6 +256,7 @@ function review() {
   root.innerHTML =
     '<section class="review">' +
     btn('menu', '‹ Главное меню', 'plain') +
+    (s.replay?btn('replay','Повторить исходный случай','plain'):'') +
     '<h1>Разбор случая · ' +
     r.score +
     '%</h1><small>Выполнение учебных критериев • seed ' +
@@ -276,7 +279,7 @@ function review() {
       r.flags.join('. ') ||
         'Срабатываний нет. Проверка неполная и не подтверждает безопасность.',
     ) +
-    '<h2>Возможная тактика</h2>' +
+    (s.procedural ? '<h2>Обоснование стадии</h2>' : '<h2>Возможная тактика</h2>') +
     r.alternative +
     chart() +
     '<p>Баллы не зависят от исхода. Невыполненные этапы при раннем завершении остаются незачтёнными.</p>' +
@@ -343,9 +346,9 @@ function diagnosis() {
                 k,
                 k,
                 [
-                  ['X', '0', '1', '1a', '1c', '2', '2a', '2b', '3', '4'],
-                  ['X', '0', '1', '2', '3'],
-                  ['X', '0', '1'],
+                  ['X', '0', '1', '1a', '1b', '1c', '2', '2a', '2b', '3', '4'],
+                  ['X', '0', '1', '1a', '2', '3'],
+                  ['X', '0', '1', '1a', '1b', '1c', '1c1'],
                 ][i],
                 d[k],
               ),
@@ -354,7 +357,7 @@ function diagnosis() {
           '</div>' +
           field(
             'stage',
-            'Анатомическая стадия',
+            'Исходная стадия',
             [
               'Не определена',
               'I',
@@ -367,6 +370,8 @@ function diagnosis() {
               'IIIB',
               'IIIC',
               'IV',
+              'IVA',
+              'IVB',
             ],
             d.stage,
           ) +
@@ -385,17 +390,19 @@ const adjust = () =>
     'Г-КСФ',
   ])
 function plan() {
-  if (!s.known.hist && s.male)
+  if (!s.known.hist && (s.male || s.procedural))
     return popup('План лечения','Для выбора тактики получите морфологическое заключение.')
   if (s.course) {
     const v = s.course
     return popup('План лечения',
-      '<p>Выполнено этапов ' + v.index + ' из ' + v.total + '</p>' +
-      '<progress class="trajectory" max="' + v.total + '" value="' + v.index + '"></progress>' +
-      s.log.filter(e => e.title.startsWith('Результат этапа')).map(card).join('') +
+      (v.total ? '<p>Выполнено этапов ' + v.index + ' из ' + v.total + '</p>' +
+      '<progress class="trajectory" max="' + v.total + '" value="' + v.index + '"></progress>' : '') +
+      (v.index ? '<details><summary>Предыдущие этапы</summary>' +
+        s.log.filter(e => e.title.startsWith('Результат этапа') || e.title.startsWith('План •')).map(card).join('') + '</details>' : '') +
+      (s.log.findLast(e=>e.title.startsWith('Результат этапа')) ? card(s.log.findLast(e=>e.title.startsWith('Результат этапа'))) : '') +
       '<h3>' + h(v.info || v.prompt) + '</h3>' +
       (v.choices || []).map((x,i) => btn('course:'+i,h(x),'wide')).join('') +
-      '<p>Учебная ветвь охватывает один клинический вариант. Сроки условны.</p>')
+      '<p>Варианты тактики ограничены условиями случая. Сроки и вероятности условны.</p>')
   }
   popup(
     'План лечения',
@@ -542,6 +549,13 @@ async function click(id) {
       break
     case 'close':
       dialog.close()
+      break
+    case 'replay':
+      if (s?.replay) {
+        s = await api.start(s.replay)
+        page = 'visit'
+        workspace()
+      }
       break
     case 'new':
       newCase()
@@ -776,6 +790,7 @@ async function submit(f) {
       start: starts.indexOf(a.start),
       mode: modes.indexOf(a.mode),
       seed: a.seed,
+      extent: extents.indexOf(a.extent),
       avatar: Number(a.avatar),
       sex: a.sex === 'Мужчина' ? 'male' : a.sex === 'Женщина' ? 'female' : 'auto',
     })

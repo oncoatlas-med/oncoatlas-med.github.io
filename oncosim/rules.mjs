@@ -1,3 +1,5 @@
+import { lengthOf } from './trajectory.mjs'
+import { tnm } from './generator.mjs'
 import { profile, ready } from './profiles.mjs'
 import { diseases } from './patient.mjs'
 import { arms } from './catalog.mjs'
@@ -131,14 +133,14 @@ export function assess(s) {
             : 'Карцинома неспециального типа'),
     ],
     ['Фенотип', d.phenotype === (p.site ? 'Не применимо' : p.subtype)],
-    ['Исходная cTNM', d.tnm === 'T' + p.t + 'N' + p.n + 'M' + p.m],
-    ['Анатомическая стадия', d.stage === p.stage],
+    ['Исходная cTNM', d.tnm === tnm(p)],
+    ['Исходная стадия', d.stage === p.stage],
     ['Функциональный статус', d.ecog === String(p.ecog)],
     ['Резектабельность по модели', d.arm === arms[p.m ? 2 : 0]],
     ['Консилиум по полным данным', s.boardReady],
   ]
   if (p.site) {
-    const total = p.site === 7 ? 4 : 3
+    const total = lengthOf(s)
     for (let i = 0; i < total; i++) criteria.push([
       'Тактика • этап ' + (i + 1) + ' выполнен с первой попытки',
       s.progress > i && !s.missed?.includes(i)
@@ -172,7 +174,7 @@ export function assess(s) {
     criteria: criteria.map(([x, y]) => [x, !!y]),
     flags: [...new Set(s.flags)],
     alternative: p.site
-      ? (profile(p)?.evidence || '') + ' Сопоставьте исходную стадию с последующими результатами. Сценарий охватывает один путь ведения.'
+      ? (p.evidence || profile(p)?.evidence || '') + ' Сопоставьте исходную стадию с последующими результатами. Варианты и сроки в модели условны.'
       : (p.m
           ? 'При M1 обсуждают системное лечение по подтипу и раннюю симптоматическую поддержку.'
           : p.stage === 'IA'

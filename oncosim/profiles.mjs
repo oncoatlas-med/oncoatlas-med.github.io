@@ -1,4 +1,5 @@
-// Localized cN0M0 teaching cases.
+import { required } from './generator.mjs'
+// Defaults for pre-v0.4 cases and initial history.
 export const profiles = [
   {
     dx: 'Рак желудка', loc: 'антрального отдела желудка',
@@ -61,6 +62,7 @@ export const profiles = [
 ]
 export const profile = p => profiles[p.site - 3]
 export function ready(s) {
+  if (s.p.proc) return s.known.hist && required(s.p).every(key=>s.known[key])
   const k = s.known, extra = profile(s.p)
   if (s.p.site === 7) return k.hist && k.psa && k.dre && k.mpmri
   return k.hist && k.ct && (extra ? k[extra.study] : k.ihc)

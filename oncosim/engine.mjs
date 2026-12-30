@@ -19,10 +19,11 @@ function resetBase(s) {
   s.base = s.nadir = s.local + s.distant
   s.newLesion = false
 }
-export function create({ seed, choice, start, mode, id, avatar, sex }) {
+export function create({ seed, choice, start, mode, id, avatar, sex, extent = 0 }) {
   const s = {
     id,
     seed,
+    initial: {seed,choice,start,mode,avatar,sex,extent},
     rng: seed,
     start,
     mode,
@@ -42,11 +43,11 @@ export function create({ seed, choice, start, mode, id, avatar, sex }) {
     matches: 0,
     readings: 0,
   }
-  const p = (s.p = patient(s, choice, start, sex))
+  const p = (s.p = patient(s, choice, start, sex, extent))
   s.avatar = Number.isInteger(avatar) && avatar >= 0 && avatar < 9 ? avatar : seed % 9
   s.local = p.mm
   s.nodes = p.n
-  s.distant = p.m ? 24 : 0
+  s.distant = p.m ? (p.liver ?? 24) : 0
   s.met = !!p.m
   resetBase(s)
   log(s, starts[start], p.complaint, 0)
@@ -88,6 +89,7 @@ export function visible(s) {
     line,
     avatar: s.avatar ?? s.seed % 9,
     name: s.p.name,
+    procedural: !!s.p.proc,
     male: !!s.p.male,
     course: courseView(s),
     advice: s.mode ? null : s.advice,
@@ -101,6 +103,7 @@ export function visible(s) {
     hasNext: s.queue.length > 0,
     tissue: s.tissue,
     seed: result ? s.seed : undefined,
+    replay: result ? s.initial : undefined,
   })
 }
 function check(ok, msg) {
@@ -275,7 +278,12 @@ function next(s) {
   const e = s.queue.shift(),
     k = e.key
   s.day = e.day
-  if (k === 'course') {
+  if (k === 'course' && s.p.proc) {
+    const item = step(s)
+    const result = item.run(s,e.choice)
+    s.progress=(s.progress||0)+1
+    log(s,'Результат этапа '+s.progress,result,5)
+  } else if (k === 'course') {
     const item = step(s)
     let result = item.result
     if (item.op) {
@@ -370,13 +378,13 @@ export function act(s, { action, key, value: a }) {
       const view = courseView(s), item = step(s)
       check(view?.choices?.includes(key), 'Этап недоступен')
       check(!s.queue.length, 'Сначала получите ожидаемые результаты')
-      if (key !== item.label) {
+      if (key !== item.label && key !== item.alternate) {
         s.missed = [...new Set([...(s.missed || []), view.index])]
         s.flags.push(key + ' — ' + item.reason)
         log(s, 'Решение отложено', s.mode ? 'Этап не выполнен. Выберите другую тактику.' : item.reason)
         break
       }
-      queue(s, 'course', item.days)
+      queue(s, 'course', item.days + (key===item.alternate?4:0), {choice:key})
       log(s, 'План • этап ' + (view.index + 1), key, 4)
       break
     }

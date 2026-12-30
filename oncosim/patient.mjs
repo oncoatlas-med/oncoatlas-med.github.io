@@ -1,3 +1,4 @@
+import { generate } from './generator.mjs'
 import { profiles, profile } from './profiles.mjs'
 // Stable draws are independent of wall clock, session id and storage operations.
 export function draw(s) {
@@ -11,7 +12,7 @@ export const starts = [
   'Скрининг',
   'Установленный диагноз',
 ]
-export function patient(s, choice, start, sex = 'auto') {
+export function patient(s, choice, start, sex = 'auto', extent = 0) {
   const pick = (a) => a[Math.floor(draw(s) * a.length)]
   const pool = diseases.map((_, i) => i).filter(i =>
     !(sex === 'male' && i === 0) && !(sex === 'female' && i === 7) &&
@@ -19,6 +20,13 @@ export function patient(s, choice, start, sex = 'auto') {
   const site = choice < 0 ? pick(pool) : choice
   if (!pool.includes(site)) throw Error('Проверьте пол, нозологию и начальную ситуацию')
   const male = site === 7 || (site !== 0 && (sex === 'male' || (sex === 'auto' && (s.seed & 1) === 1)))
+  // Split clinical streams after site selection. Keep v0.3 breast draws stable.
+  if(site) {
+    let x = (s.seed ^ Math.imul(site,0x9e3779b9)) >>> 0
+    x = Math.imul(x ^ (x >>> 16),0x85ebca6b)
+    x = Math.imul(x ^ (x >>> 13),0xc2b2ae35)
+    s.rng = (x ^ (x >>> 16)) >>> 0
+  }
   const extra = profile({site})
   if (start === 2 && extra && !extra.screening) throw Error('Скрининг не предусмотрен в этом случае')
   const age = pick([52, 55, 58, 61, 64, 68])
@@ -40,7 +48,7 @@ export function patient(s, choice, start, sex = 'auto') {
               [34, 1, 0, 'IIB'],
               [58, 1, 0, 'IIIA'],
               [42, 1, 1, 'IV'],
-            ].slice(0, start === 2 ? 3 : 5),
+            ].filter((row,i) => extent ? (row[2]?3:row[1]?2:1) === extent : start !== 2 || i<3),
           )
   const t =
     site === 1 ? '2a' : site === 2 ? '3' : mm <= 20 ? '1' : mm <= 50 ? '2' : '3'
@@ -139,5 +147,5 @@ export function patient(s, choice, start, sex = 'auto') {
     data.family = data.family.replace('слышала','слышал')
     data.complaint = data.complaint.replace('заметила','заметил').replace('принесла','принёс').replace('видела','видел')
   }
-  return data
+  return site ? generate(data,extent,start,()=>draw(s)) : data
 }

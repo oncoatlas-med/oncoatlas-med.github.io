@@ -1,4 +1,5 @@
 import { profile, ready } from './profiles.mjs'
+import { findings, required, tnm } from './generator.mjs'
 import { tests } from './catalog.mjs'
 import { diseases } from './patient.mjs'
 export function reply(s, i) {
@@ -10,7 +11,7 @@ export function reply(s, i) {
     s.start === 0
       ? 'Около ' + p.duration + ' недель до первого визита.'
       : 'До обследования ничего не замечала.',
-    p.ecog
+    s.enhanced !== undefined && p.ecog===2 ? 'После поддержки могу заниматься обычными делами, тяжёлая работа даётся трудно.' : p.ecog === 2 ? 'Обслуживаю себя самостоятельно, работать не могу. Больше половины дня провожу вне постели.' : p.ecog
       ? 'Тяжёлую работу делать трудно, но готовлю и хожу за покупками сама.'
       : 'Занимаюсь всеми обычными делами без ограничений.',
     p.history,
@@ -23,8 +24,8 @@ export function reply(s, i) {
       (s.cycles ? 'Получала системное лечение. ' : '') +
       (s.hadRT ? 'Прошла облучение.' : '') ||
       'До обращения сюда не лечилась, операций не было.',
-    'Вес не менялся.',
-    'Боюсь осложнений. Если это безопасно, хотелось бы сохранить орган.',
+    p.loss ? 'За последнее время потеря веса около '+p.loss+' кг.' : 'Вес не менялся.',
+    p.proc && p.m ? 'Хочу уменьшить симптомы и как можно дольше оставаться самостоятельным человеком.' : 'Боюсь осложнений. Если это безопасно, хотелось бы сохранить орган.',
     s.start === 0 && p.site === 8 ? 'Периодически тянет в пояснице справа.' : s.start === 0 && p.site === 5 ? 'Тупая боль под ложечкой, примерно 3 из 10.' : 'Сейчас боли нет.',
     s.start === 0 && [2,4].includes(p.site) ? p.complaint : 'Явных изменений стула нет.',
     s.start === 0 && p.site === 6 ? p.complaint : 'Нет, не замечала.',
@@ -33,12 +34,14 @@ export function reply(s, i) {
   return p.male ? answer.replaceAll('замечала','замечал').replace('сама.', 'сам.').replace('курила','курил').replace('лечилась','лечился') : answer
 }
 export function burden(s) {
+  if (s.p.proc) return findings(s,'ct')
+  const p = s.p
   return (
     [
       s.local
         ? 'Образование ' + s.p.loc + ' — ' + s.local + ' мм'
         : 'В зоне первичной опухоли измеряемого очага нет',
-      s.nodes
+      (!p.site && s.nodes)
         ? 'Подвижный ипсилатеральный подмышечный узел с утолщённой корой, короткая ось 13 мм'
         : 'Увеличенных регионарных узлов нет',
       s.distant
@@ -52,6 +55,10 @@ export function report(s, k) {
     b = p.site === 0,
     l = p.site === 1,
     c = p.site === 2
+  if (p.proc) {
+    const generated = findings(s,k)
+    if (generated) return generated
+  }
   const focus = s.local
     ? 'Неправильной формы узел ' +
       p.loc +
@@ -158,7 +165,7 @@ export function report(s, k) {
             s.local +
             ' мм. '
           : p.male ? '' : 'Молочные железы без пальпируемой опухоли. ') +
-        (s.nodes
+        ((!p.site && s.nodes)
           ? 'Ипсилатеральный подмышечный узел подвижен. '
           : 'Периферические узлы не увеличены. ') +
         'Дыхание везикулярное. Живот мягкий.'
@@ -166,7 +173,7 @@ export function report(s, k) {
     case 'cbc':
       return (
         'Hb ' +
-        ([2,3,4].includes(p.site) ? 114 : 131) +
+        (p.hb ?? ([2,3,4].includes(p.site) ? 114 : 131)) +
         ' г/л, лейкоциты 5,8 ×10⁹/л, АЧН 3,4 ×10⁹/л, тромбоциты 246 ×10⁹/л.'
       )
     case 'chem':
@@ -178,7 +185,7 @@ export function report(s, k) {
       return (
         (b ? focus : healthy) +
         (k === 'us'
-          ? s.nodes
+          ? (!p.site && s.nodes)
             ? ' Ипсилатеральный аксиллярный узел 13 мм по короткой оси, ворота не видны.'
             : ' Патологических узлов нет.'
           : ' Подозрительных микрокальцинатов нет.')
@@ -206,7 +213,7 @@ export function report(s, k) {
       if (p.site === 3) return 'В антральном отделе язвенный дефект 31 мм с неровными валикообразными краями.'
       return 'Пищевод проходим, складки желудка расправляются. ДПК без объёмных образований.'
     case 'node':
-      return s.nodes
+      return (!p.site && s.nodes)
         ? 'Аксиллярный лимфоузел. Метастаз карциномы, морфология соответствует первичному очагу.'
         : no
     case 'liver':
@@ -230,7 +237,7 @@ export function report(s, k) {
     case 'board':
       return !ready(s)
         ? (s.mode || !s.known.hist ? 'Решение отложено. Пакет диагностических данных неполон.' :
-          'Для учебного консилиума ещё нужны ' + (p.site === 7 ?
+          'Для учебного консилиума ещё нужны ' + (p.proc ? required(p) : p.site === 7 ?
             ['psa','dre','mpmri'] : ['ct',profile(p)?.study || 'ihc'])
             .filter(key => !s.known[key]).map(key=>tests[key][0]).join(', ') + '.')
         : s.mode
@@ -256,7 +263,7 @@ export function truth(p) {
     diseases[p.site],
     p.loc,
     p.mm + ' мм',
-    'cT' + p.t + 'N' + p.n + 'M' + p.m,
+    'c' + tnm(p),
     p.stage,
     p.hist,
     p.ihc,

@@ -1,3 +1,4 @@
+import { decision, lengthOf } from './trajectory.mjs'
 // Each lesson covers one clinical context, not every acceptable alternative.
 // A rejected option pauses the exercise. It never executes a fictitious intervention.
 const visit = (prompt, label, days, result, other, reason, op = false) =>
@@ -85,6 +86,7 @@ const paths = {
   ],
 }
 export function step(s) {
+  if (s.p.proc) return decision(s)
   const i = s.progress || 0
   if (s.p.site === 2 && s.nodePositive && i === 1)
     return visit('Как меняет тактику окончательная морфология?',
@@ -105,13 +107,14 @@ export function step(s) {
 export function courseView(s) {
   if (!s.p.site || !s.known.hist) return null
   const i = s.progress || 0
-  const v = {index:i,total:s.p.site===7?4:3}
-  if (!s.boardReady || !s.diagnosis) return {...v,info:'Нужны клиническое заключение и консилиум по полным данным.'}
+  const v = {index:i,total:lengthOf(s)}
+  if (!s.boardReady || !s.diagnosis) return {index:i,total:null,info:'Нужны клиническое заключение и консилиум по полным данным.'}
   if (s.p.site===1 && !s.known.genes && i===1) return {...v,info:'Для следующего решения получите молекулярное исследование.'}
   if (s.queue.length) return {...v,info:'Есть ожидаемые события. Получите результаты перед следующим этапом.'}
   const item = step(s)
   if (!item) return {...v,info:'Сценарий пройден. Завершите случай для разбора.'}
   const choices = [item.label,item.other]
+  if(item.alternate) choices.splice((s.seed>>>5)%3,0,item.alternate)
   if ((Math.imul(s.seed ^ (i+1)*0x9e3779b9,0x45d9f3b) >>> 16) & 1) choices.reverse()
   return {...v,prompt:item.prompt,choices}
 }
